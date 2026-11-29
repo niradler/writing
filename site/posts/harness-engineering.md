@@ -12,7 +12,7 @@ tags:
 sourceUrl: 'https://blog.niradler.com/harness-engineering'
 originalUrl: 'https://blog.niradler.com/harness-engineering'
 cover: /media/harness-engineering/cover.jpg
-coverAlt: 'Isometric dark industrial diagram with a glowing teal neural core inside a central glass chamber, wired by teal circuit tracks to robotic tool arms, a stacked memory vault, a translucent sandbox barrier, and a coral-lit terminal passing an orb through a glowing coral verification gate'
+coverAlt: 'Clean diagram on a soft light background showing three input cards (Tools and Skills, Memory and Context, Guards and Evals) feeding into a cobalt-blue 3D Harness frame wrapping a frozen model chip, outputting to a Reliable Agent card for verified, lower-cost results'
 ---
 # Harness Engineering: Beyond Prompt and Context Engineering
 
@@ -32,6 +32,10 @@ Four neighboring terms get mixed up with it constantly, so it helps to separate 
 - Meta-harnesses and orchestrators sit one layer above. Tools such as [Databricks Omnigent](https://www.databricks.com/blog/introducing-omnigent-meta-harness-combine-control-and-share-your-agents) or [ORC](/agent-collaboration-across-coding-agents) coordinate several harnesses behind shared budgets, sandboxes, and message queues without running their own editing loop.
 
 Model post-training (SFT, DPO, RL) sits on an orthogonal axis. Post-training changes the weights. Harness engineering changes the runtime while keeping weights fixed, which means you can ship an improvement in minutes on a closed API model and roll it back with `git revert`.
+
+The reverse experiment isolates what weight adaptation adds when the scaffolding stays unchanged. In [Hugging Face's harness adapters study](https://huggingface.co/blog/harness-adapters-at-scale) (November 2026), Lewis Tunstall's team froze Pi and trained a GRPO LoRA adapter on Qwen3.8-27B via a live proxy. With thinking disabled, pass@1 on jointly graded Terminal-Bench 2.1 problems climbed from 40.0% to 56.5%, trimming tool invocations by 56% on solved cases (though short pre-call reasoning occasionally leaked into non-thinking mode).
+
+That Pi adapter carried over to OpenCode and Hermes Agent, whereas a separate 300-task AutomationBench sweep showed no clear out-of-distribution lift. Fine-tuning sharpens an open-weight checkpoint when you own GPUs and verifiers, while modifying the outer runtime lets any team patch failures immediately.
 
 ![Anatomy of an agent harness showing the frozen model inside the agent loop surrounded by six subsystems: LLM integration, tools and actions, memory and context, safety and permissions, orchestration, and extensibility, with a comparison from a 100-line bash loop to a full platform](/media/harness-engineering/harness-anatomy.svg)
 
@@ -219,6 +223,7 @@ As of November 29, 2026:
 - Anthropic, Justin Young (November 26, 2025): [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - Google Developers Blog, Taylor Mullen and Christian Gunderman (September 9, 2026): [The Anatomy of Harness Engineering: How to Evaluate, Iterate, and Guard AI Coding Agents](https://developers.googleblog.com/en/the-anatomy-of-harness-engineering-how-to-evaluate-iterate-and-guard-ai-coding-agents/)
 - Martin Fowler, Birgitta Böckeler (April 2026): [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html)
+- Hugging Face, Lewis Tunstall (November 20, 2026): [Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost](https://huggingface.co/blog/harness-adapters-at-scale)
 - Owners Not Renters (2026): [Putting Kimi K3 to the Claude Code test](https://newsletter.ownersnotrenters.com/p/putting-kimi-k3-to-the-claude-code)
 - Repositories inspected directly (November 29, 2026): [earendil-works/pi](https://github.com/earendil-works/pi), [anomalyco/opencode](https://github.com/anomalyco/opencode), [openai/codex](https://github.com/openai/codex), [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands), [OpenHands/software-agent-sdk](https://github.com/OpenHands/software-agent-sdk), [langchain-ai/deepagents](https://github.com/langchain-ai/deepagents), [anthropics/claude-code](https://github.com/anthropics/claude-code) (Mini-SWE-Agent details summarized from Barbaste et al.)
 - Related Piece by Piece posts: [Harness × Model: A Field Guide to Mixing Coding Agents in Late 2026](/harness-x-model-field-guide-coding-agents), [How We Make AI Agents Improve Themselves](/how-to-make-ai-agents-improve-themselves), [Agent Collaboration Across Coding Agents](/agent-collaboration-across-coding-agents)
