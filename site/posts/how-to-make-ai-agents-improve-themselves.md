@@ -12,7 +12,7 @@ tags:
 sourceUrl: 'https://blog.niradler.com/how-to-make-ai-agents-improve-themselves'
 originalUrl: 'https://blog.niradler.com/how-to-make-ai-agents-improve-themselves'
 cover: /media/how-to-make-ai-agents-improve-themselves/cover.png
-coverAlt: 'A glowing teal loop track with measurement gates: most agent cores are rejected down chutes into a dim pit, and one core leaves the loop on an exit track glowing coral'
+coverAlt: 'Clean diagram on a soft light background showing a four-step clockwise improvement loop (Record and Grade, Coach Proposes, Replay and Shadow, Promote) circling a deep emerald-teal 3D Noise Gate that splits candidates into Promoted and Reverted'
 ---
 # How We Make AI Agents Improve Themselves
 

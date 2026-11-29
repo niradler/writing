@@ -12,7 +12,7 @@ tags:
 sourceUrl: 'https://blog.niradler.com/agent-collaboration-across-coding-agents'
 originalUrl: 'https://blog.niradler.com/agent-collaboration-across-coding-agents'
 cover: /media/agent-collaboration-across-coding-agents/cover.jpg
-coverAlt: 'Four glowing coding-agent workstations in teal, blue, violet, and coral connected by illuminated message tracks through a central emerald orchestration hub, with a coral checkpoint gate along the front track'
+coverAlt: 'Clean diagram on a soft light background showing four coding-agent cards (Claude Code, Codex CLI, Cursor, and Gemini CLI) connected by bidirectional dashed arrows to a central deep-indigo 3D Agent Hub for messages, state, and gates above a shared-task spend-safe badge'
 ---
 # Agent Collaboration Across Coding Agents
 
