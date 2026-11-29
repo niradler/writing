@@ -250,18 +250,7 @@ Prompt injection still has no complete technical cure. OAuth 2.1, CIMD, and tool
 
 Monitoring agents is much harder than monitoring REST services. Standard APM dashboards stay green while an agent retries a confusing tool six times, misreads a truncated array, and burns, say, $0.40 per ticket. Building behavioral evals that track task completion, tool-selection errors, retries, and cost per solved task takes steady engineering work ([how we built our evaluation loop at Komodor](/how-to-make-ai-agents-improve-themselves)).
 
-## A practical readiness checklist for Monday
-
-You don't need a six-month rewrite to prepare your platform for agents. Six steps remove most of the waste and risk:
-
-1. Audit your top five internal workflows and build task-shaped tools instead of mirroring every REST route, with clear descriptions, bounded responses, and explicit side-effect metadata.
-2. Put a stateless MCP gateway in front of internal servers, routing on `Mcp-Method` and `Mcp-Name`, hash-pinning catalogs, and keeping backend authorization inside every downstream service.
-3. Split delegated user sessions from background workload identities, adopt OAuth 2.1 with RFC 9728 metadata and step-up scopes, and keep raw credentials out of model context.
-4. Keep exposed schemas under ~15 per session. Past that threshold, switch to permission-filtered meta-tools, a discoverable CLI, or sandboxed Code Mode, and benchmark TOON on high-volume uniform lists.
-5. Audit every agent identity against the lethal trifecta, separating read-only discovery from mutating calls and putting human confirmation in front of high-blast-radius writes.
-6. Ship one rate-limited, secret-scrubbed `submit_feedback` hook alongside task-level evals so consumers report broken contracts while you measure actual outcomes.
-
-Start with one workflow, put a gateway and an eval in front of it, and let real agent traces tell you what to fix next. If you want small reference pieces to poke at, [`api-spec-cli`](https://github.com/niradler/api-spec-cli) and [`fast-mcp-gateway`](https://github.com/niradler/fast-mcp-gateway) are both MIT-licensed on GitHub, and we will share the full DevOpsDays TLV 2026 deck once it lands.
+If you want small reference pieces to poke at, [`api-spec-cli`](https://github.com/niradler/api-spec-cli) and [`fast-mcp-gateway`](https://github.com/niradler/fast-mcp-gateway) are both MIT-licensed on GitHub, and we will share the full DevOpsDays TLV 2026 deck once it lands.
 
 ## Sources
 
