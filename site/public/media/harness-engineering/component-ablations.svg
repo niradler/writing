@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="1350" height="555" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Component ablations across two independent 2026 studies showing structural harness components outperforming prompt edits: AHE single-component swaps on Terminal-Bench 2 and Harness2 component removals on WorkBuddy-Bench.</title>
+  <rect width="900" height="370" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" font-size="16" font-weight="600" fill="#DCE7E2">Where the gain lives: structural components beat prompt prose</text>
+  <text x="36" y="60" font-size="12" fill="#8FA39B">Two independent ablations holding model weights fixed (different benchmarks, shown side by side)</text>
+
+  <!-- Divider -->
+  <line x1="452" y1="82" x2="452" y2="318" stroke="#26332E" stroke-width="1.5"/>
+
+  <!-- Left panel: AHE single-component swaps (Terminal-Bench 2, GPT-5.4 high, vs 69.7% seed) -->
+  <text x="36" y="96" font-size="13.5" font-weight="600" fill="#DCE7E2">AHE: add one evolved component to bash seed</text>
+  <text x="36" y="114" font-size="11.5" fill="#8FA39B">Terminal-Bench 2 (89 tasks), delta vs 69.7% seed (pp)</text>
+
+  <!-- Zero axis at x=220, scale: 1 pp = 28px (so +5.6 -> +157px, -2.3 -> -64px) -->
+  <line x1="220" y1="130" x2="220" y2="296" stroke="#3A4A44" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="220" y="312" text-anchor="middle" font-size="11" fill="#8FA39B">0 pp (seed)</text>
+
+  <!-- Memory only: +5.6 pp -->
+  <text x="148" y="158" text-anchor="end" font-size="12" fill="#DCE7E2">+ Memory only</text>
+  <rect x="220" y="141" width="157" height="24" rx="5" fill="#14B88A"/>
+  <text x="385" y="158" font-size="12" font-weight="600" fill="#14B88A">+5.6</text>
+
+  <!-- Tool only: +3.3 pp -->
+  <text x="148" y="198" text-anchor="end" font-size="12" fill="#DCE7E2">+ Tool only</text>
+  <rect x="220" y="181" width="92" height="24" rx="5" fill="#14B88A"/>
+  <text x="320" y="198" font-size="12" font-weight="600" fill="#14B88A">+3.3</text>
+
+  <!-- Middleware only: +2.2 pp -->
+  <text x="148" y="238" text-anchor="end" font-size="12" fill="#DCE7E2">+ Middleware only</text>
+  <rect x="220" y="221" width="62" height="24" rx="5" fill="#5AA9E6"/>
+  <text x="290" y="238" font-size="12" font-weight="600" fill="#5AA9E6">+2.2</text>
+
+  <!-- System prompt only: -2.3 pp -->
+  <text x="148" y="278" text-anchor="end" font-size="12" fill="#DCE7E2">+ Prompt only</text>
+  <rect x="156" y="261" width="64" height="24" rx="5" fill="#FF6B3D"/>
+  <text x="228" y="278" font-size="12" font-weight="600" fill="#FF6B3D">-2.3 (regressed)</text>
+
+  <!-- Right panel: Harness2 component removal (WorkBuddy-Bench avg 80.8, Gemini 3.5 Flash, OpenCode k=5) -->
+  <text x="480" y="96" font-size="13.5" font-weight="600" fill="#DCE7E2">Harness2: remove one group from full harness</text>
+  <text x="480" y="114" font-size="11.5" fill="#8FA39B">WorkBuddy-Bench avg (80.8 full), score drop when removed (pts)</text>
+
+  <!-- Axis at x=626, scale: 1 pt = 34px (so 5.3 -> 180px, 3.7 -> 126px, 1.5 -> 51px) -->
+  <line x1="626" y1="130" x2="626" y2="296" stroke="#3A4A44" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="626" y="312" text-anchor="middle" font-size="11" fill="#8FA39B">0 pts (full)</text>
+
+  <!-- Remove skills: -5.3 pts -->
+  <text x="614" y="166" text-anchor="end" font-size="12" fill="#DCE7E2">w/o Skills</text>
+  <rect x="626" y="149" width="180" height="26" rx="5" fill="#FF6B3D"/>
+  <text x="814" y="167" font-size="12" font-weight="600" fill="#FF6B3D">-5.3</text>
+
+  <!-- Remove scripts: -3.7 pts -->
+  <text x="614" y="216" text-anchor="end" font-size="12" fill="#DCE7E2">w/o Scripts</text>
+  <rect x="626" y="199" width="126" height="26" rx="5" fill="#FF8A65"/>
+  <text x="760" y="217" font-size="12" font-weight="600" fill="#FF8A65">-3.7</text>
+
+  <!-- Remove prompt group: -1.5 pts -->
+  <text x="614" y="266" text-anchor="end" font-size="12" fill="#DCE7E2">w/o Prompt group</text>
+  <rect x="626" y="249" width="51" height="26" rx="5" fill="#56645F"/>
+  <text x="685" y="267" font-size="12" font-weight="600" fill="#8FA39B">-1.5</text>
+
+  <!-- Footer -->
+  <text x="36" y="348" font-size="11.5" fill="#8FA39B">Sources: Lin et al., AHE Table 3 (arXiv:2604.25850); Xu et al., Harness2 Table 6 (arXiv:2610.14224, k=5 with Opus 4.8 editor)</text>
+</svg>

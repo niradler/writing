@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 448" width="1350" height="672" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Two-by-two map of harness controls: feedforward guides versus feedback sensors across fast deterministic computational checks and slower inferential model checks.</title>
+  <rect width="900" height="448" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" font-size="16" font-weight="600" fill="#DCE7E2">Guides and sensors: where to put harness controls</text>
+  <text x="36" y="60" font-size="12" fill="#8FA39B">Put cheap deterministic controls in code first, and reserve model judgment for criteria code cannot check</text>
+
+  <!-- Column headers -->
+  <rect x="176" y="84" width="332" height="34" rx="8" fill="#0F3D31" stroke="#14B88A" stroke-width="1.4"/>
+  <text x="342" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#DCE7E2">Guides (feedforward, before action)</text>
+
+  <rect x="532" y="84" width="332" height="34" rx="8" fill="#16201C" stroke="#FF6B3D" stroke-width="1.4"/>
+  <text x="698" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#DCE7E2">Sensors (feedback, after action)</text>
+
+  <!-- Row 1 label: Computational -->
+  <rect x="36" y="132" width="124" height="124" rx="10" fill="#121A17" stroke="#14B88A" stroke-width="1.5"/>
+  <text x="98" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="#14B88A">Computational</text>
+  <text x="98" y="196" text-anchor="middle" font-size="11" fill="#8FA39B">CPU, ms to s</text>
+  <text x="98" y="213" text-anchor="middle" font-size="11" fill="#8FA39B">deterministic</text>
+  <text x="98" y="230" text-anchor="middle" font-size="11" fill="#DCE7E2">run every turn</text>
+
+  <!-- Row 2 label: Inferential -->
+  <rect x="36" y="270" width="124" height="122" rx="10" fill="#121A17" stroke="#B39DDB" stroke-width="1.5"/>
+  <text x="98" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="#B39DDB">Inferential</text>
+  <text x="98" y="334" text-anchor="middle" font-size="11" fill="#8FA39B">LLM, seconds</text>
+  <text x="98" y="351" text-anchor="middle" font-size="11" fill="#8FA39B">stochastic</text>
+  <text x="98" y="368" text-anchor="middle" font-size="11" fill="#DCE7E2">run at gates</text>
+
+  <!-- Quadrant 1: Guides + Computational -->
+  <rect x="176" y="132" width="332" height="124" rx="10" fill="#16201C" stroke="#26332E" stroke-width="1.5"/>
+  <text x="194" y="158" font-size="12.5" font-weight="600" fill="#14B88A">Constrain the workspace in code</text>
+  <text x="194" y="180" font-size="12" fill="#DCE7E2">- Typed tool schemas and edit contracts</text>
+  <text x="194" y="200" font-size="12" fill="#DCE7E2">- OS sandbox, policy rules, approval modes</text>
+  <text x="194" y="220" font-size="12" fill="#DCE7E2">- init.sh + structured JSON feature list</text>
+  <text x="194" y="240" font-size="12" fill="#DCE7E2">- Deterministic repo layout and LSPs</text>
+
+  <!-- Quadrant 2: Sensors + Computational -->
+  <rect x="532" y="132" width="332" height="124" rx="10" fill="#16201C" stroke="#26332E" stroke-width="1.5"/>
+  <text x="550" y="158" font-size="12.5" font-weight="600" fill="#FF8A65">Catch drift before the run ends</text>
+  <text x="550" y="180" font-size="12" fill="#DCE7E2">- Custom linters with fix hints in errors</text>
+  <text x="550" y="200" font-size="12" fill="#DCE7E2">- Unit, type, and dependency-layer tests</text>
+  <text x="550" y="220" font-size="12" fill="#DCE7E2">- Fast behavioral evals (pytest tool checks)</text>
+  <text x="550" y="240" font-size="12" fill="#DCE7E2">- Loop, timeout, and budget stop-guards</text>
+
+  <!-- Quadrant 3: Guides + Inferential -->
+  <rect x="176" y="270" width="332" height="122" rx="10" fill="#16201C" stroke="#26332E" stroke-width="1.5"/>
+  <text x="194" y="296" font-size="12.5" font-weight="600" fill="#B39DDB">Guide reasoning with lean context</text>
+  <text x="194" y="318" font-size="12" fill="#DCE7E2">- Short AGENTS.md map pointing to docs/</text>
+  <text x="194" y="338" font-size="12" fill="#DCE7E2">- On-demand SKILL.md domain procedures</text>
+  <text x="194" y="358" font-size="12" fill="#DCE7E2">- Initializer or planner session before edits</text>
+  <text x="194" y="378" font-size="12" fill="#DCE7E2">- Scoped subagent briefs with fresh context</text>
+
+  <!-- Quadrant 4: Sensors + Inferential -->
+  <rect x="532" y="270" width="332" height="122" rx="10" fill="#16201C" stroke="#26332E" stroke-width="1.5"/>
+  <text x="550" y="296" font-size="12.5" font-weight="600" fill="#FF8A65">Judge semantics and review trajectories</text>
+  <text x="550" y="318" font-size="12" fill="#DCE7E2">- Adversarial review by a second model</text>
+  <text x="550" y="338" font-size="12" fill="#DCE7E2">- Item-by-item rubric graders (calibrated)</text>
+  <text x="550" y="358" font-size="12" fill="#DCE7E2">- Trace debugger clustering failure modes</text>
+  <text x="550" y="378" font-size="12" fill="#DCE7E2">- Doc-gardening agent flagging stale docs</text>
+
+  <!-- Footer takeaway -->
+  <text x="36" y="422" font-size="11.5" fill="#8FA39B">Synthesis: OpenAI Harness Engineering (Feb 2026), Böckeler on martinfowler.com (Apr 2026), Google Behavioral Evals (Sep 2026)</text>
+</svg>
