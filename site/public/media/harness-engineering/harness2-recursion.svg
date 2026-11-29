@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 476" width="1290" height="714" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Google Research Harness2 two-level recursion: task-level contrastive Propose, Probe, and Compose refines the current execution harness without ground-truth verifiers, while harnessing-level recursion stores adopted harnesses and EXPERIENCE.md lessons in a persistent library for future tasks.</title>
+  <defs>
+    <marker id="h2-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#14B88A"/>
+    </marker>
+    <marker id="h2-coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FF6B3D"/>
+    </marker>
+    <marker id="h2-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/>
+    </marker>
+  </defs>
+  <style>
+    .t{fill:#DCE7E2;font-size:13px;font-weight:600}
+    .s{fill:#8FA39B;font-size:11.5px}
+    .c{text-anchor:middle;dominant-baseline:central}
+    .flow{animation:flow 1.4s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-16}}
+    .static-fallback{display:none}
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none!important}
+      .anim{display:none}
+      .static-fallback{display:inline}
+    }
+  </style>
+
+  <rect width="860" height="476" rx="16" fill="#0E1412"/>
+  <text x="36" y="40" font-size="16" font-weight="600" fill="#DCE7E2">Harness2: two levels of recursion over a frozen model</text>
+  <text x="36" y="60" font-size="12" fill="#8FA39B">Task-level Propose-Probe-Compose without ground-truth labels, plus a persistent library updated after each task</text>
+
+  <!-- Level 1 container (leaves clean left gutter at x=36..62 for feedback line? No, keep boxes inside with clean routing!) -->
+  <rect x="64" y="80" width="760" height="198" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1.5"/>
+  <text x="80" y="102" font-size="11.5" font-family="IBM Plex Mono, Menlo, monospace" fill="#14B88A">LEVEL 1: TASK-LEVEL RECURSION (current task qt, frozen model weights)</text>
+
+  <!-- Base H0 + Reference -->
+  <rect x="82" y="138" width="124" height="68" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1.6"/>
+  <text x="144" y="162" class="t c">Base H0 run</text>
+  <text x="144" y="182" class="s c">reference trace e0</text>
+
+  <!-- Scoped proposals -->
+  <rect x="256" y="114" width="152" height="52" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.5"/>
+  <text x="332" y="132" class="t c">Invariant edit</text>
+  <text x="332" y="150" class="s c">loop, tools, context</text>
+
+  <rect x="256" y="184" width="152" height="52" rx="10" fill="#0F3D31" stroke="#5AA9E6" stroke-width="1.5"/>
+  <text x="332" y="202" class="t c">Domain edit</text>
+  <text x="332" y="220" class="s c">skills, rules, scripts</text>
+
+  <!-- Probe -->
+  <rect x="462" y="138" width="138" height="68" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.6"/>
+  <text x="531" y="162" class="t c">Probe both</text>
+  <text x="531" y="182" class="s c">behavioral contrast</text>
+
+  <!-- Compose -->
+  <rect x="656" y="138" width="148" height="68" rx="10" fill="#0F3D31" stroke="#FF6B3D" stroke-width="1.8"/>
+  <text x="730" y="162" class="t c">Compose H*</text>
+  <text x="730" y="182" class="s c">keep supported diffs</text>
+
+  <!-- Scale note stays strictly between purple arrow (x=332) and coral arrow (x=730) -->
+  <text x="366" y="260" font-size="11" fill="#8FA39B">Budget k (parallel/sequential) · blind selector picks output</text>
+
+  <!-- Level 1 connectors -->
+  <path d="M206,172 L231,172 L231,140 L254,140" fill="none" stroke="#14B88A" stroke-width="1.8" marker-end="url(#h2-teal)"/>
+  <path d="M206,172 L231,172 L231,210 L254,210" fill="none" stroke="#14B88A" stroke-width="1.8" marker-end="url(#h2-teal)"/>
+  <path d="M408,140 L435,140 L435,162 L460,162" fill="none" stroke="#14B88A" stroke-width="1.8" marker-end="url(#h2-teal)"/>
+  <path d="M408,210 L435,210 L435,182 L460,182" fill="none" stroke="#14B88A" stroke-width="1.8" marker-end="url(#h2-teal)"/>
+  <line x1="600" y1="172" x2="654" y2="172" stroke="#FF6B3D" stroke-width="1.8" marker-end="url(#h2-coral)"/>
+
+  <!-- Level 2 container -->
+  <rect x="64" y="302" width="760" height="126" rx="12" fill="#121A17" stroke="#B39DDB" stroke-width="1.5"/>
+  <text x="80" y="324" font-size="11.5" font-family="IBM Plex Mono, Menlo, monospace" fill="#B39DDB">LEVEL 2: HARNESSING-LEVEL RECURSION (after task finishes, across task stream)</text>
+
+  <rect x="546" y="340" width="258" height="68" rx="10" fill="#16201C" stroke="#B39DDB" stroke-width="1.6"/>
+  <text x="675" y="364" class="t c">Reflect on record Dt</text>
+  <text x="675" y="384" class="s c">extract what fixed which weakness</text>
+
+  <rect x="196" y="340" width="286" height="68" rx="10" fill="#0F3D31" stroke="#B39DDB" stroke-width="1.8"/>
+  <text x="339" y="364" class="t c">Improvement Library Rt+1</text>
+  <text x="339" y="384" class="s c">adopted harnesses + EXPERIENCE.md</text>
+
+  <!-- Vertical connector from Compose down into Reflect (clear of all text) -->
+  <path d="M730,206 L730,338" fill="none" stroke="#FF6B3D" stroke-width="1.8" marker-end="url(#h2-coral)"/>
+  <line x1="546" y1="374" x2="484" y2="374" stroke="#B39DDB" stroke-width="1.8" marker-end="url(#h2-purple)"/>
+
+  <!-- Feedback path routed cleanly through left gutter x=36, outside both containers' headers -->
+  <path d="M196,374 L36,374 L36,288 L332,288 L332,238" fill="none" stroke="#B39DDB" stroke-width="1.8" stroke-dasharray="5 4" class="flow" marker-end="url(#h2-purple)"/>
+  <text x="130" y="364" text-anchor="middle" font-size="11" fill="#B39DDB">guides next task</text>
+  <text x="130" y="389" text-anchor="middle" font-size="11" fill="#8FA39B">(starts fresh from H0)</text>
+
+  <!-- Animated flow pulses strictly along connectors (never over box labels) -->
+  <g class="anim">
+    <circle r="5.5" fill="#14B88A" stroke="#0E1412" stroke-width="1.8">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M206,172 L231,172 L231,140 L254,140" keyTimes="0;0.18;1" keyPoints="0;1;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.01;0.17;0.19;1" values="0;1;1;0;0"/>
+    </circle>
+    <circle r="5.5" fill="#5AA9E6" stroke="#0E1412" stroke-width="1.8">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M206,172 L231,172 L231,210 L254,210" keyTimes="0;0.18;1" keyPoints="0;1;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.01;0.17;0.19;1" values="0;1;1;0;0"/>
+    </circle>
+    <circle r="5.5" fill="#14B88A" stroke="#0E1412" stroke-width="1.8">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M408,140 L435,140 L435,162 L460,162" keyTimes="0;0.20;0.34;1" keyPoints="0;0;1;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.19;0.21;0.33;0.35;1" values="0;0;1;1;0;0"/>
+    </circle>
+    <circle r="5.5" fill="#FF6B3D" stroke="#0E1412" stroke-width="1.8">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M600,172 L654,172" keyTimes="0;0.36;0.46;1" keyPoints="0;0;1;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.35;0.37;0.45;0.47;1" values="0;0;1;1;0;0"/>
+    </circle>
+    <circle r="5.5" fill="#FF6B3D" stroke="#0E1412" stroke-width="1.8">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M730,206 L730,338" keyTimes="0;0.48;0.60;1" keyPoints="0;0;1;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.47;0.49;0.59;0.61;1" values="0;0;1;1;0;0"/>
+    </circle>
+    <circle r="5.5" fill="#B39DDB" stroke="#0E1412" stroke-width="1.8">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M196,374 L36,374 L36,288 L332,288 L332,238" keyTimes="0;0.62;0.96;1" keyPoints="0;0;1;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.61;0.63;0.95;0.97;1" values="0;0;1;1;0;0"/>
+    </circle>
+  </g>
+
+  <!-- Static fallback markers on connectors for reduced motion -->
+  <g class="static-fallback">
+    <circle cx="435" cy="162" r="4.5" fill="#14B88A"/>
+    <circle cx="627" cy="172" r="4.5" fill="#FF6B3D"/>
+    <circle cx="730" cy="288" r="4.5" fill="#FF6B3D"/>
+    <circle cx="36" cy="330" r="4.5" fill="#B39DDB"/>
+  </g>
+
+  <text x="36" y="458" font-size="11.5" fill="#8FA39B">Source: Xu et al., Harness2 (arXiv:2610.14224, Oct 2026). Model weights and improvement algorithm stay fixed; the library evolves.</text>
+</svg>

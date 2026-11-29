@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="1410" height="780" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Anatomy of an agent harness: six surrounding subsystems and an interface layer wrap a frozen model and its core execution loop, spanning from a 100-line bash loop to a million-line platform.</title>
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#14B88A"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FF6B3D"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8FA39B"/>
+    </marker>
+  </defs>
+  <rect width="940" height="520" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" font-size="16" font-weight="600" fill="#DCE7E2">Anatomy of an agent harness (Agent = Model + Harness)</text>
+  <text x="36" y="60" font-size="12" fill="#8FA39B">Seven canonical subsystems observed across 11 coding agents (Barbaste et al., pinned July 2026)</text>
+
+  <!-- Outer harness boundary -->
+  <rect x="36" y="78" width="868" height="338" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="52" y="100" font-size="11.5" font-family="IBM Plex Mono, Menlo, monospace" fill="#14B88A">HARNESS RUNTIME (everything except model weights)</text>
+
+  <!-- Interface bar well above side columns -->
+  <rect x="276" y="112" width="388" height="32" rx="8" fill="#16201C" stroke="#3A4A44" stroke-width="1.5"/>
+  <text x="470" y="132" text-anchor="middle" font-size="12" fill="#DCE7E2">Interface layer: CLI / TUI / IDE (ACP) / HTTP / SDK</text>
+  <line x1="470" y1="144" x2="470" y2="188" stroke="#8FA39B" stroke-width="1.6" marker-end="url(#arr-muted)"/>
+
+  <!-- Central core: Agent loop + Frozen Model -->
+  <rect x="338" y="190" width="264" height="126" rx="12" fill="#0F3D31" stroke="#14B88A" stroke-width="2"/>
+  <text x="470" y="215" text-anchor="middle" font-size="13.5" font-weight="600" fill="#DCE7E2">1. Agent loop</text>
+  <text x="470" y="233" text-anchor="middle" font-size="11.5" fill="#8FA39B">plan -> act -> observe -> stop rules</text>
+
+  <rect x="376" y="250" width="188" height="48" rx="9" fill="#16201C" stroke="#FF6B3D" stroke-width="2"/>
+  <text x="470" y="271" text-anchor="middle" font-size="13" font-weight="600" fill="#DCE7E2">Frozen LLM</text>
+  <text x="470" y="288" text-anchor="middle" font-size="11" fill="#FF8A65">weights fixed at runtime</text>
+
+  <!-- Left column (subsystems 2, 3, 4), starts cleanly below interface bar -->
+  <rect x="56" y="158" width="228" height="70" rx="10" fill="#16201C" stroke="#5AA9E6" stroke-width="1.6"/>
+  <text x="72" y="182" font-size="13" font-weight="600" fill="#DCE7E2">2. LLM integration</text>
+  <text x="72" y="200" font-size="11.5" fill="#8FA39B">provider APIs, routing,</text>
+  <text x="72" y="216" font-size="11.5" fill="#8FA39B">prompt assembly, cache layout</text>
+
+  <rect x="56" y="242" width="228" height="70" rx="10" fill="#16201C" stroke="#14B88A" stroke-width="1.6"/>
+  <text x="72" y="266" font-size="13" font-weight="600" fill="#DCE7E2">3. Tools &amp; actions</text>
+  <text x="72" y="284" font-size="11.5" fill="#8FA39B">bash, file edits, grep/glob,</text>
+  <text x="72" y="300" font-size="11.5" fill="#8FA39B">deferred tool search</text>
+
+  <rect x="56" y="326" width="228" height="72" rx="10" fill="#16201C" stroke="#B39DDB" stroke-width="1.6"/>
+  <text x="72" y="350" font-size="13" font-weight="600" fill="#DCE7E2">4. Memory &amp; context</text>
+  <text x="72" y="368" font-size="11.5" fill="#8FA39B">compaction, AGENTS.md,</text>
+  <text x="72" y="384" font-size="11.5" fill="#8FA39B">session trees, durable notes</text>
+
+  <!-- Right column (subsystems 5, 6, 7) -->
+  <rect x="656" y="158" width="228" height="70" rx="10" fill="#16201C" stroke="#FF6B3D" stroke-width="1.6"/>
+  <text x="672" y="182" font-size="13" font-weight="600" fill="#DCE7E2">5. Safety &amp; permissions</text>
+  <text x="672" y="200" font-size="11.5" fill="#8FA39B">OS sandboxes, policy rules,</text>
+  <text x="672" y="216" font-size="11.5" fill="#8FA39B">approvals, secret redaction</text>
+
+  <rect x="656" y="242" width="228" height="70" rx="10" fill="#16201C" stroke="#4DD0E1" stroke-width="1.6"/>
+  <text x="672" y="266" font-size="13" font-weight="600" fill="#DCE7E2">6. Orchestration</text>
+  <text x="672" y="284" font-size="11.5" fill="#8FA39B">subagents, parallel reads,</text>
+  <text x="672" y="300" font-size="11.5" fill="#8FA39B">cache-sharing forks, ACP</text>
+
+  <rect x="656" y="326" width="228" height="72" rx="10" fill="#16201C" stroke="#14B88A" stroke-width="1.6"/>
+  <text x="672" y="350" font-size="13" font-weight="600" fill="#DCE7E2">7. Extensibility</text>
+  <text x="672" y="368" font-size="11.5" fill="#8FA39B">SKILL.md on-demand skills,</text>
+  <text x="672" y="384" font-size="11.5" fill="#8FA39B">MCP servers, hooks, plugins</text>
+
+  <!-- Clean routed connectors to central loop -->
+  <path d="M284,193 L311,193 L311,220 L336,220" fill="none" stroke="#14B88A" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="284" y1="277" x2="336" y2="277" stroke="#14B88A" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <path d="M284,362 L311,362 L311,298 L336,298" fill="none" stroke="#14B88A" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <path d="M602,220 L629,220 L629,193 L654,193" fill="none" stroke="#FF6B3D" stroke-width="1.6" marker-end="url(#arr-coral)"/>
+  <line x1="602" y1="277" x2="654" y2="277" stroke="#14B88A" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <path d="M602,298 L629,298 L629,362 L654,362" fill="none" stroke="#14B88A" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Session substrate bar below center -->
+  <rect x="338" y="346" width="264" height="52" rx="8" fill="#16201C" stroke="#3A4A44" stroke-width="1.5"/>
+  <text x="470" y="368" text-anchor="middle" font-size="12" font-weight="500" fill="#DCE7E2">Session substrate</text>
+  <text x="470" y="385" text-anchor="middle" font-size="11" fill="#8FA39B">event log, replay, resume, telemetry</text>
+  <line x1="470" y1="316" x2="470" y2="344" stroke="#8FA39B" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Spectrum footer -->
+  <rect x="36" y="434" width="424" height="60" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1.4"/>
+  <text x="52" y="457" font-size="12" font-weight="600" fill="#DCE7E2">Minimal floor (Mini-SWE-Agent, ~100-line loop)</text>
+  <text x="52" y="477" font-size="11.5" fill="#8FA39B">while loop + 1 bash tool + unbounded history + step/cost cap</text>
+
+  <rect x="480" y="434" width="424" height="60" rx="10" fill="#16201C" stroke="#14B88A" stroke-width="1.4"/>
+  <text x="496" y="457" font-size="12" font-weight="600" fill="#DCE7E2">Full platform (Codex / OpenHands / Claude Code)</text>
+  <text x="496" y="477" font-size="11.5" fill="#8FA39B">OS sandboxes, 25-43 tools, compaction, subagents, SDKs</text>
+</svg>
