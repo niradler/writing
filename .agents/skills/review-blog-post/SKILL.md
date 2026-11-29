@@ -72,7 +72,7 @@ Inspect the post across four lenses. Consult [references/slop-catalog.md](refere
 
 ### Lens 4: Visuals and Blog Compliance
 
-- **Cover image gate (P0 blocker)**: confirm frontmatter defines both `cover` (pointing to an existing local raster image under `site/public/media/<slug>/`, 16:9 PNG/JPG) and specific `coverAlt`. **Never approve or merge a post PR without a cover image.**
+- **Cover image gate (P0 blocker)**: confirm frontmatter defines both `cover` (pointing to an existing local raster image under `site/public/media/<slug>/`, 16:9 PNG/JPG) and specific `coverAlt`. Visually inspect the cover: flag generic sci-fi/decorative filler unrelated to the thesis, images that fail at thumbnail size, garbled icons, or spelling errors in diagram labels. **Never approve or merge a post PR without a verified cover image.**
 - **Visual opportunities**: flag dense multi-step flows, architectures, or numeric comparisons that would be much clearer as an SVG diagram (see `blog-diagrams`) or data chart.
 - **SVG hygiene** (if SVGs exist): check `role="img"`, `<title>`, `prefers-reduced-motion: reduce`, valid `<defs>` marker references, monotonic SMIL `keyTimes` within `[0, 1]`, and legible contrast.
 - **Frontmatter & links**: verify `sourceUrl`/`originalUrl` match the slug, `description` is concrete, all inline images live under `/media/<slug>/` with descriptive alt text, and `npm run check` passes.

@@ -9,13 +9,26 @@ Build visuals that carry real technical information and look native to Piece by 
 
 ## Choose the Right Visual
 
-| When the post explains...                                         | Use                                        | Example                                                                                 |
-| ----------------------------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------- |
-| Every published post's hero / social card (mandatory)             | **16:9 Raster Cover** (`cover.jpg`/`.png`) | Dark isometric editorial illustration (zero text, matching recent covers) or hero chart |
-| A feedback loop, state machine, gating rule, or message protocol  | **Animated SVG** (SMIL / CSS)              | Candidate revisions entering a noise-band gate and dropping into reverted vs promoted   |
-| Multi-component architecture, before/after comparison, or 2x2 map | **Static SVG**                             | Side-by-side "Without a hub" vs "With a hub" topology                                   |
-| Quantitative runs, latency/cost trade-offs, or distributions      | **Data chart** (PNG or SVG from real data) | Scatter of wall-clock time vs cost per run with labeled clusters                        |
-| Short linear command flow or small text hierarchy                 | **Code block or table**                    | Don't draw an SVG when a 6-line table is faster to scan                                 |
+| When the post explains...                                         | Use                                        | Example                                                                                                 |
+| ----------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Every published post's hero / social card (mandatory)             | **16:9 Raster Cover** (`cover.jpg`/`.png`) | Explanatory diagram (e.g. `harness-engineering/cover.jpg`), literal scene, metaphor, or hero data chart |
+| A feedback loop, state machine, gating rule, or message protocol  | **Animated SVG** (SMIL / CSS)              | Candidate revisions entering a noise-band gate and dropping into reverted vs promoted                   |
+| Multi-component architecture, before/after comparison, or 2x2 map | **Static SVG**                             | Side-by-side "Without a hub" vs "With a hub" topology                                                   |
+| Quantitative runs, latency/cost trade-offs, or distributions      | **Data chart** (PNG or SVG from real data) | Scatter of wall-clock time vs cost per run with labeled clusters                                        |
+| Short linear command flow or small text hierarchy                 | **Code block or table**                    | Don't draw an SVG when a 6-line table is faster to scan                                                 |
+
+## Cover Image Workflow
+
+Never default to generic dark-sci-fi renders, glowing orbs, robot arms, or decorative filler that does not connect to the article's claim. Follow this repeatable workflow for every cover (`16:9`, `1280x720` or wider):
+
+1. **Write the post's actual claim in one sentence** before generating anything. The cover must communicate that claim, not just decorate the topic.
+2. **Test up to three distinct visual jobs** before polishing:
+   - **Explanatory diagram** _(default best performer for architecture, concept, and systems posts)_: bright, clean light-canvas 3D/editorial visual that shows input -> mechanism -> outcome at a glance (reference style: `site/public/media/your-database-already-has-an-authorization-system-you-re-just-not-using-it/cover.png` and `site/public/media/harness-engineering/cover.jpg`). Keep labels short, bold, and perfectly spelled.
+   - **Literal scene**: authentic daylight desk, terminal, diff, or notebook shot directly tied to the workflow. Avoid tiny unreadable terminal walls.
+   - **Metaphor**: a concrete physical object or real-world rig expressing the mechanism cleanly without sci-fi clichés.
+   - _(For benchmark-first posts, the post's own hero data chart can also serve directly as the cover.)_
+3. **Judge at thumbnail size (~320-400px wide) before polishing.** A detailed full-size image that turns to visual noise in the blog feed fails the cover job. Put candidate images in a preview folder (for example `/tmp/<slug>-cover-preview`) so the author can compare them at icon/thumbnail size and pick the direction.
+4. **Inspect and refine the winner.** Check every word for typos and every icon for garbled strokes at full resolution; run a targeted refinement pass if any icon or letter is off. Save to `site/public/media/<slug>/cover.jpg` (or `.png`) and write a specific `coverAlt` matching the final image.
 
 ## Piece by Piece SVG Design System
 
