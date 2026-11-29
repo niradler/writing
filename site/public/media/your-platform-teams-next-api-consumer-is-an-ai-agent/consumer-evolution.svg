@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="1760" height="820" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Evolution of internal platform consumers from UI-first humans to API-first services to agent-first AI systems, showing how discovery, contracts, auth, and success signals change while the underlying platform stays the same.</title>
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#56645F"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#14B88A"/>
+    </marker>
+  </defs>
+  <style>
+    .title{fill:#DCE7E2;font-size:16px;font-weight:600}
+    .sub{fill:#8FA39B;font-size:12px}
+    .col-head{fill:#DCE7E2;font-size:14px;font-weight:600}
+    .col-tag{font-size:11px;font-weight:600;letter-spacing:0.4px}
+    .label{fill:#8FA39B;font-size:11px;font-weight:600}
+    .val{fill:#DCE7E2;font-size:12px}
+    .foot{fill:#DCE7E2;font-size:12.5px;font-weight:500}
+  </style>
+
+  <rect width="880" height="410" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" class="title">Same platform, three generations of consumers</text>
+  <text x="36" y="60" class="sub">Each generation expands the interface contract from pixels to syntax to runtime semantics</text>
+
+  <rect x="36" y="84" width="244" height="244" rx="12" fill="#16201C" stroke="#26332E" stroke-width="1.5"/>
+  <rect x="52" y="100" width="64" height="22" rx="11" fill="#56645F" fill-opacity="0.28"/>
+  <text x="84" y="115" text-anchor="middle" fill="#8FA39B" class="col-tag">GEN 1</text>
+  <text x="126" y="116" class="col-head">UI-First</text>
+  <text x="52" y="140" class="sub">Consumer: Human operator</text>
+  <line x1="52" y1="152" x2="264" y2="152" stroke="#26332E"/>
+
+  <text x="52" y="172" class="label">DISCOVERY</text>
+  <text x="52" y="188" class="val">Navigation menus and docs</text>
+
+  <text x="52" y="212" class="label">CONTRACT</text>
+  <text x="52" y="228" class="val">Dashboards, forms, visual tables</text>
+
+  <text x="52" y="252" class="label">AUTH</text>
+  <text x="52" y="268" class="val">SSO, MFA, interactive RBAC</text>
+
+  <text x="52" y="292" class="label">SUCCESS SIGNAL</text>
+  <text x="52" y="308" class="val">Human spots root cause</text>
+
+  <line x1="284" y1="206" x2="314" y2="206" stroke="#56645F" stroke-width="2" marker-end="url(#arr-muted)"/>
+
+  <rect x="318" y="84" width="244" height="244" rx="12" fill="#16201C" stroke="#3A4A44" stroke-width="1.5"/>
+  <rect x="334" y="100" width="64" height="22" rx="11" fill="#5AA9E6" fill-opacity="0.18"/>
+  <text x="366" y="115" text-anchor="middle" fill="#5AA9E6" class="col-tag">GEN 2</text>
+  <text x="408" y="116" class="col-head">API-First</text>
+  <text x="334" y="140" class="sub">Consumer: Hardcoded service</text>
+  <line x1="334" y1="152" x2="546" y2="152" stroke="#26332E"/>
+
+  <text x="334" y="172" class="label">DISCOVERY</text>
+  <text x="334" y="188" class="val">OpenAPI / gRPC at build time</text>
+
+  <text x="334" y="212" class="label">CONTRACT</text>
+  <text x="334" y="228" class="val">Strict JSON schemas, 1:1 CRUD</text>
+
+  <text x="334" y="252" class="label">AUTH</text>
+  <text x="334" y="268" class="val">Static keys or service OAuth</text>
+
+  <text x="334" y="292" class="label">SUCCESS SIGNAL</text>
+  <text x="334" y="308" class="val">HTTP 200 and low p99 latency</text>
+
+  <line x1="566" y1="206" x2="596" y2="206" stroke="#14B88A" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <rect x="600" y="84" width="244" height="244" rx="12" fill="#0F3D31" stroke="#14B88A" stroke-width="1.8"/>
+  <rect x="616" y="100" width="64" height="22" rx="11" fill="#14B88A" fill-opacity="0.22"/>
+  <text x="648" y="115" text-anchor="middle" fill="#14B88A" class="col-tag">GEN 3</text>
+  <text x="690" y="116" class="col-head">Agent-First</text>
+  <text x="616" y="140" class="sub">Consumer: AI agent with intent</text>
+  <line x1="616" y1="152" x2="828" y2="152" stroke="#14B88A" stroke-opacity="0.35"/>
+
+  <text x="616" y="172" class="label">DISCOVERY</text>
+  <text x="616" y="188" class="val">Runtime search or Code Mode</text>
+
+  <text x="616" y="212" class="label">CONTRACT</text>
+  <text x="616" y="228" class="val">Task tools, bounded payloads</text>
+
+  <text x="616" y="252" class="label">AUTH</text>
+  <text x="616" y="268" class="val">Scoped OAuth 2.1 + HIL gates</text>
+
+  <text x="616" y="292" class="label">SUCCESS SIGNAL</text>
+  <text x="616" y="308" class="val">Verified task outcome + cost</text>
+
+  <rect x="36" y="346" width="808" height="38" rx="8" fill="#121A17" stroke="#26332E"/>
+  <text x="440" y="369" text-anchor="middle" class="foot">Underlying platform stays the same (Kubernetes, Git, CI, telemetry): <tspan fill="#FF8A65" font-weight="600">HTTP 200 no longer equals task success.</tspan></text>
+</svg>

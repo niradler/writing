@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="1920" height="1000" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Side-by-side comparison of point-to-point agent-to-MCP sprawl versus a governed MCP gateway that centralizes header routing, permission-aware discovery, tool pinning, credential isolation, and auditing while domain teams own individual MCP servers, evals, and backend authorization.</title>
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#FF6B6B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#14B88A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#5AA9E6"/>
+    </marker>
+  </defs>
+  <style>
+    .title{fill:#DCE7E2;font-size:15px;font-weight:600}
+    .sub{fill:#8FA39B;font-size:12px}
+    .node-t{fill:#DCE7E2;font-size:13px;font-weight:600}
+    .node-s{fill:#8FA39B;font-size:11px}
+    .pill{fill:#DCE7E2;font-size:11px;font-family:IBM Plex Mono, Menlo, monospace}
+    .bad{fill:#FF6B6B;font-size:11.5px}
+    .good{fill:#14B88A;font-size:11.5px}
+    .note{fill:#8FA39B;font-size:11.5px}
+  </style>
+
+  <rect width="960" height="500" rx="16" fill="#0E1412"/>
+
+  <line x1="450" y1="30" x2="450" y2="470" stroke="#26332E" stroke-width="1.5"/>
+
+  <text x="32" y="42" class="title">Without a gateway: N x M sprawl</text>
+  <text x="32" y="62" class="sub">Every agent carries its own credentials and unpinned catalogs</text>
+
+  <rect x="32" y="96" width="136" height="56" rx="10" fill="#16201C" stroke="#3A4A44"/>
+  <text x="100" y="120" text-anchor="middle" class="node-t">Coding Agent</text>
+  <text x="100" y="138" text-anchor="middle" class="node-s">IDE / CLI sessions</text>
+
+  <rect x="32" y="182" width="136" height="56" rx="10" fill="#16201C" stroke="#3A4A44"/>
+  <text x="100" y="206" text-anchor="middle" class="node-t">SRE Agent</text>
+  <text x="100" y="224" text-anchor="middle" class="node-s">Incident triage</text>
+
+  <rect x="32" y="268" width="136" height="56" rx="10" fill="#16201C" stroke="#3A4A44"/>
+  <text x="100" y="292" text-anchor="middle" class="node-t">Ops Agent</text>
+  <text x="100" y="310" text-anchor="middle" class="node-s">Scheduled jobs</text>
+
+  <rect x="282" y="96" width="142" height="56" rx="10" fill="#16201C" stroke="#3A4A44"/>
+  <text x="353" y="120" text-anchor="middle" class="node-t">Kubernetes MCP</text>
+  <text x="353" y="138" text-anchor="middle" class="node-s">Raw cluster creds</text>
+
+  <rect x="282" y="182" width="142" height="56" rx="10" fill="#16201C" stroke="#3A4A44"/>
+  <text x="353" y="206" text-anchor="middle" class="node-t">Git and CI MCP</text>
+  <text x="353" y="224" text-anchor="middle" class="node-s">Broad PAT / tokens</text>
+
+  <rect x="282" y="268" width="142" height="56" rx="10" fill="#16201C" stroke="#3A4A44"/>
+  <text x="353" y="292" text-anchor="middle" class="node-t">Telemetry MCP</text>
+  <text x="353" y="310" text-anchor="middle" class="node-s">Unbounded queries</text>
+
+  <line x1="168" y1="120" x2="278" y2="120" stroke="#FF6B6B" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <line x1="168" y1="126" x2="278" y2="204" stroke="#FF6B6B" stroke-opacity="0.6" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <line x1="168" y1="132" x2="278" y2="288" stroke="#FF6B6B" stroke-opacity="0.5" stroke-width="1.4" marker-end="url(#arr-red)"/>
+
+  <line x1="168" y1="204" x2="278" y2="126" stroke="#FF6B6B" stroke-opacity="0.6" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <line x1="168" y1="210" x2="278" y2="210" stroke="#FF6B6B" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <line x1="168" y1="216" x2="278" y2="294" stroke="#FF6B6B" stroke-opacity="0.6" stroke-width="1.4" marker-end="url(#arr-red)"/>
+
+  <line x1="168" y1="290" x2="278" y2="132" stroke="#FF6B6B" stroke-opacity="0.5" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <line x1="168" y1="296" x2="278" y2="216" stroke="#FF6B6B" stroke-opacity="0.6" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <line x1="168" y1="302" x2="278" y2="302" stroke="#FF6B6B" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#arr-red)"/>
+
+  <rect x="32" y="352" width="392" height="114" rx="10" fill="#121A17" stroke="#FF6B6B" stroke-opacity="0.45" stroke-dasharray="5 4"/>
+  <text x="48" y="376" class="bad">Failure modes at enterprise scale:</text>
+  <text x="48" y="398" class="note">- Standing secrets copied into every agent runtime</text>
+  <text x="48" y="418" class="note">- Full tool schemas dumped upfront, no permission filtering</text>
+  <text x="48" y="438" class="note">- Silent rug pulls, no central audit, no approval gate</text>
+  <text x="48" y="458" class="note">- Sticky sessions break behind plain load balancers</text>
+
+  <text x="480" y="42" class="title">With a governed MCP gateway</text>
+  <text x="480" y="62" class="sub">Platform owns the control plane. Domain teams own servers and authz.</text>
+
+  <rect x="480" y="96" width="110" height="56" rx="10" fill="#16201C" stroke="#5AA9E6"/>
+  <text x="535" y="120" text-anchor="middle" class="node-t">Coding</text>
+  <text x="535" y="138" text-anchor="middle" class="node-s">Delegated</text>
+
+  <rect x="480" y="182" width="110" height="56" rx="10" fill="#16201C" stroke="#5AA9E6"/>
+  <text x="535" y="206" text-anchor="middle" class="node-t">SRE Agent</text>
+  <text x="535" y="224" text-anchor="middle" class="node-s">Read + HIL</text>
+
+  <rect x="480" y="268" width="110" height="56" rx="10" fill="#16201C" stroke="#5AA9E6"/>
+  <text x="535" y="292" text-anchor="middle" class="node-t">Ops Job</text>
+  <text x="535" y="310" text-anchor="middle" class="node-s">Workload ID</text>
+
+  <rect x="622" y="90" width="166" height="240" rx="12" fill="#0F3D31" stroke="#14B88A" stroke-width="1.8"/>
+  <text x="705" y="114" text-anchor="middle" class="node-t">MCP Gateway</text>
+  <text x="705" y="131" text-anchor="middle" class="node-s">Platform team owns</text>
+  <line x1="636" y1="142" x2="774" y2="142" stroke="#14B88A" stroke-opacity="0.35"/>
+
+  <rect x="634" y="152" width="142" height="24" rx="6" fill="#121A17"/>
+  <text x="705" y="168" text-anchor="middle" class="pill">Mcp-Method / Name</text>
+
+  <rect x="634" y="184" width="142" height="24" rx="6" fill="#121A17"/>
+  <text x="705" y="200" text-anchor="middle" class="pill">Scoped discovery</text>
+
+  <rect x="634" y="216" width="142" height="24" rx="6" fill="#121A17"/>
+  <text x="705" y="232" text-anchor="middle" class="pill">Tool pin + policy</text>
+
+  <rect x="634" y="248" width="142" height="24" rx="6" fill="#121A17"/>
+  <text x="705" y="264" text-anchor="middle" class="pill">Token swap + HIL</text>
+
+  <rect x="634" y="280" width="142" height="24" rx="6" fill="#121A17"/>
+  <text x="705" y="296" text-anchor="middle" class="pill">Audit + feedback</text>
+
+  <rect x="818" y="96" width="114" height="56" rx="10" fill="#16201C" stroke="#14B88A"/>
+  <text x="875" y="120" text-anchor="middle" class="node-t">K8s MCP</text>
+  <text x="875" y="138" text-anchor="middle" class="node-s">+ K8s RBAC</text>
+
+  <rect x="818" y="182" width="114" height="56" rx="10" fill="#16201C" stroke="#14B88A"/>
+  <text x="875" y="206" text-anchor="middle" class="node-t">Git / CI MCP</text>
+  <text x="875" y="224" text-anchor="middle" class="node-s">+ repo authz</text>
+
+  <rect x="818" y="268" width="114" height="56" rx="10" fill="#16201C" stroke="#14B88A"/>
+  <text x="875" y="292" text-anchor="middle" class="node-t">Metrics MCP</text>
+  <text x="875" y="310" text-anchor="middle" class="node-s">+ tenant ACL</text>
+
+  <line x1="590" y1="124" x2="618" y2="165" stroke="#5AA9E6" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="590" y1="210" x2="618" y2="210" stroke="#5AA9E6" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="590" y1="296" x2="618" y2="255" stroke="#5AA9E6" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <line x1="788" y1="165" x2="814" y2="124" stroke="#14B88A" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="788" y1="210" x2="814" y2="210" stroke="#14B88A" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="788" y1="255" x2="814" y2="296" stroke="#14B88A" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <rect x="480" y="352" width="452" height="114" rx="10" fill="#121A17" stroke="#14B88A" stroke-opacity="0.45"/>
+  <text x="496" y="376" class="good">Clear ownership boundary:</text>
+  <text x="496" y="398" class="note">- Platform team: gateway, OAuth 2.1/CIMD, pinning, audit, feedback sink</text>
+  <text x="496" y="418" class="note">- Domain teams: task-shaped tools, bounded outputs, domain evals</text>
+  <text x="496" y="438" class="note">- Backend authz still enforced per service (never gateway-only)</text>
+  <text x="496" y="458" class="note">- Stateless 2026-07-28 HTTP scales behind plain load balancers</text>
+</svg>
