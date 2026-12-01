@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="1760" height="800" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Harbor evaluation pipeline: synthetic and private real taxpayer documents are baked into a container where Claude Code runs with a skill version and writes result.json; only after the agent exits does Harbor upload tests/answer.json and run grade.py.</title>
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14B88A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8FA39B"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF6B3D"/>
+    </marker>
+  </defs>
+  <style>
+    .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+    .sub { fill: #8FA39B; font-size: 12px; }
+    .zone { fill: #8FA39B; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; }
+    .nt { fill: #DCE7E2; font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .ns { fill: #8FA39B; font-size: 11px; text-anchor: middle; }
+    .mono { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; text-anchor: middle; }
+    .barrier-t { fill: #FF8A65; font-size: 11px; font-weight: 600; text-anchor: middle; }
+  </style>
+  <rect width="880" height="400" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" class="title">Isolated Harbor evaluation harness</text>
+  <text x="36" y="60" class="sub">The agent sees only /app/docs inside the container; tests/answer.json is uploaded only after the agent finishes</text>
+
+  <!-- Zone 1: Inputs -->
+  <text x="36" y="94" class="zone">1. TASK INPUTS</text>
+  <rect x="36" y="106" width="174" height="68" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="123" y="132" class="nt">17 synthetic cases</text>
+  <text x="123" y="150" class="ns">106, 867, IBKR, receipts</text>
+  <text x="123" y="165" class="ns">cases/src/ (all fake)</text>
+
+  <rect x="36" y="190" width="174" height="68" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="123" y="216" class="nt">3 real tax years</text>
+  <text x="123" y="234" class="ns">2023-2025 filed returns</text>
+  <text x="123" y="249" class="ns">private/ (git-ignored)</text>
+
+  <rect x="36" y="274" width="174" height="58" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="123" y="298" class="mono">--skill &lt;dir&gt; | none</text>
+  <text x="123" y="317" class="ns">frozen in skill-versions/</text>
+
+  <!-- Arrows into Container -->
+  <line x1="210" y1="140" x2="250" y2="140" stroke="#8FA39B" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="210" y1="224" x2="250" y2="224" stroke="#8FA39B" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="210" y1="303" x2="250" y2="303" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <!-- Zone 2: Container -->
+  <text x="256" y="94" class="zone">2. DOCKER CONTAINER (AGENT RUN)</text>
+  <rect x="256" y="106" width="318" height="226" rx="12" fill="#121A17" stroke="#14B88A" stroke-width="1.2"/>
+
+  <!-- Top row inside container -->
+  <rect x="276" y="124" width="122" height="52" rx="8" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="337" y="146" class="mono">/app/docs</text>
+  <text x="337" y="164" class="ns">baked into image</text>
+
+  <line x1="398" y1="150" x2="428" y2="150" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <rect x="434" y="124" width="122" height="52" rx="8" fill="#0F3D31" stroke="#14B88A" stroke-width="1"/>
+  <text x="495" y="146" class="nt">Claude Code</text>
+  <text x="495" y="164" class="ns">extracts facts.json</text>
+
+  <!-- Arrow down from Claude Code to taxcalc -->
+  <line x1="495" y1="176" x2="495" y2="202" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <!-- Bottom row inside container -->
+  <rect x="434" y="208" width="122" height="52" rx="8" fill="#0F3D31" stroke="#14B88A" stroke-width="1"/>
+  <text x="495" y="230" class="mono">taxcalc.py</text>
+  <text x="495" y="248" class="ns">163-line deterministic</text>
+
+  <line x1="434" y1="234" x2="404" y2="234" stroke="#FF6B3D" stroke-width="1.5" marker-end="url(#arr-coral)"/>
+
+  <rect x="276" y="208" width="122" height="52" rx="8" fill="#16201C" stroke="#FF6B3D" stroke-width="1"/>
+  <text x="337" y="230" class="nt">Reviewer agent</text>
+  <text x="337" y="248" class="ns">checks docs vs facts</text>
+
+  <!-- Output bar inside container -->
+  <rect x="276" y="276" width="280" height="38" rx="8" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="416" y="299" class="mono">/app/output/result.json + notes.md</text>
+
+  <!-- Isolation Barrier -->
+  <line x1="606" y1="98" x2="606" y2="346" stroke="#FF6B3D" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="578" y="138" width="56" height="40" rx="6" fill="#0E1412" stroke="#FF6B3D" stroke-width="1"/>
+  <text x="606" y="155" class="barrier-t">post-run</text>
+  <text x="606" y="169" class="barrier-t">upload</text>
+
+  <!-- Routed arrow from /app/output/result.json into tests/grade.py -->
+  <path d="M 556 295 H 592 V 245 H 640" fill="none" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <!-- Zone 3: Verifier -->
+  <text x="646" y="94" class="zone">3. VERIFIER &amp; SCORING</text>
+  <rect x="646" y="106" width="198" height="82" rx="10" fill="#16201C" stroke="#FF6B3D" stroke-width="1"/>
+  <text x="745" y="132" class="mono">tests/answer.json</text>
+  <text x="745" y="152" class="ns">11 assessment fields</text>
+  <text x="745" y="168" class="ns">never visible to the agent</text>
+
+  <line x1="745" y1="188" x2="745" y2="210" stroke="#FF6B3D" stroke-width="1.5" marker-end="url(#arr-coral)"/>
+
+  <rect x="646" y="216" width="198" height="58" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1"/>
+  <text x="745" y="240" class="mono">tests/grade.py</text>
+  <text x="745" y="258" class="ns">±₪100 balance (x3), ±0.5% fields</text>
+
+  <line x1="745" y1="274" x2="745" y2="288" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <rect x="646" y="294" width="198" height="44" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="745" y="313" class="mono">tools/score.py</text>
+  <text x="745" y="328" class="ns">reward, cost, min, reviewer rate</text>
+
+  <!-- Footer -->
+  <text x="36" y="376" class="sub">Sanity checks run before paying for model tokens: -a nop scores 0.00 on every task; -a oracle scores 1.00 on all 17 tasks.</text>
+</svg>
