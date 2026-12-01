@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 464" width="1640" height="928" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Model comparison across Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 with no skill versus the tax skill on real 2023-2025 assessments and 17 synthetic cases: Haiku with the skill (0.87 real, 1.00 synthetic) beats Opus without it (0.60 real, 0.58 synthetic).</title>
+  <style>
+    .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+    .sub { fill: #8FA39B; font-size: 12px; }
+    .panel-t { fill: #DCE7E2; font-size: 13px; font-weight: 600; }
+    .lbl { fill: #DCE7E2; font-size: 12.5px; font-weight: 500; }
+    .muted { fill: #8FA39B; font-size: 11px; }
+    .val { fill: #DCE7E2; font-size: 11px; font-weight: 600; }
+    .val-dim { fill: #8FA39B; font-size: 11px; font-weight: 500; }
+    .accent { fill: #FF8A65; font-size: 10.5px; font-weight: 600; }
+  </style>
+  <rect width="820" height="464" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" class="title">The skill matters more than the model</text>
+  <text x="36" y="60" class="sub">Mean reward (0 to 1) across Claude 5.5 models: no skill vs skill v3 (real 2023-25) and skill v5 (17 synthetic cases incl. 2026)</text>
+
+  <!-- Legend -->
+  <rect x="36" y="76" width="12" height="10" rx="2" fill="#56645F"/>
+  <text x="54" y="85" class="muted">No skill (vanilla)</text>
+  <rect x="170" y="76" width="12" height="10" rx="2" fill="#14B88A"/>
+  <text x="188" y="85" class="muted">With skill</text>
+  <rect x="268" y="76" width="12" height="10" rx="2" fill="#FF6B3D"/>
+  <text x="286" y="85" class="muted">Best real-return combo (Sonnet + skill, $0.52/run)</text>
+
+  <!-- Left panel: Real 2023-2025 -->
+  <rect x="36" y="102" width="364" height="282" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+  <text x="54" y="128" class="panel-t">Real filed assessments (2023-25, 6 trials each)</text>
+  <text x="54" y="145" class="muted">Reward · balances within ₪100 · avg cost/run</text>
+
+  <!-- Scale lines left: x=126 (0.0) to x=276 (1.0), width=150 -->
+  <line x1="126" y1="164" x2="126" y2="352" stroke="#26332E" stroke-width="1"/>
+  <line x1="201" y1="164" x2="201" y2="352" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="276" y1="164" x2="276" y2="352" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Opus no-skill reference line at 0.60 -> 126 + 90 = 216 -->
+  <line x1="216" y1="164" x2="216" y2="356" stroke="#FF8A65" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+  <text x="126" y="370" text-anchor="middle" class="muted">0.0</text>
+  <text x="216" y="370" text-anchor="middle" class="accent">0.60 Opus</text>
+  <text x="276" y="370" text-anchor="middle" class="muted">1.0</text>
+
+  <!-- Haiku 5.5 real -->
+  <text x="54" y="187" class="lbl">Haiku 5.5</text>
+  <text x="54" y="203" class="muted">v3 skill</text>
+  <rect x="126" y="172" width="52.5" height="16" rx="3" fill="#56645F"/>
+  <rect x="182" y="171" width="114" height="18" rx="3" fill="#121A17" fill-opacity="0.88"/>
+  <text x="185" y="184" class="val-dim">0.35 · 0/6 · $0.50</text>
+  <rect x="126" y="192" width="130.5" height="16" rx="3" fill="#14B88A"/>
+  <text x="263" y="204" class="val">0.87 · 3/6 · $0.78</text>
+
+  <!-- Sonnet 5.5 real -->
+  <text x="54" y="251" class="lbl">Sonnet 5.5</text>
+  <text x="54" y="267" class="muted">v3 skill</text>
+  <rect x="126" y="236" width="72" height="16" rx="3" fill="#56645F"/>
+  <rect x="201" y="235" width="114" height="18" rx="3" fill="#121A17" fill-opacity="0.88"/>
+  <text x="204" y="248" class="val-dim">0.48 · 0/6 · $0.62</text>
+  <rect x="126" y="256" width="139.5" height="16" rx="3" fill="#FF6B3D"/>
+  <text x="272" y="268" class="val">0.93 · 5/6 · $0.52</text>
+
+  <!-- Opus 5.5 real -->
+  <text x="54" y="315" class="lbl">Opus 5.5</text>
+  <text x="54" y="331" class="muted">v3 skill</text>
+  <rect x="126" y="300" width="90" height="16" rx="3" fill="#56645F"/>
+  <text x="223" y="312" class="val-dim">0.60 · 1/6 · $1.41</text>
+  <rect x="126" y="320" width="124.5" height="16" rx="3" fill="#14B88A"/>
+  <text x="257" y="332" class="val">0.83 · 2/6 · $2.13</text>
+
+  <!-- Right panel: Synthetic cases -->
+  <rect x="420" y="102" width="364" height="282" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+  <text x="438" y="128" class="panel-t">Synthetic suite (16 vanilla vs 17 skill v5)</text>
+  <text x="438" y="145" class="muted">Reward · balances within ₪100 · avg cost/case</text>
+
+  <!-- Scale lines right: x=512 (0.0) to x=647 (1.0), width=135 -->
+  <line x1="512" y1="164" x2="512" y2="352" stroke="#26332E" stroke-width="1"/>
+  <line x1="579.5" y1="164" x2="579.5" y2="352" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="647" y1="164" x2="647" y2="352" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="512" y="370" text-anchor="middle" class="muted">0.0</text>
+  <text x="579.5" y="370" text-anchor="middle" class="muted">0.5</text>
+  <text x="647" y="370" text-anchor="middle" class="muted">1.0</text>
+
+  <!-- Haiku 5.5 synthetic -->
+  <text x="438" y="187" class="lbl">Haiku 5.5</text>
+  <text x="438" y="203" class="muted">v5 skill</text>
+  <rect x="512" y="172" width="71.6" height="16" rx="3" fill="#56645F"/>
+  <text x="590" y="184" class="val-dim">0.53 · 1/16 · $0.01</text>
+  <rect x="512" y="192" width="135" height="16" rx="3" fill="#14B88A"/>
+  <text x="654" y="204" class="val">1.00 · 17/17 · $0.01</text>
+
+  <!-- Sonnet 5.5 synthetic -->
+  <text x="438" y="251" class="lbl">Sonnet 5.5</text>
+  <text x="438" y="267" class="muted">v5 skill</text>
+  <rect x="512" y="236" width="70.2" height="16" rx="3" fill="#56645F"/>
+  <text x="589" y="248" class="val-dim">0.52 · 0/16 · $0.05</text>
+  <rect x="512" y="256" width="135" height="16" rx="3" fill="#14B88A"/>
+  <text x="654" y="268" class="val">1.00 · 17/17 · $0.11</text>
+
+  <!-- Opus 5.5 synthetic -->
+  <text x="438" y="315" class="lbl">Opus 5.5</text>
+  <text x="438" y="331" class="muted">v5 skill</text>
+  <rect x="512" y="300" width="78.3" height="16" rx="3" fill="#56645F"/>
+  <text x="597" y="312" class="val-dim">0.58 · 0/16 · $0.15</text>
+  <rect x="512" y="320" width="135" height="16" rx="3" fill="#14B88A"/>
+  <text x="654" y="332" class="val">1.00 · 17/17 · $0.27</text>
+
+  <!-- Bottom callout bar -->
+  <rect x="36" y="400" width="748" height="40" rx="8" fill="#16201C" stroke="#26332E" stroke-width="1"/>
+  <text x="52" y="424" class="muted">New 2026 tax-year case without skill: <tspan fill="#FF8A65" font-weight="600">Haiku 0.36 · Sonnet 0.36 · Opus 0.50 (0/3 balances)</tspan>. With skill v5: <tspan fill="#14B88A" font-weight="600">1.00 across all three models</tspan>.</text>
+</svg>

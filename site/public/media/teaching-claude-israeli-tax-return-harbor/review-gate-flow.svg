@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="1440" height="768" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>How taxcalc.py enforces the independent reviewer subagent: a first call without --review returns DRAFT - not reviewed and instructs the agent to spawn a reviewer with only /app/docs and facts.json; rerunning with --review review.md emits a reviewed result.</title>
+  <defs>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14B88A"/>
+    </marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF6B3D"/>
+    </marker>
+  </defs>
+  <style>
+    .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+    .sub { fill: #8FA39B; font-size: 12px; }
+    .foot { fill: #8FA39B; font-size: 11px; }
+    .nt { fill: #DCE7E2; font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .ns { fill: #8FA39B; font-size: 11px; text-anchor: middle; }
+    .mono { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; text-anchor: middle; }
+    .pill-t { fill: #0E1412; font-size: 11px; font-weight: 700; text-anchor: middle; }
+    .edge-t { fill: #8FA39B; font-size: 11px; }
+    .static-fallback { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim { display: none; }
+      .static-fallback { display: inline; }
+    }
+  </style>
+  <rect width="720" height="384" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" class="title">Moving the reviewer gate from prose into taxcalc.py</text>
+  <text x="36" y="60" class="sub">Without --review review.md, the script stamps DRAFT and tells the agent to run the reviewer subagent</text>
+
+  <!-- Main horizontal rail: Extract -> taxcalc.py -> Gate -> Final result -->
+  <path d="M 164 146 H 222" fill="none" stroke="#14B88A" stroke-width="2" marker-end="url(#arr-t)"/>
+  <path d="M 358 146 H 404" fill="none" stroke="#14B88A" stroke-width="2" marker-end="url(#arr-t)"/>
+  <path d="M 520 146 H 572" fill="none" stroke="#14B88A" stroke-width="2" marker-end="url(#arr-t)"/>
+
+  <!-- Rejection / review loop path -->
+  <path d="M 465 184 V 274 H 386" fill="none" stroke="#FF6B3D" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-c)"/>
+  <path d="M 232 274 H 170 V 210 H 293 V 184" fill="none" stroke="#14B88A" stroke-width="2" marker-end="url(#arr-t)"/>
+
+  <!-- Node 1: Extract facts -->
+  <rect x="36" y="114" width="128" height="64" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="100" y="140" class="nt">1. Main agent</text>
+  <text x="100" y="159" class="mono">facts.json</text>
+
+  <!-- Node 2: taxcalc.py -->
+  <rect x="228" y="114" width="130" height="64" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.2"/>
+  <text x="293" y="140" class="mono">2. taxcalc.py</text>
+  <text x="293" y="159" class="ns">computes 11 fields</text>
+
+  <!-- Node 3: review flag gate -->
+  <rect x="410" y="114" width="110" height="64" rx="10" fill="#16201C" stroke="#FF6B3D" stroke-width="1.5"/>
+  <text x="465" y="139" class="mono">--review</text>
+  <text x="465" y="158" class="ns">file non-empty?</text>
+
+  <!-- Node 4: Final output -->
+  <rect x="578" y="114" width="106" height="64" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.2"/>
+  <text x="631" y="140" class="nt">Final draft</text>
+  <text x="631" y="159" class="mono">reviewed</text>
+
+  <!-- Edge labels -->
+  <text x="546" y="136" text-anchor="middle" class="edge-t" fill="#14B88A">yes</text>
+  <text x="478" y="214" text-anchor="start" class="edge-t" fill="#FF8A65">no: DRAFT</text>
+  <text x="158" y="246" text-anchor="end" class="edge-t">review.md</text>
+
+  <!-- Node 5: Reviewer subagent -->
+  <rect x="232" y="242" width="148" height="64" rx="10" fill="#16201C" stroke="#FF6B3D" stroke-width="1.2"/>
+  <text x="306" y="266" class="nt">Reviewer subagent</text>
+  <text x="306" y="284" class="ns">sees /app/docs + facts.json</text>
+  <text x="306" y="298" class="ns">never sees expected totals</text>
+
+  <!-- Animated layer (SMIL) -->
+  <g class="anim">
+    <circle r="7" fill="#14B88A" stroke="#0E1412" stroke-width="2" opacity="0">
+      <animateMotion dur="14s" repeatCount="indefinite" path="M 100 146 H 465 V 274 H 170 V 210 H 293 V 146" keyPoints="0;0;1;1" keyTimes="0;0.03;0.52;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.03;0.52;0.54;1" values="0;1;1;0;0"/>
+      <animate attributeName="fill" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.20;0.40;1" values="#14B88A;#FF6B3D;#14B88A;#14B88A"/>
+    </circle>
+
+    <circle r="7" fill="#14B88A" stroke="#0E1412" stroke-width="2" opacity="0">
+      <animateMotion dur="14s" repeatCount="indefinite" path="M 293 146 H 631" keyPoints="0;0;1;1" keyTimes="0;0.54;0.82;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.54;0.94;0.96;1" values="0;1;1;0;0"/>
+    </circle>
+
+    <g opacity="0">
+      <rect x="492" y="226" width="142" height="24" rx="12" fill="#FF6B3D"/>
+      <text x="563" y="242" class="pill-t">DRAFT - not reviewed</text>
+      <animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.19;0.44;1" values="0;1;0;0"/>
+    </g>
+
+    <g opacity="0">
+      <rect x="572" y="80" width="118" height="24" rx="12" fill="#14B88A"/>
+      <text x="631" y="96" class="pill-t">status: reviewed</text>
+      <animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.74;0.96;1" values="0;1;0;0"/>
+    </g>
+  </g>
+
+  <!-- Static fallback for prefers-reduced-motion -->
+  <g class="static-fallback">
+    <rect x="492" y="226" width="142" height="24" rx="12" fill="#FF6B3D"/>
+    <text x="563" y="242" class="pill-t">DRAFT - not reviewed</text>
+    <rect x="572" y="80" width="118" height="24" rx="12" fill="#14B88A"/>
+    <text x="631" y="96" class="pill-t">status: reviewed</text>
+  </g>
+
+  <!-- Footer stats -->
+  <rect x="36" y="330" width="648" height="34" rx="8" fill="#16201C" stroke="#26332E" stroke-width="1"/>
+  <text x="50" y="351" class="foot">Sonnet adherence: <tspan fill="#FF8A65" font-weight="600">7/25 (v2 prose)</tspan> and <tspan fill="#FF8A65" font-weight="600">9/22 (v3 prose)</tspan> → <tspan fill="#14B88A" font-weight="600">22/22 (v4 gate)</tspan> and <tspan fill="#14B88A" font-weight="600">51/51 across all models (v5)</tspan>.</text>
+</svg>

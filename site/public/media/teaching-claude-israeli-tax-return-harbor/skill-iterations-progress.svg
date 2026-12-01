@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 472" width="1640" height="944" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Sonnet 5.5 progression from no skill and v0 draft through v4: real 2023-25 reward rose from 0.48 baseline (0.43 on 2025 v0 draft) to 0.93 by v3, while reviewer subagent adherence stayed at 28-41% in prose and jumped to 100% (22 of 22) when v4 enforced it in taxcalc.py.</title>
+  <style>
+    .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+    .sub { fill: #8FA39B; font-size: 12px; }
+    .panel-t { fill: #DCE7E2; font-size: 13px; font-weight: 600; }
+    .axis { fill: #8FA39B; font-size: 11px; }
+    .x-lbl { fill: #DCE7E2; font-size: 11.5px; font-weight: 500; text-anchor: middle; }
+    .x-sub { fill: #8FA39B; font-size: 10.5px; text-anchor: middle; }
+    .val-teal { fill: #14B88A; font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .val-blue { fill: #5AA9E6; font-size: 11px; font-weight: 600; text-anchor: middle; }
+    .val-coral { fill: #FF8A65; font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .val-muted { fill: #8FA39B; font-size: 11px; text-anchor: middle; }
+    .val-white { fill: #DCE7E2; font-size: 11.5px; font-weight: 600; text-anchor: middle; }
+  </style>
+  <rect width="820" height="472" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" class="title">v0 to v4 on Sonnet 5.5: accuracy vs reviewer adherence</text>
+  <text x="36" y="60" class="sub">v1-v3 lifted real 2023-25 reward from 0.48 to 0.93; moving the reviewer check into taxcalc.py took adherence from 41% to 100%</text>
+
+  <!-- Panel 1: Accuracy (Real vs Synthetic) -->
+  <rect x="36" y="78" width="748" height="196" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+  <text x="54" y="102" class="panel-t">Mean reward (0.0 to 1.0)</text>
+
+  <!-- Legend inside top panel -->
+  <circle cx="482" cy="98" r="5" fill="#14B88A"/>
+  <text x="493" y="102" class="axis">Real 2023-25 (with balances ±₪100)</text>
+  <rect x="688" y="93" width="10" height="10" rx="2" fill="#5AA9E6"/>
+  <text x="704" y="102" class="axis">Synthetic</text>
+
+  <!-- Gridlines: y=246 (0.0), y=184 (0.5), y=122 (1.0) -->
+  <line x1="78" y1="122" x2="764" y2="122" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="78" y1="184" x2="764" y2="184" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="78" y1="246" x2="764" y2="246" stroke="#26332E" stroke-width="1"/>
+  <text x="68" y="126" text-anchor="end" class="axis">1.0</text>
+  <text x="68" y="188" text-anchor="end" class="axis">0.5</text>
+  <text x="68" y="250" text-anchor="end" class="axis">0.0</text>
+
+  <!-- Synthetic line -->
+  <polyline points="366,122 484,122 602,122 720,122" fill="none" stroke="#5AA9E6" stroke-width="2" stroke-dasharray="5 4"/>
+  <!-- Offset synthetic baseline square slightly left of 130 so it stays distinct from real 0.48 circle -->
+  <rect x="108" y="176.5" width="10" height="10" rx="2" fill="#5AA9E6"/>
+  <text x="113" y="170" class="val-blue">0.52</text>
+  <rect x="361" y="117" width="10" height="10" rx="2" fill="#5AA9E6"/>
+  <rect x="479" y="117" width="10" height="10" rx="2" fill="#5AA9E6"/>
+  <rect x="597" y="117" width="10" height="10" rx="2" fill="#5AA9E6"/>
+  <rect x="715" y="117" width="10" height="10" rx="2" fill="#5AA9E6"/>
+
+  <!-- Real reward line -->
+  <polyline points="130,186.5 248,192.7 366,139.4 484,145.6 602,130.7 720,131.9" fill="none" stroke="#14B88A" stroke-width="2.5"/>
+
+  <circle cx="130" cy="186.5" r="5.5" fill="#14B88A" stroke="#0E1412" stroke-width="1.5"/>
+  <text x="130" y="210" class="val-teal">0.48</text>
+  <text x="130" y="225" class="val-muted">0/6 bal</text>
+
+  <circle cx="248" cy="192.7" r="5.5" fill="#56645F" stroke="#DCE7E2" stroke-width="1.5"/>
+  <text x="248" y="215" class="val-white">0.43</text>
+  <text x="248" y="230" class="val-muted">0/1 bal (2025)</text>
+
+  <circle cx="366" cy="139.4" r="5.5" fill="#14B88A" stroke="#0E1412" stroke-width="1.5"/>
+  <text x="366" y="162" class="val-teal">0.86</text>
+  <text x="366" y="177" class="val-muted">1/3 bal</text>
+
+  <circle cx="484" cy="145.6" r="5.5" fill="#14B88A" stroke="#0E1412" stroke-width="1.5"/>
+  <text x="484" y="168" class="val-teal">0.81</text>
+  <text x="484" y="183" class="val-muted">4/9 bal</text>
+
+  <circle cx="602" cy="130.7" r="6" fill="#FF6B3D" stroke="#0E1412" stroke-width="1.5"/>
+  <text x="602" y="155" class="val-coral">0.93</text>
+  <text x="602" y="170" class="val-muted">5/6 bal</text>
+
+  <circle cx="720" cy="131.9" r="5.5" fill="#14B88A" stroke="#0E1412" stroke-width="1.5"/>
+  <text x="720" y="155" class="val-teal">0.92</text>
+  <text x="720" y="170" class="val-muted">4/6 bal</text>
+
+  <!-- Panel 2: Reviewer Adherence -->
+  <rect x="36" y="286" width="748" height="140" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+  <text x="54" y="308" class="panel-t">Reviewer subagent adherence (% of Sonnet trials that spawned the reviewer)</text>
+
+  <!-- Baseline y=406 (0%), y=340 (100%) -> height=66 -->
+  <line x1="78" y1="340" x2="764" y2="340" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="78" y1="406" x2="764" y2="406" stroke="#26332E" stroke-width="1"/>
+  <text x="68" y="344" text-anchor="end" class="axis">100%</text>
+  <text x="68" y="410" text-anchor="end" class="axis">0%</text>
+
+  <text x="130" y="378" class="val-muted">n/a</text>
+  <text x="248" y="378" class="val-muted">n/a</text>
+  <text x="366" y="378" class="val-muted">n/a</text>
+
+  <!-- v2: 7/25 = 28% -> h=18.5, y=387.5 -->
+  <rect x="458" y="387.5" width="52" height="18.5" rx="4" fill="#56645F"/>
+  <text x="484" y="380" class="val-white">28% (7/25)</text>
+
+  <!-- v3: 9/22 = 41% -> h=27.0, y=379.0 -->
+  <rect x="576" y="379.0" width="52" height="27.0" rx="4" fill="#56645F"/>
+  <text x="602" y="371" class="val-white">41% (9/22)</text>
+
+  <!-- v4: 22/22 = 100% -> h=66, y=340 -->
+  <rect x="694" y="340" width="52" height="66" rx="4" fill="#FF6B3D"/>
+  <text x="720" y="331" class="val-coral">100% (22/22)</text>
+
+  <!-- X-axis labels below Panel 2 -->
+  <text x="130" y="445" class="x-lbl">No skill</text>
+  <text x="130" y="459" class="x-sub">baseline</text>
+
+  <text x="248" y="445" class="x-lbl">v0 draft</text>
+  <text x="248" y="459" class="x-sub">1,288L prose</text>
+
+  <text x="366" y="445" class="x-lbl">v1</text>
+  <text x="366" y="459" class="x-sub">+ taxcalc.py</text>
+
+  <text x="484" y="445" class="x-lbl">v2</text>
+  <text x="484" y="459" class="x-sub">+ fee &amp; review</text>
+
+  <text x="602" y="445" class="x-lbl">v3</text>
+  <text x="602" y="459" class="x-sub">+ sec 29 order</text>
+
+  <text x="720" y="445" class="x-lbl">v4</text>
+  <text x="720" y="459" class="x-sub">--review gate</text>
+</svg>
