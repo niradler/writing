@@ -25,7 +25,7 @@ The goal is a verifiable draft I can compare against an accountant's filing, wit
 
 ## A deterministic calculator beat 1,288 lines of tax prose, and Haiku with the skill beat Opus without it
 
-I built an evaluation suite in [Harbor](https://github.com/harbor-framework/harbor) (0.27) over two datasets: my three filed assessments for 2023, 2024, and 2025 (kept locally, never committed, reported here only as scores and error deltas) and 17 synthetic taxpayer cases using fake documents in matching formats. Every arm ran Claude Code 2.1 on AWS Bedrock across Haiku 5.5, Sonnet 5.5, and Opus 5.5.
+I built an evaluation suite in [Harbor](https://github.com/harbor-framework/harbor) (0.27) over two datasets: my three filed assessments for 2023, 2024, and 2025 (kept locally, never committed, reported here only as scores and error deltas) and 17 synthetic taxpayer cases using fake documents in matching formats. Every taxpayer name, document, and financial amount published in this article and in the repository is made up. Every arm ran Claude Code 2.1 on AWS Bedrock across Haiku 5.5, Sonnet 5.5, and Opus 5.5.
 
 - Prose alone changed nothing. A pre-existing draft (`v0-draft`) spanning 1,288 lines across eight Markdown files scored 0.43 on 2025, tying vanilla Sonnet (also 0.43, both missing the final balance by about ₪3,600).
 - Moving arithmetic into a Python script (`taxcalc.py`, 136 lines in v1 and 163 lines by v5) drove the jump. Sonnet climbed from 0.48 to 0.93 on filed returns (5 of 6 balances within ₪100) at $0.52 per attempt, and every model reached 1.00 (17 of 17 balances) on the final v5 suite.
