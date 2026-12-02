@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="1760" height="920" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Terminal-Bench 2.1 overhead control across 8 code and debug tasks comparing HostPi (8/8, 1.21M input tokens, 447 s) against HostPorcPi (7/8, 739k input tokens, 366 s, with the lone chess-best-move miss passing 3/3 on rerun), showing 0 ORC calls across all 15 HostPorcPi trials and ~780 tokens per request fixed overhead.</title>
+  <style>
+    .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+    .sub { fill: #8FA39B; font-size: 12px; }
+    .panel-t { fill: #DCE7E2; font-size: 12.5px; font-weight: 600; }
+    .task { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; text-anchor: end; }
+    .axis { fill: #8FA39B; font-size: 10.5px; }
+    .val { fill: #DCE7E2; font-size: 10.5px; font-weight: 500; }
+    .val-muted { fill: #8FA39B; font-size: 10.5px; }
+    .val-coral { fill: #FF8A65; font-size: 10.5px; font-weight: 600; }
+    .stat-num { fill: #DCE7E2; font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .stat-teal { fill: #14B88A; font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .stat-coral { fill: #FF8A65; font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .stat-lbl { fill: #8FA39B; font-size: 11px; text-anchor: middle; }
+  </style>
+  <rect width="880" height="460" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="38" class="title">Terminal-Bench 2.1 control: zero ORC calls on self-contained coding</text>
+  <text x="36" y="58" class="sub">8 code and debug tasks (Sonnet 5.5, local Docker). Comparing plain HostPi against HostPorcPi on tokens and wall time.</text>
+
+  <!-- Summary KPI cards -->
+  <rect x="36" y="74" width="194" height="58" rx="10" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+  <text x="133" y="99" class="stat-num">8/8 vs 7/8</text>
+  <text x="133" y="118" class="stat-lbl">miss passed 3/3 on rerun</text>
+
+  <rect x="242" y="74" width="194" height="58" rx="10" fill="#121A17" stroke="#14B88A" stroke-width="1"/>
+  <text x="339" y="99" class="stat-teal">0 ORC calls</text>
+  <text x="339" y="118" class="stat-lbl">across all 15 porc trials</text>
+
+  <rect x="448" y="74" width="194" height="58" rx="10" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+  <text x="545" y="99" class="stat-coral">~780 tok / req</text>
+  <text x="545" y="118" class="stat-lbl">fixed prompt + tool schema</text>
+
+  <rect x="654" y="74" width="190" height="58" rx="10" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+  <text x="749" y="99" class="stat-num">447 s vs 366 s</text>
+  <text x="749" y="118" class="stat-lbl">within single-run variance</text>
+
+  <!-- Chart Panel -->
+  <rect x="36" y="144" width="808" height="278" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+
+  <!-- Legend -->
+  <text x="54" y="168" class="panel-t">Per-task input tokens (left) and agent seconds (right)</text>
+  <rect x="558" y="158" width="10" height="10" rx="2" fill="#5AA9E6"/>
+  <text x="574" y="167" class="axis">HostPi (baseline)</text>
+  <rect x="678" y="158" width="10" height="10" rx="2" fill="#14B88A"/>
+  <text x="694" y="167" class="axis">HostPorcPi (pass)</text>
+  <rect x="794" y="158" width="10" height="10" rx="2" fill="#FF6B3D"/>
+  <text x="810" y="167" class="axis">miss</text>
+
+  <!-- Axis ticks for Tokens (x=218..538 => 320px for 500k => 0.64px per 1k) -->
+  <line x1="218" y1="180" x2="218" y2="394" stroke="#3A4A44" stroke-width="1"/>
+  <line x1="346" y1="180" x2="346" y2="394" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="474" y1="180" x2="474" y2="394" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="218" y="408" class="axis" text-anchor="middle">0</text>
+  <text x="346" y="408" class="axis" text-anchor="middle">200k</text>
+  <text x="474" y="408" class="axis" text-anchor="middle">400k tok</text>
+
+  <!-- Axis ticks for Seconds (x=598..818 => 220px for 240s => 0.917px per s) -->
+  <line x1="598" y1="180" x2="598" y2="394" stroke="#3A4A44" stroke-width="1"/>
+  <line x1="690" y1="180" x2="690" y2="394" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="781" y1="180" x2="781" y2="394" stroke="#26332E" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="598" y="408" class="axis" text-anchor="middle">0 s</text>
+  <text x="690" y="408" class="axis" text-anchor="middle">100 s</text>
+  <text x="781" y="408" class="axis" text-anchor="middle">200 s</text>
+
+  <!-- Row 1: build-cython-ext (310k / 210k; 213s / 177s) y=188 -->
+  <text x="208" y="200" class="task">build-cython-ext</text>
+  <rect x="218" y="186" width="198" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="422" y="194" class="val-muted">310k</text>
+  <rect x="218" y="197" width="134" height="9" rx="2" fill="#14B88A"/>
+  <text x="358" y="205" class="val">210k</text>
+  <rect x="598" y="186" width="195" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="798" y="194" class="val-muted">213s</text>
+  <rect x="598" y="197" width="162" height="9" rx="2" fill="#14B88A"/>
+  <text x="765" y="205" class="val">177s</text>
+
+  <!-- Row 2: chess-best-move (458k / 198k miss; 62s / 41s) y=214 -->
+  <text x="208" y="226" class="task">chess-best-move*</text>
+  <rect x="218" y="212" width="293" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="517" y="220" class="val-muted">458k</text>
+  <rect x="218" y="223" width="127" height="9" rx="2" fill="#FF6B3D"/>
+  <text x="351" y="231" class="val-coral">198k (0/1, rerun 3/3)</text>
+  <rect x="598" y="212" width="57" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="660" y="220" class="val-muted">62s</text>
+  <rect x="598" y="223" width="38" height="9" rx="2" fill="#FF6B3D"/>
+  <text x="641" y="231" class="val-coral">41s</text>
+
+  <!-- Row 3: custom-memory-heap-crash (223k / 93k; 73s / 40s) y=240 -->
+  <text x="208" y="252" class="task">custom-memory-heap-crash</text>
+  <rect x="218" y="238" width="142" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="366" y="246" class="val-muted">223k</text>
+  <rect x="218" y="249" width="60" height="9" rx="2" fill="#14B88A"/>
+  <text x="284" y="257" class="val">93k</text>
+  <rect x="598" y="238" width="67" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="670" y="246" class="val-muted">73s</text>
+  <rect x="598" y="249" width="37" height="9" rx="2" fill="#14B88A"/>
+  <text x="640" y="257" class="val">40s</text>
+
+  <!-- Row 4: cobol-modernization (66k / 85k; 29s / 29s) y=266 -->
+  <text x="208" y="278" class="task">cobol-modernization</text>
+  <rect x="218" y="264" width="42" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="266" y="272" class="val-muted">66k</text>
+  <rect x="218" y="275" width="55" height="9" rx="2" fill="#14B88A"/>
+  <text x="279" y="283" class="val">85k</text>
+  <rect x="598" y="264" width="27" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="630" y="272" class="val-muted">29s</text>
+  <rect x="598" y="275" width="27" height="9" rx="2" fill="#14B88A"/>
+  <text x="630" y="283" class="val">29s</text>
+
+  <!-- Row 5: fix-git (73k / 67k; 17s / 20s) y=292 -->
+  <text x="208" y="304" class="task">fix-git</text>
+  <rect x="218" y="290" width="47" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="271" y="298" class="val-muted">73k</text>
+  <rect x="218" y="301" width="43" height="9" rx="2" fill="#14B88A"/>
+  <text x="267" y="309" class="val">67k</text>
+  <rect x="598" y="290" width="16" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="619" y="298" class="val-muted">17s</text>
+  <rect x="598" y="301" width="18" height="9" rx="2" fill="#14B88A"/>
+  <text x="621" y="309" class="val">20s</text>
+
+  <!-- Row 6: headless-terminal (30k / 33k; 17s / 18s) y=318 -->
+  <text x="208" y="330" class="task">headless-terminal</text>
+  <rect x="218" y="316" width="19" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="243" y="324" class="val-muted">30k</text>
+  <rect x="218" y="327" width="21" height="9" rx="2" fill="#14B88A"/>
+  <text x="245" y="335" class="val">33k</text>
+  <rect x="598" y="316" width="16" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="619" y="324" class="val-muted">17s</text>
+  <rect x="598" y="327" width="17" height="9" rx="2" fill="#14B88A"/>
+  <text x="620" y="335" class="val">18s</text>
+
+  <!-- Row 7: cancel-async-tasks (19k / 31k; 15s / 19s) y=344 -->
+  <text x="208" y="356" class="task">cancel-async-tasks</text>
+  <rect x="218" y="342" width="12" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="236" y="350" class="val-muted">19k</text>
+  <rect x="218" y="353" width="20" height="9" rx="2" fill="#14B88A"/>
+  <text x="244" y="361" class="val">31k</text>
+  <rect x="598" y="342" width="14" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="617" y="350" class="val-muted">15s</text>
+  <rect x="598" y="353" width="17" height="9" rx="2" fill="#14B88A"/>
+  <text x="620" y="361" class="val">19s</text>
+
+  <!-- Row 8: kv-store-grpc (31k / 21k; 23s / 22s) y=370 -->
+  <text x="208" y="382" class="task">kv-store-grpc</text>
+  <rect x="218" y="368" width="20" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="244" y="376" class="val-muted">31k</text>
+  <rect x="218" y="379" width="14" height="9" rx="2" fill="#14B88A"/>
+  <text x="238" y="387" class="val">21k</text>
+  <rect x="598" y="368" width="21" height="9" rx="2" fill="#5AA9E6"/>
+  <text x="624" y="376" class="val-muted">23s</text>
+  <rect x="598" y="379" width="20" height="9" rx="2" fill="#14B88A"/>
+  <text x="623" y="387" class="val">22s</text>
+
+  <!-- Footer -->
+  <text x="36" y="444" class="sub">*chess-best-move missed on k=1 (wrote only e2e4), then passed 3/3 on rerun. Totals sum unrounded durations (447.4 s vs 366.1 s).</text>
+</svg>
