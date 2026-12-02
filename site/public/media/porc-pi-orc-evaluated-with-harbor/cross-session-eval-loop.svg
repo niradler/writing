@@ -85,5 +85,5 @@
   <line x1="546" y1="264" x2="478" y2="264" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-t)"/>
   <line x1="129" y1="222" x2="129" y2="208" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-t)"/>
 
-  <text x="36" y="344" class="sub">v1 cleanup silently left a job and task behind (reused in v1b). Failing on leftovers turned cleanup into a hard gate.</text>
+  <text x="36" y="344" class="sub">Snapshot diffing keeps every round isolated so memories, skills, tasks, and jobs never bleed into the next run.</text>
 </svg>

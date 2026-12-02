@@ -102,5 +102,5 @@
   <line x1="759" y1="290" x2="759" y2="302" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-teal)"/>
 
   <!-- Footer -->
-  <text x="36" y="398" class="sub">Containerizing Pi lacked the host ORC secret (/mcp returned 401 while /api/health returned 200). Keeping Pi on the host fixed it.</text>
+  <text x="36" y="398" class="sub">Pi keeps its real host tools, ORC daemon, and local skills while every file edit and bash command stays inside Docker.</text>
 </svg>
