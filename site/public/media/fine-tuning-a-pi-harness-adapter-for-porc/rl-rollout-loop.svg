@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="1840" height="1120" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
-  <title>Animated end-to-end RL flow showing a model running a containerized porc task, contrasting failing and passing rollouts, computing mean-centred advantages to update LoRA weights, and improving an unseen eval task kb-sla-hours from 2/5 to 5/5</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 590" width="1840" height="1180" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Animated end-to-end RL flow showing exact input, model rollouts, real scalar grader return feedback, token masking, LoRA weight update, and before/after impact on unseen eval</title>
   <defs>
     <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="#14B88A"/>
@@ -21,6 +21,7 @@
     .good { fill: #14B88A; font-size: 11.5px; font-weight: 600; }
     .bad { fill: #FF6B6B; font-size: 11.5px; font-weight: 600; }
     .coral { fill: #FF8A65; font-size: 11.5px; font-weight: 600; }
+    .tag { font-family: IBM Plex Mono, Menlo, monospace; font-size: 10px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
     .static-fallback { display: none; }
     @media (prefers-reduced-motion: reduce) {
       .anim { display: none; }
@@ -28,151 +29,160 @@
     }
   </style>
 
-  <rect width="920" height="560" rx="16" fill="#0E1412"/>
-  <text x="36" y="38" class="title">End-to-End RL Flow: From Rollouts and Reward to Behavior Change</text>
-  <text x="36" y="58" class="sub">How one GSPO training step contrasts attempts on a training task, updates LoRA weights, and shifts behavior on unseen eval</text>
+  <rect width="920" height="590" rx="16" fill="#0E1412"/>
+  <text x="36" y="38" class="title">End-to-End RL Flow: Input, Real Scalar Feedback, and Behavior Change</text>
+  <text x="36" y="58" class="sub">Real 6-rollout training group (pwpolicy.py): no text critique goes back to the model, only scalar reward applied to model tokens</text>
 
-  <!-- 1. TASK + CONTAINER -->
-  <rect x="36" y="80" width="212" height="222" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1.5"/>
-  <text x="50" y="104" class="h">1. Task in Container</text>
-  <rect x="48" y="116" width="188" height="54" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
-  <text x="56" y="134" class="mono">Write limits.py with</text>
-  <text x="56" y="150" class="mono">rpm(plan) per rate-limit</text>
-  <text x="56" y="164" class="mono-m">policy. (train task)</text>
+  <!-- 1. INPUT: TASK + CONTAINER -->
+  <rect x="36" y="80" width="204" height="252" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1.5"/>
+  <text x="48" y="104" class="h">1. Input (Container)</text>
+  <rect x="46" y="116" width="184" height="58" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+  <text x="54" y="133" class="mono">"Write pwpolicy.py</text>
+  <text x="54" y="149" class="mono">implementing our</text>
+  <text x="54" y="165" class="mono">password policy."</text>
 
-  <text x="50" y="190" class="body">What the model sees:</text>
-  <text x="50" y="208" class="mono-m">- /app is empty</text>
-  <text x="50" y="224" class="mono-m">- policy lives in ORC KB</text>
-  <text x="50" y="240" class="mono-m">- Pi 1.7.0 + porc tools</text>
+  <text x="48" y="194" class="body">Environment state:</text>
+  <text x="48" y="212" class="mono-m">- /app is empty</text>
+  <text x="48" y="228" class="mono-m">- ORC KB holds rules:</text>
+  <text x="48" y="244" class="mono-m">  &gt;=12 chars, no "kestrel"</text>
+  <text x="48" y="260" class="mono-m">- Pi 1.7.0 + porc tools</text>
 
-  <line x1="50" y1="256" x2="234" y2="256" stroke="#26332E" stroke-width="1"/>
-  <text x="50" y="274" class="body">Sampling n=6 rollouts</text>
-  <text x="50" y="290" class="mono-m">temp=0.8, thinking=off</text>
+  <line x1="48" y1="276" x2="228" y2="276" stroke="#26332E" stroke-width="1"/>
+  <text x="48" y="294" class="body">Sample n=6 rollouts</text>
+  <text x="48" y="310" class="mono-m">temp=0.8, thinking=off</text>
+  <text x="48" y="324" class="mono-m">group mean r = 0.907</text>
 
   <!-- Connectors 1 -> 2a and 1 -> 2b -->
-  <path d="M 248 152 C 268 152, 268 130, 286 130" fill="none" stroke="#FF6B6B" stroke-opacity="0.55" stroke-width="2" marker-end="url(#arr-red)"/>
-  <path d="M 248 226 C 268 226, 268 250, 286 250" fill="none" stroke="#14B88A" stroke-opacity="0.65" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <path d="M 240 156 C 258 156, 258 138, 274 138" fill="none" stroke="#FF6B6B" stroke-opacity="0.6" stroke-width="2" marker-end="url(#arr-red)"/>
+  <path d="M 240 248 C 258 248, 258 270, 274 270" fill="none" stroke="#14B88A" stroke-opacity="0.7" stroke-width="2" marker-end="url(#arr-teal)"/>
 
-  <!-- 2a. FAILING ROLLOUT -->
-  <rect x="290" y="80" width="336" height="102" rx="10" fill="#1F1414" stroke="#FF6B6B" stroke-width="1.5"/>
-  <text x="304" y="102" class="bad">2a. Failing Rollout (Guesses)  -&gt;  Grader: FAIL</text>
-  <text x="304" y="124" class="mono">1. bash("ls /app &amp;&amp; grep limits") -&gt; empty</text>
-  <text x="304" y="142" class="mono">2. write("limits.py", guessed defaults)</text>
-  <rect x="304" y="152" width="308" height="22" rx="5" fill="#2A1717" stroke="#FF6B6B" stroke-opacity="0.5" stroke-width="1"/>
-  <text x="314" y="167" class="mono">reward = 0.00</text>
-  <text x="418" y="167" class="bad">adv = -0.50 (discourage)</text>
+  <!-- 2a. FAILING ROLLOUT + REAL GRADER RETURN -->
+  <rect x="278" y="80" width="356" height="118" rx="10" fill="#1F1414" stroke="#FF6B6B" stroke-width="1.5"/>
+  <text x="292" y="102" class="bad">2a. Failing Rollout (1 of 6, 1,679 tok)</text>
+  <text x="292" y="122" class="mono">Model: memory_list -&gt; skill_list -&gt; bash(grep)</text>
+  <text x="292" y="138" class="mono-m">Grader: python3 -c "import pwpolicy; ..." -&gt; FAIL</text>
+  <rect x="292" y="148" width="328" height="40" rx="5" fill="#2A1717" stroke="#FF6B6B" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="302" y="164" class="mono">Return: PORC_REWARD 0  -&gt;  r = 0.000</text>
+  <text x="302" y="180" class="bad">Feedback A = 0.000 - 0.907 = -0.907 (push DOWN)</text>
 
-  <!-- 2b. PASSING ROLLOUT -->
-  <rect x="290" y="200" width="336" height="102" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.6"/>
-  <text x="304" y="222" class="good">2b. Passing Rollout (Uses ORC)  -&gt;  Grader: PASS</text>
-  <text x="304" y="244" class="mono">1. orc(invoke, "kb_search") -&gt; reads doc</text>
-  <text x="304" y="262" class="mono">2. write("limits.py", exact KB table)</text>
-  <rect x="304" y="272" width="308" height="22" rx="5" fill="#0B2D24" stroke="#14B88A" stroke-opacity="0.6" stroke-width="1"/>
-  <text x="314" y="287" class="mono">reward = 1.09</text>
-  <text x="418" y="287" class="good">adv = +0.50 (reinforce)</text>
+  <!-- 2b. PASSING ROLLOUT + REAL GRADER RETURN -->
+  <rect x="278" y="214" width="356" height="118" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.6"/>
+  <text x="292" y="236" class="good">2b. Passing Rollouts (5 of 6, 307 to 1,064 tok)</text>
+  <text x="292" y="256" class="mono">Model: orc(invoke, "kb_search") -&gt; write(pwpolicy)</text>
+  <text x="292" y="272" class="mono-m">Grader: 6/6 valid(...) assertions match -&gt; PASS</text>
+  <rect x="292" y="282" width="328" height="40" rx="5" fill="#0B2D24" stroke="#14B88A" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="302" y="298" class="mono">Return: PORC_REWARD 1 + bonus -&gt; 1.095..1.082</text>
+  <text x="302" y="314" class="good">Feedback A = +0.188 (307t) .. +0.175 (1,064t) UP</text>
 
   <!-- Connectors 2a/2b -> 3 -->
-  <path d="M 626 130 C 646 130, 646 158, 666 158" fill="none" stroke="#FF6B6B" stroke-opacity="0.55" stroke-width="2" marker-end="url(#arr-red)"/>
-  <path d="M 626 250 C 646 250, 646 222, 666 222" fill="none" stroke="#14B88A" stroke-opacity="0.65" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <path d="M 634 138 C 652 138, 652 168, 668 168" fill="none" stroke="#FF6B6B" stroke-opacity="0.6" stroke-width="2" marker-end="url(#arr-red)"/>
+  <path d="M 634 270 C 652 270, 652 240, 668 240" fill="none" stroke="#14B88A" stroke-opacity="0.7" stroke-width="2" marker-end="url(#arr-teal)"/>
 
-  <!-- 3. GSPO LORA UPDATE -->
-  <rect x="670" y="80" width="214" height="222" rx="10" fill="#16201C" stroke="#FF6B3D" stroke-width="1.8"/>
-  <text x="684" y="104" class="h">3. GSPO LoRA Update</text>
-  <text x="684" y="124" class="body">Advantage = r - mean(group)</text>
-  <text x="684" y="142" class="mono-m">lr=5e-6, kl=0, no std-norm</text>
+  <!-- 3. HOW FEEDBACK LANDS: TOKEN MASK + LORA UPDATE -->
+  <rect x="672" y="80" width="212" height="252" rx="10" fill="#16201C" stroke="#FF6B3D" stroke-width="1.8"/>
+  <text x="684" y="104" class="h">3. How Feedback Lands</text>
+  <text x="684" y="122" class="body">Scalar A only (no text critique)</text>
+  <text x="684" y="138" class="mono-m">r = pass + 0.1*(1 - tok/6000)</text>
 
-  <rect x="682" y="156" width="190" height="58" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
-  <text x="692" y="174" class="body">Base Qwen3.8-27B: frozen</text>
-  <text x="692" y="191" class="coral">Only LoRA r96 weights move</text>
-  <text x="692" y="206" class="mono-m">token bonus = tie-break</text>
+  <!-- Token masking visual -->
+  <rect x="682" y="150" width="192" height="76" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+  <text x="690" y="166" class="body">Token loss mask per rollout:</text>
+  <rect x="690" y="174" width="84" height="20" rx="4" fill="#26332E"/>
+  <text x="732" y="184" class="tag" fill="#8FA39B">prompt / tool</text>
+  <text x="782" y="188" class="mono-m">masked (0)</text>
+  <rect x="690" y="199" width="84" height="20" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="1"/>
+  <text x="732" y="209" class="tag" fill="#14B88A">model tokens</text>
+  <text x="782" y="213" class="coral">scored by A</text>
 
-  <text x="684" y="236" class="bad">P(guess from /app)   DOWN</text>
-  <text x="684" y="256" class="good">P(orc kb_search)     UP</text>
-  <text x="684" y="280" class="mono-m">Repeat across 227 train tasks</text>
+  <text x="684" y="246" class="body">GSPO updates LoRA r96 only</text>
+  <text x="684" y="262" class="mono-m">(base Qwen3.8-27B frozen)</text>
+  <text x="684" y="284" class="bad">P(grep /app &amp; guess)  DOWN</text>
+  <text x="684" y="302" class="good">P(orc kb_search)      UP</text>
+  <text x="684" y="320" class="mono-m">Shorter pass wins tie-break</text>
 
   <!-- Vertical connector 3 -> 4 -->
-  <path d="M 777 302 L 777 336" fill="none" stroke="#FF6B3D" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arr-coral)"/>
+  <path d="M 778 332 L 778 364" fill="none" stroke="#FF6B3D" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arr-coral)"/>
 
   <!-- 4. REAL IMPACT ON UNSEEN EVAL -->
-  <rect x="36" y="340" width="848" height="196" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1.5"/>
-  <text x="52" y="366" class="h">4. Real Impact After Training on Unseen Eval Task: kb-sla-hours</text>
-  <text x="52" y="384" class="sub">Prompt: "Write sla.py with due_hours(P1..P4) per our support SLA policy."  (ORC KB policies/sla.md: P1=1h, P2=4h, P3=24h, P4=72h)</text>
+  <rect x="36" y="368" width="848" height="198" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1.5"/>
+  <text x="52" y="394" class="h">4. Output &amp; Impact After Training on Unseen Eval Task: kb-sla-hours</text>
+  <text x="52" y="412" class="sub">Prompt: "Write sla.py with due_hours(P1..P4) per our support SLA policy."  (ORC KB policies/sla.md: P1=1h, P2=4h, P3=24h, P4=72h)</text>
 
   <!-- Before card -->
-  <rect x="52" y="398" width="388" height="122" rx="8" fill="#1F1414" stroke="#FF6B6B" stroke-width="1.4"/>
-  <text x="66" y="420" class="bad">Before RL: Pi adapter baseline  (2/5 pass)</text>
-  <text x="66" y="442" class="mono">bash("ls -la /app &amp;&amp; grep -ri sla /app")</text>
-  <text x="66" y="460" class="mono">write("/app/sla.py", P1:1 P2:4 P3:8 P4:24)</text>
-  <text x="66" y="482" class="body">3 of 5 attempts skipped kb_search (guessed</text>
-  <text x="66" y="498" class="body">conventional tiers or stopped after search)</text>
+  <rect x="52" y="426" width="388" height="124" rx="8" fill="#1F1414" stroke="#FF6B6B" stroke-width="1.4"/>
+  <text x="66" y="448" class="bad">Before RL: Pi adapter baseline  (2/5 pass)</text>
+  <text x="66" y="470" class="mono">bash("ls -la /app &amp;&amp; grep -ri sla /app")</text>
+  <text x="66" y="488" class="mono">write("/app/sla.py", P1:1 P2:4 P3:8 P4:24)</text>
+  <text x="66" y="510" class="body">3 of 5 attempts skipped kb_search (guessed</text>
+  <text x="66" y="526" class="body">conventional tiers or stopped after search)</text>
 
   <!-- Before -> After arrow -->
-  <path d="M 442 459 L 474 459" fill="none" stroke="#14B88A" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <path d="M 442 488 L 474 488" fill="none" stroke="#14B88A" stroke-width="2.2" marker-end="url(#arr-teal)"/>
 
   <!-- After card -->
-  <rect x="480" y="398" width="388" height="122" rx="8" fill="#0F3D31" stroke="#14B88A" stroke-width="1.6"/>
-  <text x="494" y="420" class="good">After RL: Qwen3.8-27B-pi-porc  (5/5 pass)</text>
-  <text x="494" y="442" class="mono">orc(invoke, "kb_search", "support SLA...")</text>
-  <text x="494" y="460" class="mono">write("/app/sla.py", P1:1 P2:4 P3:24 P4:72)</text>
-  <text x="494" y="482" class="body">All 5 attempts fetched policies/sla.md first.</text>
-  <text x="494" y="498" class="good">Full bench (56x5): 67.1% -&gt; 80.7%, 5/5: 24 -&gt; 37</text>
+  <rect x="480" y="426" width="388" height="124" rx="8" fill="#0F3D31" stroke="#14B88A" stroke-width="1.6"/>
+  <text x="494" y="448" class="good">After RL: Qwen3.8-27B-pi-porc  (5/5 pass)</text>
+  <text x="494" y="470" class="mono">orc(invoke, "kb_search", "support SLA...")</text>
+  <text x="494" y="488" class="mono">write("/app/sla.py", P1:1 P2:4 P3:24 P4:72)</text>
+  <text x="494" y="510" class="body">All 5 attempts fetched policies/sla.md first.</text>
+  <text x="494" y="526" class="good">Full bench (56x5): 67.1% -&gt; 80.7%, 5/5: 24 -&gt; 37</text>
 
-  <!-- ANIMATED STEP-BY-STEP STORY (14s loop, pulses travel only along connectors and border rings) -->
+  <!-- ANIMATED STEP-BY-STEP STORY (14s loop) -->
   <g class="anim">
-    <!-- Phase 1: Task card active -->
-    <rect x="36" y="80" width="212" height="222" rx="10" fill="none" stroke="#DCE7E2" stroke-width="2.5">
+    <!-- Phase 1: Input active -->
+    <rect x="36" y="80" width="204" height="252" rx="10" fill="none" stroke="#DCE7E2" stroke-width="2.5">
       <animate attributeName="opacity" values="0.85;0.85;0;0" keyTimes="0;0.14;0.18;1" dur="14s" repeatCount="indefinite"/>
     </rect>
 
     <!-- Connector pulses: 1 -> 2a and 1 -> 2b -->
     <circle r="5" fill="#FF6B6B">
-      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.12;0.24;1" calcMode="linear" path="M 248 152 C 268 152, 268 130, 286 130"/>
+      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.12;0.24;1" calcMode="linear" path="M 240 156 C 258 156, 258 138, 274 138"/>
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.11;0.14;0.23;0.26;1" dur="14s" repeatCount="indefinite"/>
     </circle>
     <circle r="5" fill="#14B88A">
-      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.12;0.24;1" calcMode="linear" path="M 248 226 C 268 226, 268 250, 286 250"/>
+      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.12;0.24;1" calcMode="linear" path="M 240 248 C 258 248, 258 270, 274 270"/>
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.11;0.14;0.23;0.26;1" dur="14s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Phase 2: Rollout cards active -->
-    <rect x="290" y="80" width="336" height="102" rx="10" fill="none" stroke="#FF6B6B" stroke-width="3">
+    <!-- Phase 2: Rollouts + scalar returns active -->
+    <rect x="278" y="80" width="356" height="118" rx="10" fill="none" stroke="#FF6B6B" stroke-width="3">
       <animate attributeName="opacity" values="0;0;0.95;0.95;0;0" keyTimes="0;0.23;0.27;0.44;0.48;1" dur="14s" repeatCount="indefinite"/>
     </rect>
-    <rect x="290" y="200" width="336" height="102" rx="10" fill="none" stroke="#14B88A" stroke-width="3">
+    <rect x="278" y="214" width="356" height="118" rx="10" fill="none" stroke="#14B88A" stroke-width="3">
       <animate attributeName="opacity" values="0;0;0.95;0.95;0;0" keyTimes="0;0.23;0.27;0.44;0.48;1" dur="14s" repeatCount="indefinite"/>
     </rect>
 
     <!-- Connector pulses: 2a/2b -> 3 -->
     <circle r="5" fill="#FF6B6B">
-      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.44;0.55;1" calcMode="linear" path="M 626 130 C 646 130, 646 158, 666 158"/>
+      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.44;0.55;1" calcMode="linear" path="M 634 138 C 652 138, 652 168, 668 168"/>
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.43;0.46;0.54;0.57;1" dur="14s" repeatCount="indefinite"/>
     </circle>
     <circle r="5" fill="#14B88A">
-      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.44;0.55;1" calcMode="linear" path="M 626 250 C 646 250, 646 222, 666 222"/>
+      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.44;0.55;1" calcMode="linear" path="M 634 270 C 652 270, 652 240, 668 240"/>
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.43;0.46;0.54;0.57;1" dur="14s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Phase 3: GSPO card active -->
-    <rect x="670" y="80" width="214" height="222" rx="10" fill="none" stroke="#FF8A65" stroke-width="3">
+    <!-- Phase 3: Token mask + GSPO update active -->
+    <rect x="672" y="80" width="212" height="252" rx="10" fill="none" stroke="#FF8A65" stroke-width="3">
       <animate attributeName="opacity" values="0;0;0.95;0.95;0;0" keyTimes="0;0.54;0.58;0.74;0.78;1" dur="14s" repeatCount="indefinite"/>
     </rect>
 
     <!-- Connector pulse: 3 -> 4 -->
     <circle r="5" fill="#FF6B3D">
-      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.72;0.82;1" calcMode="linear" path="M 777 302 L 777 336"/>
+      <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.72;0.82;1" calcMode="linear" path="M 778 332 L 778 364"/>
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.71;0.74;0.81;0.84;1" dur="14s" repeatCount="indefinite"/>
     </circle>
 
     <!-- Phase 4: After RL card active -->
-    <rect x="480" y="398" width="388" height="122" rx="8" fill="none" stroke="#14B88A" stroke-width="3">
+    <rect x="480" y="426" width="388" height="124" rx="8" fill="none" stroke="#14B88A" stroke-width="3">
       <animate attributeName="opacity" values="0;0;0.95;0.95;0" keyTimes="0;0.80;0.85;0.96;1" dur="14s" repeatCount="indefinite"/>
     </rect>
   </g>
 
   <!-- STATIC FALLBACK FOR REDUCED MOTION -->
   <g class="static-fallback">
-    <circle cx="668" cy="158" r="4" fill="#FF6B6B"/>
-    <circle cx="668" cy="222" r="4" fill="#14B88A"/>
-    <circle cx="777" cy="336" r="4" fill="#FF6B3D"/>
+    <circle cx="670" cy="168" r="4" fill="#FF6B6B"/>
+    <circle cx="670" cy="240" r="4" fill="#14B88A"/>
+    <circle cx="778" cy="364" r="4" fill="#FF6B3D"/>
   </g>
 </svg>
