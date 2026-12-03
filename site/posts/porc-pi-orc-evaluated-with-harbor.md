@@ -103,4 +103,4 @@ If you are adding memory, skills, or tools to a coding agent, wire your agent in
 
 ## Up next
 
-Prompt tuning got a frontier model to `24/24`, and the same Harbor tasks can now double as training environments. In the next post, inspired by Hugging Face's work on [Harness Adapters](https://huggingface.co/blog/harness-hub/harness-adapters), we will fine-tune a Pi LoRA adapter directly on `porc` tools (early notes in [`harness-adapters.md`](https://github.com/niradler/orc/blob/master/packages/pi/docs/harness-adapters.md)) so smaller open models learn when to call ORC and when to leave it alone without relying on a long system prompt.
+Prompt tuning got a frontier model to `24/24`, and the same Harbor tasks can now double as training environments. In the next post, inspired by Hugging Face's work on [Harness Adapters](https://huggingface.co/blog/harness-hub/harness-adapters), we will fine-tune a Pi LoRA adapter directly on `porc` tools so smaller open models learn when to call ORC and when to leave it alone without relying on a long system prompt.
