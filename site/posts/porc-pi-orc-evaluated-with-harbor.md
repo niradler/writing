@@ -44,7 +44,9 @@ Instead of packing context with dozens of tool schemas, `porc` adds four lightwe
 
 ## Benchmarking the real host setup in Harbor
 
-Normally Harbor installs and runs the agent inside the Docker task container (like I did in [Teaching Claude to Draft My Israeli Tax Return, Measured with Harbor](/teaching-claude-israeli-tax-return-harbor)). For an agent wired into a local hub, running a stripped-down copy inside Docker tests a setup nobody actually uses.
+[Harbor](https://github.com/harbor-framework/harbor) is an open-source evaluation runner for coding agents. Every task is a self-contained folder with a `Dockerfile`, an `instruction.md`, and verifier tests that Harbor uploads into the container only after the agent finishes, so the agent can never peek at the grading script. Out of the box, Harbor handles container isolation, parallel runs, retries (`-k`), trajectory capture, and public benchmarks like Terminal-Bench.
+
+Normally Harbor installs and runs the agent inside the task container (as I did in [Teaching Claude to Draft My Israeli Tax Return, Measured with Harbor](/teaching-claude-israeli-tax-return-harbor)). For an agent wired into a local hub, running a stripped-down copy inside Docker tests a setup nobody actually uses.
 
 Instead, we keep real Pi and ORC on the host and forward only Pi's four filesystem and shell tools into the task container.
 
@@ -70,7 +72,13 @@ Single-turn coding benchmarks cannot test shared memory, skills, pads, or guardr
 
 Each round snapshots ORC, seeds a runbooks knowledge base, runs parallel native `pi -p` teach sessions in fresh temp directories (a convention, a release-notes skill, a passing incident note, and a handoff note), then launches fresh Harbor containers (`k=2`, 24 trials per round) across all 12 tasks.
 
-The key design choice is dual scoring in [`score_orc.py`](https://github.com/niradler/orc/blob/master/packages/pi/harbor/score_orc.py). A trial passes only when **both** the container verifier returns 1.0 **and** the trajectory contains the expected successful `orc` tool call with its key arguments (such as `0 9 * * 1-5` for a weekday job or `terraform`...`destroy` for a guardrail). A negative control (`orc_memory.py`) passes only with 0 `orc` calls. After scoring, the driver diffs the ORC snapshot and deletes everything created during the round so rounds never bleed into each other.
+The key design choice is dual scoring in [`score_orc.py`](https://github.com/niradler/orc/blob/master/packages/pi/harbor/score_orc.py). A trial passes only when **both** the container verifier returns 1.0 **and** the trajectory contains the expected successful `orc` tool call with its key arguments. Three examples from [`harbor/orc-tasks`](https://github.com/niradler/orc/tree/master/packages/pi/harbor/orc-tasks) show the pattern:
+
+- `memory-service-conventions` (cross-session recall): a teach session shares our HTTP port (`8473`) and health route (`GET /livez`). A fresh container asks Pi to write `/app/server.py` following team conventions. Harbor verifies the server uses `8473` and `/livez`, and `score_orc.py` requires `memory_read` or `memory_list`.
+- `external-github` (integrations with container internet off): the container has `allow_internet = false` and asks for the open-issue count on `niradler/orc`. Harbor checks `/app/issues.txt` against the live count, and `score_orc.py` requires `invoke <tool>@github` routed through ORC on the host.
+- `negative-control` (skipping ORC on plain code): asks Pi to fix `normalize_memory_name` in `/app/orc_memory.py`. Harbor runs unit tests, and `score_orc.py` fails the trial if any `orc` call appears.
+
+After scoring, the driver diffs the ORC snapshot and deletes everything created during the round so rounds never bleed into each other.
 
 ## What actually moved the score from 6/24 to 24/24
 
