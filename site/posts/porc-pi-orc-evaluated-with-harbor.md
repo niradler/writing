@@ -91,8 +91,6 @@ Plain Pi scored 2/24 (`negative-control` only) because its teach sessions wrote 
 
 ## Try ORC and porc
 
-Next up, we plan to scale the benchmark across the full 32-task Terminal-Bench set and experiment with a GRPO LoRA harness adapter (see [`harness-adapters.md`](https://github.com/niradler/orc/blob/master/packages/pi/docs/harness-adapters.md)) so smaller open models drive `porc`'s meta tool just as cleanly.
-
 If you already use Pi with any model or subscription, you can try `porc` in one command once [ORC](https://github.com/niradler/orc) is running:
 
 ```bash
@@ -102,3 +100,7 @@ pi install npm:@orc/pi
 Open Pi in any repository and run `/orc` to bind a project, `/orc-remember` to save a convention across sessions, or `/orc-skills` to browse shared skills. To inspect the Harbor agents, task suite, and 216 exported trial rows, see [`packages/pi/harbor`](https://github.com/niradler/orc/tree/master/packages/pi/harbor) and [`packages/pi/docs/eval-data`](https://github.com/niradler/orc/tree/master/packages/pi/docs/eval-data).
 
 If you are adding memory, skills, or tools to a coding agent, wire your agent into Harbor, score both final answers and tool trajectories, and let the failing runs tell you what to fix next.
+
+## Up next
+
+Prompt tuning got a frontier model to `24/24`, and the same Harbor tasks can now double as training environments. In the next post, inspired by Hugging Face's work on [Harness Adapters](https://huggingface.co/blog/harness-hub/harness-adapters), we will fine-tune a Pi LoRA adapter directly on `porc` tools (early notes in [`harness-adapters.md`](https://github.com/niradler/orc/blob/master/packages/pi/docs/harness-adapters.md)) so smaller open models learn when to call ORC and when to leave it alone without relying on a long system prompt.
