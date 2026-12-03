@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="1840" height="840" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Host-native Harbor architecture for porc: real Pi runs on the host with the user's own model provider, ~/.pi/agent config, and host ORC over stdio MCP and rules hooks, while harbor/docker-tools.ts forwards only read, write, edit, and bash into Harbor's Docker task container via docker exec.</title>
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14B88A"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF6B3D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5AA9E6"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8FA39B"/>
+    </marker>
+  </defs>
+  <style>
+    .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+    .sub { fill: #8FA39B; font-size: 12px; }
+    .zone { fill: #8FA39B; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; }
+    .nt { fill: #DCE7E2; font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .ns { fill: #8FA39B; font-size: 11px; text-anchor: middle; }
+    .mono { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; text-anchor: middle; }
+    .mono-teal { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #14B88A; text-anchor: middle; }
+    .mono-coral { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #FF8A65; text-anchor: middle; }
+  </style>
+  <rect width="920" height="420" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" class="title">Wiring Pi and porc into Harbor</text>
+  <text x="36" y="60" class="sub">Pi, porc, your model provider, and ORC stay on the host. docker-tools.ts forwards only file and shell tools into the task container.</text>
+
+  <!-- Zone 1: Host machine (x=36..544) -->
+  <text x="36" y="94" class="zone">HOST MACHINE (REAL ~/.pi/agent + ORC)</text>
+  <rect x="36" y="106" width="508" height="260" rx="12" fill="#121A17" stroke="#14B88A" stroke-width="1.2"/>
+
+  <!-- Harbor driver -->
+  <rect x="52" y="124" width="142" height="62" rx="8" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="123" y="146" class="mono">porc_pi.py</text>
+  <text x="123" y="164" class="ns">HostPi / HostPorcPi</text>
+  <text x="123" y="178" class="ns">compose-label lookup</text>
+
+  <line x1="194" y1="155" x2="226" y2="155" stroke="#8FA39B" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Real Pi + porc -->
+  <rect x="232" y="120" width="296" height="106" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.5"/>
+  <text x="380" y="143" class="nt">Real Host Pi (-p --mode json)</text>
+  <rect x="246" y="156" width="128" height="26" rx="6" fill="#16201C" stroke="#14B88A" stroke-width="1"/>
+  <text x="310" y="173" class="mono-teal">porc (orc tool)</text>
+  <rect x="386" y="156" width="128" height="26" rx="6" fill="#16201C" stroke="#FF6B3D" stroke-width="1"/>
+  <text x="450" y="173" class="mono-coral">docker-tools.ts</text>
+  <text x="380" y="200" class="ns">HostPi: PORC_DISABLED=true</text>
+  <text x="380" y="216" class="ns">HostPorcPi: PORC_PROJECT=harbor-eval</text>
+
+  <!-- User model provider -->
+  <rect x="52" y="254" width="222" height="94" rx="8" fill="#16201C" stroke="#5AA9E6" stroke-width="1"/>
+  <text x="163" y="280" class="nt">Your Pi Model Provider</text>
+  <text x="163" y="300" class="ns">unchanged by porc</text>
+  <text x="163" y="318" class="ns">bring any API key or subscription</text>
+  <text x="163" y="336" class="mono">eval runs: Sonnet 5.5</text>
+
+  <!-- Host ORC -->
+  <rect x="296" y="254" width="232" height="94" rx="8" fill="#16201C" stroke="#14B88A" stroke-width="1"/>
+  <text x="412" y="278" class="nt">Host ORC (127.0.0.1:7700)</text>
+  <text x="412" y="296" class="ns">memories, skills, KB, pads, tasks</text>
+  <text x="412" y="312" class="ns">jobs, Spec integrations, rules</text>
+  <text x="412" y="334" class="mono-teal">stdio MCP + orc rules hook</text>
+
+  <!-- Connectors inside host -->
+  <line x1="274" y1="226" x2="206" y2="252" stroke="#5AA9E6" stroke-width="1.5" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+  <line x1="356" y1="226" x2="390" y2="252" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-teal)" marker-start="url(#arr-teal)"/>
+
+  <!-- Boundary line centered in gutter (x=544..634 -> center 589) -->
+  <line x1="589" y1="98" x2="589" y2="372" stroke="#3A4A44" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- Arrow across boundary via docker exec -->
+  <path d="M 514 169 H 628" fill="none" stroke="#FF6B3D" stroke-width="2" marker-end="url(#arr-coral)"/>
+  <rect x="550" y="138" width="78" height="22" rx="4" fill="#0E1412" stroke="#FF6B3D" stroke-width="1"/>
+  <text x="589" y="153" class="mono-coral">docker exec</text>
+
+  <!-- Zone 2: Harbor Docker container -->
+  <text x="634" y="94" class="zone">HARBOR DOCKER CONTAINER</text>
+  <rect x="634" y="106" width="250" height="184" rx="12" fill="#121A17" stroke="#FF6B3D" stroke-width="1.2"/>
+
+  <rect x="654" y="124" width="210" height="54" rx="8" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="759" y="145" class="mono">read / write / edit / bash</text>
+  <text x="759" y="164" class="ns">run inside container workdir</text>
+
+  <line x1="759" y1="178" x2="759" y2="204" stroke="#FF6B3D" stroke-width="1.5" marker-end="url(#arr-coral)"/>
+
+  <rect x="654" y="210" width="210" height="64" rx="8" fill="#16201C" stroke="#3A4A44" stroke-width="1"/>
+  <text x="759" y="233" class="nt">Task filesystem &amp; tests</text>
+  <text x="759" y="250" class="ns">isolated repo, offline network</text>
+  <text x="759" y="264" class="ns">verifier uploaded post-run</text>
+
+  <!-- Scoring box -->
+  <rect x="634" y="304" width="250" height="62" rx="10" fill="#16201C" stroke="#14B88A" stroke-width="1"/>
+  <text x="759" y="326" class="mono-teal">score_orc.py + trajectory</text>
+  <text x="759" y="344" class="ns">verifier reward == 1 AND</text>
+  <text x="759" y="358" class="ns">expected ORC call (with JSON args)</text>
+
+  <!-- Arrow from container to scoring -->
+  <line x1="759" y1="290" x2="759" y2="302" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <!-- Footer -->
+  <text x="36" y="398" class="sub">Pi keeps its real host tools, ORC daemon, and local skills while every file edit and bash command stays inside Docker.</text>
+</svg>

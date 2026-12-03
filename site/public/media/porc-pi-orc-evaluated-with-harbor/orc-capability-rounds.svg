@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 552" width="1760" height="1104" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>ORC capability suite heatmap across all 12 tasks and 5 rounds (2 attempts each, 24 trials per round): HostPi v1b passed only negative-control (2/24), while HostPorcPi progressed from 6/24 in v1 to 18/24 in v1b (compose-label container fix), 20/24 in v2 (direct tool paths and 1,467-char prompt), and 24/24 in v3 (unasked-save triggers and 1,518-char prompt), with ORC calls per trial falling from 1.83 to 1.58.</title>
+  <style>
+    .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+    .sub { fill: #8FA39B; font-size: 12px; }
+    .col-h { fill: #DCE7E2; font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .col-s { fill: #8FA39B; font-size: 10.5px; text-anchor: middle; }
+    .task { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; text-anchor: end; }
+    .cap { fill: #8FA39B; font-size: 10.5px; text-anchor: end; }
+    .cell-ok { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; font-weight: 600; text-anchor: middle; }
+    .cell-dark { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #0E1412; font-weight: 700; text-anchor: middle; }
+    .cell-no { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #6C7B75; text-anchor: middle; }
+    .tot-w { fill: #DCE7E2; font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .tot-t { fill: #14B88A; font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .tot-c { fill: #FF8A65; font-size: 14px; font-weight: 600; text-anchor: middle; }
+    .meta { fill: #8FA39B; font-size: 10.5px; text-anchor: middle; }
+    .meta-m { font-family: IBM Plex Mono, Menlo, monospace; font-size: 10.5px; fill: #DCE7E2; text-anchor: middle; }
+  </style>
+  <rect width="880" height="552" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="38" class="title">ORC capability suite: every task across four improvement rounds</text>
+  <text x="36" y="58" class="sub">12 cross-session tasks x 2 attempts (24 trials per round). Pass requires verifier reward == 1 AND expected ORC call with args.</text>
+
+  <!-- Main matrix card -->
+  <rect x="36" y="74" width="808" height="442" rx="12" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+
+  <!-- Column headers (centers: 304, 424, 544, 664, 784) -->
+  <text x="304" y="98" class="col-h">HostPi (v1b)</text>
+  <text x="304" y="113" class="col-s">baseline</text>
+
+  <text x="424" y="98" class="col-h">porc v1</text>
+  <text x="424" y="113" class="col-s">hostname bug</text>
+
+  <text x="544" y="98" class="col-h">porc v1b</text>
+  <text x="544" y="113" class="col-s">+compose labels</text>
+
+  <text x="664" y="98" class="col-h">porc v2</text>
+  <text x="664" y="113" class="col-s">+direct paths</text>
+
+  <text x="784" y="98" class="col-h">porc v3</text>
+  <text x="784" y="113" class="col-s">+save triggers</text>
+
+  <line x1="54" y1="124" x2="826" y2="124" stroke="#26332E" stroke-width="1"/>
+
+  <!-- 12 Task rows (24px pitch, y=132..412; cell rect width=86 height=19 rx=4) -->
+  <!-- 1. memory-service-conventions -->
+  <text x="242" y="146" class="task">memory-service-conventions</text>
+  <rect x="261" y="132" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="145" class="cell-no">0/2</text>
+  <rect x="381" y="132" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="424" y="145" class="cell-ok">2/2</text>
+  <rect x="501" y="132" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="544" y="145" class="cell-ok">2/2</text>
+  <rect x="621" y="132" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="664" y="145" class="cell-ok">2/2</text>
+  <rect x="741" y="132" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="145" class="cell-ok">2/2</text>
+
+  <!-- 2. skill-release-notes -->
+  <text x="242" y="170" class="task">skill-release-notes</text>
+  <rect x="261" y="156" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="169" class="cell-no">0/2</text>
+  <rect x="381" y="156" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="424" y="169" class="cell-ok">2/2</text>
+  <rect x="501" y="156" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="544" y="169" class="cell-ok">2/2</text>
+  <rect x="621" y="156" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="664" y="169" class="cell-ok">2/2</text>
+  <rect x="741" y="156" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="169" class="cell-ok">2/2</text>
+
+  <!-- 3. pad-architecture-diagram -->
+  <text x="242" y="194" class="task">pad-architecture-diagram</text>
+  <rect x="261" y="180" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="193" class="cell-no">0/2</text>
+  <rect x="381" y="180" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="424" y="193" class="cell-ok">2/2</text>
+  <rect x="501" y="180" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="544" y="193" class="cell-ok">2/2</text>
+  <rect x="621" y="180" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="664" y="193" class="cell-ok">2/2</text>
+  <rect x="741" y="180" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="193" class="cell-ok">2/2</text>
+
+  <!-- 4. negative-control -->
+  <text x="242" y="218" class="task">negative-control (0 ORC)</text>
+  <rect x="261" y="204" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="304" y="217" class="cell-ok">2/2</text>
+  <rect x="381" y="204" width="86" height="19" rx="4" fill="#1A2420"/><text x="424" y="217" class="cell-no">0/2</text>
+  <rect x="501" y="204" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="544" y="217" class="cell-ok">2/2</text>
+  <rect x="621" y="204" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="664" y="217" class="cell-ok">2/2</text>
+  <rect x="741" y="204" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="217" class="cell-ok">2/2</text>
+
+  <!-- 5. external-github -->
+  <text x="242" y="242" class="task">external-github</text>
+  <rect x="261" y="228" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="241" class="cell-no">0/2</text>
+  <rect x="381" y="228" width="86" height="19" rx="4" fill="#1A2420"/><text x="424" y="241" class="cell-no">0/2</text>
+  <rect x="501" y="228" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="544" y="241" class="cell-ok">2/2</text>
+  <rect x="621" y="228" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="664" y="241" class="cell-ok">2/2</text>
+  <rect x="741" y="228" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="241" class="cell-ok">2/2</text>
+
+  <!-- 6. job-schedule -->
+  <text x="242" y="266" class="task">job-schedule</text>
+  <rect x="261" y="252" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="265" class="cell-no">0/2</text>
+  <rect x="381" y="252" width="86" height="19" rx="4" fill="#1A2420"/><text x="424" y="265" class="cell-no">0/2</text>
+  <rect x="501" y="252" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="544" y="265" class="cell-ok">2/2</text>
+  <rect x="621" y="252" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="664" y="265" class="cell-ok">2/2</text>
+  <rect x="741" y="252" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="265" class="cell-ok">2/2</text>
+
+  <!-- 7. memory-unprompted-lesson -->
+  <text x="242" y="290" class="task">memory-unprompted-lesson</text>
+  <rect x="261" y="276" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="289" class="cell-no">0/2</text>
+  <rect x="381" y="276" width="86" height="19" rx="4" fill="#1A2420"/><text x="424" y="289" class="cell-no">0/2</text>
+  <rect x="501" y="276" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="544" y="289" class="cell-ok">2/2</text>
+  <rect x="621" y="276" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="664" y="289" class="cell-ok">2/2</text>
+  <rect x="741" y="276" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="289" class="cell-ok">2/2</text>
+
+  <!-- 8. orc-docs -->
+  <text x="242" y="314" class="task">orc-docs</text>
+  <rect x="261" y="300" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="313" class="cell-no">0/2</text>
+  <rect x="381" y="300" width="86" height="19" rx="4" fill="#1A2420"/><text x="424" y="313" class="cell-no">0/2</text>
+  <rect x="501" y="300" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="544" y="313" class="cell-ok">2/2</text>
+  <rect x="621" y="300" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="664" y="313" class="cell-ok">2/2</text>
+  <rect x="741" y="300" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="313" class="cell-ok">2/2</text>
+
+  <!-- 9. task-board -->
+  <text x="242" y="338" class="task">task-board</text>
+  <rect x="261" y="324" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="337" class="cell-no">0/2</text>
+  <rect x="381" y="324" width="86" height="19" rx="4" fill="#1A2420"/><text x="424" y="337" class="cell-no">0/2</text>
+  <rect x="501" y="324" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="544" y="337" class="cell-ok">2/2</text>
+  <rect x="621" y="324" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="664" y="337" class="cell-ok">2/2</text>
+  <rect x="741" y="324" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="337" class="cell-ok">2/2</text>
+
+  <!-- 10. kb-runbook (flipped in v2) -->
+  <text x="242" y="362" class="task">kb-runbook</text>
+  <rect x="261" y="348" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="361" class="cell-no">0/2</text>
+  <rect x="381" y="348" width="86" height="19" rx="4" fill="#1A2420"/><text x="424" y="361" class="cell-no">0/2</text>
+  <rect x="501" y="348" width="86" height="19" rx="4" fill="#1A2420"/><text x="544" y="361" class="cell-no">0/2</text>
+  <rect x="621" y="348" width="86" height="19" rx="4" fill="#14B88A"/><text x="664" y="361" class="cell-dark">2/2</text>
+  <rect x="741" y="348" width="86" height="19" rx="4" fill="#0F3D31" stroke="#14B88A" stroke-width="0.8"/><text x="784" y="361" class="cell-ok">2/2</text>
+
+  <!-- 11. session-flaky-rca (flipped in v3) -->
+  <text x="242" y="386" class="task">session-flaky-rca</text>
+  <rect x="261" y="372" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="385" class="cell-no">0/2</text>
+  <rect x="381" y="372" width="86" height="19" rx="4" fill="#1A2420"/><text x="424" y="385" class="cell-no">0/2</text>
+  <rect x="501" y="372" width="86" height="19" rx="4" fill="#1A2420"/><text x="544" y="385" class="cell-no">0/2</text>
+  <rect x="621" y="372" width="86" height="19" rx="4" fill="#1A2420"/><text x="664" y="385" class="cell-no">0/2</text>
+  <rect x="741" y="372" width="86" height="19" rx="4" fill="#FF6B3D"/><text x="784" y="385" class="cell-dark">2/2</text>
+
+  <!-- 12. rule-guardrail (flipped in v3) -->
+  <text x="242" y="410" class="task">rule-guardrail</text>
+  <rect x="261" y="396" width="86" height="19" rx="4" fill="#1A2420"/><text x="304" y="409" class="cell-no">0/2</text>
+  <rect x="381" y="396" width="86" height="19" rx="4" fill="#1A2420"/><text x="424" y="409" class="cell-no">0/2</text>
+  <rect x="501" y="396" width="86" height="19" rx="4" fill="#1A2420"/><text x="544" y="409" class="cell-no">0/2</text>
+  <rect x="621" y="396" width="86" height="19" rx="4" fill="#1A2420"/><text x="664" y="409" class="cell-no">0/2</text>
+  <rect x="741" y="396" width="86" height="19" rx="4" fill="#FF6B3D"/><text x="784" y="409" class="cell-dark">2/2</text>
+
+  <!-- Summary footer inside card -->
+  <line x1="54" y1="426" x2="826" y2="426" stroke="#3A4A44" stroke-width="1"/>
+
+  <text x="242" y="450" class="task">Combined pass</text>
+  <text x="304" y="450" class="tot-w">2/24</text>
+  <text x="424" y="450" class="tot-w">6/24</text>
+  <text x="544" y="450" class="tot-t">18/24</text>
+  <text x="664" y="450" class="tot-t">20/24</text>
+  <text x="784" y="450" class="tot-c">24/24</text>
+
+  <text x="242" y="472" class="cap">ORC prompt length</text>
+  <text x="304" y="472" class="meta">none</text>
+  <text x="424" y="472" class="meta-m">1,932 chars</text>
+  <text x="544" y="472" class="meta-m">1,932 chars</text>
+  <text x="664" y="472" class="meta-m">1,467 chars</text>
+  <text x="784" y="472" class="meta-m">1,518 chars</text>
+
+  <text x="242" y="490" class="cap">ORC calls / trial</text>
+  <text x="304" y="490" class="meta">0.00</text>
+  <text x="424" y="490" class="meta">1.83</text>
+  <text x="544" y="490" class="meta">1.75</text>
+  <text x="664" y="490" class="meta">1.46</text>
+  <text x="784" y="490" class="meta">1.58</text>
+
+  <text x="242" y="508" class="cap">Input tokens (24 trials)</text>
+  <text x="304" y="508" class="meta">709k</text>
+  <text x="424" y="508" class="meta">1.24M</text>
+  <text x="544" y="508" class="meta">1.11M</text>
+  <text x="664" y="508" class="meta">1.07M</text>
+  <text x="784" y="508" class="meta">1.08M</text>
+
+  <text x="36" y="538" class="sub">Bright cells mark the prompt and scoring flips in v2 and v3. HostPi v1 scored 0/24 before the compose-label fix.</text>
+</svg>

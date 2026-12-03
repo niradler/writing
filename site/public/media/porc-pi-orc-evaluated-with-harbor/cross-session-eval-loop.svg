@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 364" width="1760" height="728" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Animated five-stage cross-session Harbor evaluation loop driven by run_orc_eval.py: snapshot and seed the runbooks KB, run 4 parallel native pi teach sessions (plus an echo session for the 13th task), run fresh Harbor container tasks (k=2), score both verifier reward and ORC trajectory calls, then clean up by diffing an ORC snapshot and failing on CLI errors or leftover memories, skills, jobs, or tasks.</title>
+  <defs>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14B88A"/>
+    </marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF6B3D"/>
+    </marker>
+  </defs>
+  <style>
+    .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+    .sub { fill: #8FA39B; font-size: 12px; }
+    .nt { fill: #DCE7E2; font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .ns { fill: #8FA39B; font-size: 11px; text-anchor: middle; }
+    .mono { font-family: IBM Plex Mono, Menlo, monospace; font-size: 10.5px; fill: #14B88A; text-anchor: middle; }
+    .badge { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #FF8A65; font-weight: 600; text-anchor: middle; }
+    .rail-dash { stroke: #14B88A; stroke-opacity: 0.45; stroke-width: 2; stroke-dasharray: 6 10; fill: none; animation: flow 2.4s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    .static-fallback { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .anim { display: none; }
+      .static-fallback { display: inline; }
+    }
+  </style>
+  <rect width="880" height="364" rx="16" fill="#0E1412"/>
+
+  <text x="36" y="40" class="title">Cross-session eval driver (run_orc_eval.py)</text>
+  <text x="36" y="60" class="sub">What one session teaches in a fresh temp dir must survive into new Harbor containers, then clean up without leftovers</text>
+
+  <!-- Background rail and pulse rendered behind stage cards so labels stay unobstructed -->
+  <path d="M 129 156 H 691 V 264 H 129 Z" fill="none" stroke="#26332E" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M 129 156 H 691 V 264 H 129 Z" class="rail-dash"/>
+
+  <g class="anim">
+    <circle r="6" fill="#FF6B3D">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M 129 156 H 691 V 264 H 129 Z" keyPoints="0;0.24;0.5;0.6;0.85;1" keyTimes="0;0.2;0.45;0.6;0.82;1" calcMode="linear"/>
+    </circle>
+    <circle r="11" fill="#FF6B3D" fill-opacity="0.25">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M 129 156 H 691 V 264 H 129 Z" keyPoints="0;0.24;0.5;0.6;0.85;1" keyTimes="0;0.2;0.45;0.6;0.82;1" calcMode="linear"/>
+    </circle>
+  </g>
+  <g class="static-fallback">
+    <circle cx="516" cy="156" r="5" fill="#FF6B3D"/>
+    <circle cx="510" cy="264" r="5" fill="#14B88A"/>
+  </g>
+
+  <!-- Top row: 1. Seed, 2. Teach, 3. Run -->
+  <rect x="44" y="108" width="170" height="96" rx="10" fill="#16201C" stroke="#14B88A" stroke-width="1.2"/>
+  <text x="129" y="132" class="nt">1. Snapshot &amp; seed</text>
+  <text x="129" y="152" class="ns">record ORC state</text>
+  <text x="129" y="168" class="ns">seed runbooks KB</text>
+  <text x="129" y="188" class="mono">harbor-eval-runbooks</text>
+
+  <rect x="274" y="108" width="212" height="96" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.5"/>
+  <text x="380" y="132" class="nt">2. Teach (4 native pi -p)</text>
+  <text x="380" y="152" class="ns">convention, skill, heads-up,</text>
+  <text x="380" y="168" class="ns">payments RCA (+echo post-v3)</text>
+  <text x="380" y="188" class="mono">parallel fresh temp dirs</text>
+
+  <rect x="546" y="108" width="290" height="96" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.5"/>
+  <text x="691" y="132" class="nt">3. Run Harbor (fresh sessions)</text>
+  <text x="691" y="152" class="ns">12 tasks x 2 attempts (-k 2 -n 4)</text>
+  <text x="691" y="168" class="ns">HostPi vs HostPorcPi via docker-tools.ts</text>
+  <text x="691" y="188" class="mono">new temp dir + isolated container</text>
+
+  <!-- Bottom row: 5. Clean up (left), 4. Score (right) -->
+  <rect x="546" y="222" width="290" height="86" rx="10" fill="#16201C" stroke="#FF6B3D" stroke-width="1.5"/>
+  <text x="691" y="246" class="nt">4. Strict dual score</text>
+  <text x="691" y="266" class="ns">container verifier reward == 1 AND</text>
+  <text x="691" y="282" class="ns">expected ORC call + args in pi.txt</text>
+  <text x="691" y="298" class="badge">control must make 0 ORC calls</text>
+
+  <rect x="44" y="222" width="428" height="86" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1.2"/>
+  <text x="258" y="246" class="nt">5. Snapshot diff &amp; cleanup gate</text>
+  <text x="258" y="266" class="ns">delete every memory, skill, job, task, pad, and rule revision</text>
+  <text x="258" y="282" class="ns">fail non-zero on CLI errors or leftover mem, skill, job, or task</text>
+  <text x="258" y="298" class="mono">stops cross-round state leakage</text>
+
+  <!-- Directional arrows -->
+  <line x1="214" y1="156" x2="268" y2="156" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-t)"/>
+  <line x1="486" y1="156" x2="540" y2="156" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-t)"/>
+  <line x1="691" y1="204" x2="691" y2="218" stroke="#FF6B3D" stroke-width="1.5" marker-end="url(#arr-c)"/>
+  <line x1="546" y1="264" x2="478" y2="264" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-t)"/>
+  <line x1="129" y1="222" x2="129" y2="208" stroke="#14B88A" stroke-width="1.5" marker-end="url(#arr-t)"/>
+
+  <text x="36" y="344" class="sub">Snapshot diffing keeps every round isolated so memories, skills, tasks, and jobs never bleed into the next run.</text>
+</svg>
