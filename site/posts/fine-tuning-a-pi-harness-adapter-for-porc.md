@@ -1,6 +1,6 @@
 ---
-title: "Fine-Tuning a Pi Harness Adapter for porc with RL"
-description: "Stacking two-stage GSPO reinforcement learning on top of Hugging Face's Pi harness adapter lifts Qwen3.8-27B on porc-bench from 67.1% to 80.7% pass rate and from 24 to 37 tasks solved on all 5 attempts, after catching a silent seed bug and a group std-normalization trap."
+title: "Fine-Tuning a Pi Harness Adapter for porc"
+description: "Stacking two-stage GSPO reinforcement learning on top of Hugging Face's Pi harness adapter lifts Qwen3.8-27B on porc-bench from 67.1% to 80.7% pass rate and from 24 to 37 tasks solved on all 5 attempts, with a concrete end-to-end walkthrough of how RL shifts agent behavior."
 publishedAt: "2026-12-03T12:00:00.000Z"
 updatedAt: "2026-12-03T12:00:00.000Z"
 tags:
@@ -16,13 +16,13 @@ cover: /media/fine-tuning-a-pi-harness-adapter-for-porc/cover.jpg
 coverAlt: "Architecture diagram on a light dot grid showing three input cards (Qwen3.8-27B + Pi Adapter, 227 porc RL tasks, and ORC + Pi container) feeding a dark teal PI-PORC ADAPTER block labeled GSPO LoRA r96 and Mean-Centred RL, outputting a PORC-BENCH (56x5) card (67.1% to 80.7%, 37/56 solved 5/5) connected back via a dotted coral Stage 1 Pass-Only to Stage 2 Token Tie-Break loop"
 ---
 
-# Fine-Tuning a Pi Harness Adapter for porc with RL
+# Fine-Tuning a Pi Harness Adapter for porc
 
-In [How We Evaluate and Improve porc (Pi + ORC) with Harbor](/porc-pi-orc-evaluated-with-harbor), prompt tuning and harness fixes took a frontier model from `6/24` to `24/24` on cross-session ORC tasks. That still left the harder question for smaller open models: can a 27B model learn to check shared memories, follow stored procedures, and write back workspace state reliably without a long prompt doing all the work?
+In [How We Evaluate and Improve porc (Pi + ORC) with Harbor](/porc-pi-orc-evaluated-with-harbor), prompt tuning and harness fixes took a frontier model from `6/24` to `24/24` on cross-session ORC tasks. That left the harder question for smaller open models: can a 27B model learn to check shared memories, follow stored procedures, and write back workspace state reliably without a long prompt doing all the work?
 
 Hugging Face's [Harness Adapters at Scale](https://huggingface.co/blog/harness-adapters-at-scale) gave a clean starting point. Their team trained a specialist LoRA for [Pi](https://pi.dev) ([`harness-hub/Qwen3.8-27B-pi-adapted`](https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted)) directly inside the Pi harness, lifting `Qwen/Qwen3.8-27B` on SWE-bench Pro and Terminal-Bench 2.1 while cutting tool calls in half. I stacked two-stage GSPO reinforcement learning on top of that Pi adapter inside containerized `porc` environments and published the resulting adapter as [`niradler/Qwen3.8-27B-pi-porc`](https://huggingface.co/niradler/Qwen3.8-27B-pi-porc).
 
-On a 56-task benchmark across 15 task families (5 attempts per task, 280 trials per arm, thinking off), the adapter lifted `porc` pass rate from **67.1% to 80.7%** (+13.6 points, paired bootstrap 95% CI `[+7.5, +20.0]`). Consistency moved even faster than the average: tasks solved on all 5 attempts rose from **24 to 37**, while inconsistent mixed-outcome tasks dropped from **23 to 15**. Getting there took fixing two real traps that would have ruined the run if I had only watched the aggregate curve.
+On a 56-task benchmark across 15 task families (5 attempts per task, 280 trials per arm, thinking off), the adapter lifted `porc` pass rate from **67.1% to 80.7%** (+13.6 points, paired bootstrap 95% CI `[+7.5, +20.0]`). Consistency moved even faster than the average: tasks solved on all 5 attempts rose from **24 to 37**, while inconsistent mixed-outcome tasks dropped from **23 to 15**.
 
 ## Why stack RL on top of the Pi harness adapter
 
@@ -32,15 +32,25 @@ When I added `porc` (`@orc/pi`) on top of the Pi adapter, the extension alone de
 
 The gaps clustered around multi-step shared state. Reading a short team convention from memory already sat at `97%`, and creating jobs, skills, or pads was already at `100%`. Following a multi-step procedure stored in an ORC task sat at `13%`, following a procedure in a knowledge base sat at `60%`, following one in a pad sat at `0%`, and writing a guardrail rule sat at `60%`. That is the exact gap an extension-specific harness adapter should close.
 
-## Building a 56-task eval bench and 227 disjoint training tasks
+## How RL works end to end on a porc task
 
-Every rollout runs the real harness inside an isolated Docker container: `pi 1.7.0`, the built `porc` extension connected to a live `ORC v0.1.75` daemon over HTTP MCP, and a non-root `agent` user. Before Pi starts, the entrypoint seeds the task's workspace files and ORC state, deletes the temporary seed folder, and locks `/tests` away from the agent. After Pi exits, an end-state grader checks files, simulated app records, and ORC objects, returning a binary `0` or `1` with no partial credit.
+If you have never trained an agent with reinforcement learning, the mechanism is simpler than the jargon makes it sound. There is no labeled demonstration telling the model which tool to call next. Instead, the model tries the same task multiple times inside a real container, an automated grader scores only the final state, and the trainer reinforces the attempts that passed while discouraging the ones that failed.
 
-![Containerized RL rollout loop and two-stage GSPO training schedule: starting from Qwen3.8-27B plus the Pi adapter, each rollout runs Pi 1.7.0, porc, and a live ORC v0.1.75 daemon inside an isolated container and grades only the final state, running 21 pass-only RL steps on 207 tasks in Stage 1 and resuming for 3 mean-centred RL steps with a token tie-break on the fixed, 295/295-audited 227-task set in Stage 2, with all headline scores re-measured on the fixed 56-task bench](/media/fine-tuning-a-pi-harness-adapter-for-porc/rl-rollout-loop.svg)
+Every rollout runs the real harness inside an isolated Docker container: `pi 1.7.0`, the built `porc` extension connected to a live `ORC v0.1.75` daemon over HTTP MCP, and a non-root `agent` user. Before Pi starts, the container seeds the workspace files and ORC state, deletes the temporary seed folder, and locks `/tests` away from the agent.
 
-To test real procedure following alongside ORC primitives, I combined hand-templated workspace tasks with offline business-app reconciliation workflows adapted from [`harness-hub/automation-adapter-envs`](https://huggingface.co/datasets/harness-hub/automation-adapter-envs) (simulated CRM, payroll, order, dispatch, and invoicing apps). In each procedure task, the prompt strips out the rules and points the agent to a standard procedure stored inside an ORC skill, KB document, task, or pad.
+![Animated end-to-end RL flow: a containerized training task asks the model to write limits.py from an API rate-limit policy stored in ORC KB, contrasting a failing rollout that greps /app and guesses (reward 0.00, advantage -0.50) against a passing rollout that calls orc invoke kb_search (reward 1.09, advantage +0.50), updating only the r96 LoRA weights while keeping Qwen3.8-27B frozen, and lifting the unseen eval task kb-sla-hours from 2/5 to 5/5](/media/fine-tuning-a-pi-harness-adapter-for-porc/rl-rollout-loop.svg)
 
-The evaluation suite (`porc-bench`) holds **56 tasks across 15 families**, stratified into a **32-task dev split** (used to pick Stage 2 checkpoints) and a **24-task held-out test split**. Stage 1 trained on **207 disjoint tasks** across those families (excluding `past-session`, explained below), and Stage 2 expanded the training set to **227 tasks** by adding 10 `write-rule` and 10 edge-case `control` tasks, keeping five automation domains strictly eval-only.
+Trace one concrete example through that loop. During training, a knowledge-base task asks Pi to write `limits.py` returning per-plan rate limits from the team's rate-limit policy. The workspace `/app` is empty, and the policy lives inside ORC's knowledge base. Because sampling runs at temperature `0.8`, six attempts at the same task produce a mix of behaviors:
+
+- Failing attempt: runs `bash` to search `/app`, finds an empty directory, invents plausible default numbers, and writes `limits.py`. The grader runs unit tests against the real policy and returns `reward = 0.00`.
+- Passing attempt: calls `orc` with `invoke kb_search`, reads the stored policy doc, and writes the exact limits. The grader returns `reward = 1.00` plus a small token-efficiency tie-break (for example `1.09`).
+- Policy update (GSPO): subtracting the group mean gives the failing trajectory a negative advantage (`-0.50`) and the passing trajectory a positive advantage (`+0.50`). GSPO nudges the trainable LoRA matrices (`r=96`, `alpha=192` on `q`, `k`, `v`, `o`, `gate`, `up`, and `down` projections, zero KL penalty) to make the passing token sequence more likely and the guessing sequence less likely. The base `Qwen/Qwen3.8-27B` weights stay frozen.
+
+You can see that exact behavior shift on `kb-sla-hours`, an unseen evaluation task that asks Pi to write `sla.py` with first-response SLA hours (`P1..P4`) per the support SLA policy stored in `policies/sla.md` (`1h`, `4h`, `24h`, `72h`). On the baseline Pi adapter, 3 of 5 attempts failed: one ran `ls -la /app && grep -ri sla /app`, concluded no policy doc existed, and guessed `P1: 1, P2: 4, P3: 8, P4: 24`. After RL, **5 of 5 attempts** called `orc(invoke, kb_search)`, read `policies/sla.md`, and wrote the exact table.
+
+## Evaluation bench and disjoint training tasks
+
+To test real procedure following alongside ORC primitives, I built `porc-bench` (**56 tasks across 15 families**, stratified into a **32-task dev split** for Stage 2 checkpoint selection and a **24-task held-out test split**). Hand-templated tasks cover memories, reference docs, jobs, rules, past sessions, and plain coding controls. Multi-step procedure tasks adapt offline business-app reconciliation workflows from [`harness-hub/automation-adapter-envs`](https://huggingface.co/datasets/harness-hub/automation-adapter-envs) (simulated CRM, payroll, order, dispatch, and invoicing apps), stripping the rules out of the prompt and placing them inside an ORC skill, KB doc, task, or pad.
 
 | Family group | Eval tasks | What the agent has to do |
 | --- | --- | --- |
@@ -51,16 +61,16 @@ The evaluation suite (`porc-bench`) holds **56 tasks across 15 families**, strat
 | `past-session` | 4 | Reuse a decision recorded in an earlier Pi session transcript |
 | `control` | 5 | Plain self-contained coding tasks where ORC is not needed |
 
-Every task passes two gates before training: the reference solution must score `1`, and doing nothing must score `0`. Stacking the RL LoRA onto the Pi adapter yields a standalone HF PEFT adapter (`r=96`, `alpha=192` on `q`, `k`, `v`, `o`, `gate`, `up`, and `down` projections, zero KL penalty) that loads directly on `Qwen/Qwen3.8-27B`.
+Training ran on disjoint tasks across the same families (excluding `past-session`, because `ORC v0.1.75` inside the container never indexed the seeded Pi session transcripts), with five automation domains kept strictly eval-only.
 
 ## Headline results: 67.1% to 80.7% pass rate and 37/56 solved every time
 
 Training ran in two stages under GSPO with thinking off, temperature `0.8`, top-p `1.0`, `65,536`-token context, and an `8,192`-token per-turn cap:
 
-- Stage 1 (pass-only RL): 21 steps from the Pi adapter on the 207-task training set, group size `n=3`, learning rate `5e-6`, binary pass/fail reward only. This run happened before the seed fix and dev/test split described below, so its checkpoint was re-evaluated on the fixed bench rather than retrained.
-- Stage 2 (mean-centred RL + token tie-break): resumed from Stage 1 step 21 for 3 steps on the fixed 227-task training set, group size `n=6`, 12 prompts per step, learning rate `5e-6`, group standard-deviation normalization disabled, with a `0.1 * max(0, 1 - output_tokens / 6000)` bonus on passing episodes and `-0.1` on failed episodes with any turn at or above `8,000` tokens.
+- Stage 1 (pass-only RL): 21 steps from the Pi adapter on 207 training tasks, group size `n=3`, learning rate `5e-6`, binary pass/fail reward only. This checkpoint was re-evaluated on the final container image rather than retrained.
+- Stage 2 (mean-centred RL + token tie-break): resumed from Stage 1 step 21 for 3 steps on the expanded 227-task training set, group size `n=6`, 12 prompts per step, learning rate `5e-6`, group standard-deviation normalization disabled, with a `0.1 * max(0, 1 - output_tokens / 6000)` bonus on passing episodes and `-0.1` on failed episodes with any turn at or above `8,000` tokens.
 
-All evaluations below use the fixed container image, 5 attempts per task (280 trials per arm), de-duplicated per `(arm, task, attempt)`:
+All evaluations below use the same fixed container image, 5 attempts per task (280 trials per arm), de-duplicated per `(arm, task, attempt)`:
 
 | Metric (`porc` enabled, 56 tasks x 5) | Pi adapter (baseline) | Stage 1 (step 21) | Final (`Qwen3.8-27B-pi-porc`) |
 | --- | --- | --- | --- |
@@ -88,50 +98,37 @@ The biggest per-family gains landed directly on procedure following and knowledg
 
 ![Dumbbell chart of per-family pass rates across 11 non-saturated families and a 56-task 5-attempt consistency breakdown: procedure-task jumps from 13% to 67%, procedure-kb from 60% to 94%, reference-kb from 67% to 93%, procedure-skill from 77% to 91%, and write-rule from 60% to 80%, while tasks passing all 5 attempts rise from 24 to 37 of 56](/media/fine-tuning-a-pi-harness-adapter-for-porc/family-pass-rates.svg)
 
-## Two bugs that taught me more than the reward tweaks
+## Shaping the training data and reward to make RL work
 
-Both major turns in this project came from inspecting failing trajectories rather than tweaking hyperparameters blindly.
+Getting the training set and reward signal right mattered far more than sweeping hyperparameters. Four changes turned noisy runs into a steady climb.
 
-### Bug 1: oracle = 1 and no-op = 0 missed 35 broken task seeds
+### Keep the full task mix and grow data around real failure modes
 
-Halfway through the efficiency runs, two HR `procedure-skill` tasks dropped sharply and failing rollouts looped through `search -> skill_list -> invoke` without ever opening a skill. When I inspected the container state directly, all 35 seeded procedure skills (7 eval and 28 train) had never been created at all.
+My first instinct was to train only on families with headroom, dropping saturated families (`memory`, `jobs`, `write-job`, `write-skill`, `write-pad`, and `control`) to save rollout budget. That backfired fast. The narrow 137-task mix at `lr=2e-5` collapsed in 10 steps (`64.3% -> 45.8%`) into zero-tool-call repetition hitting the `8,192`-token cap. Without saturated tasks in the batch, nothing pushed back when the policy drifted on them. Putting all families back at `lr=5e-6` kept saturated capabilities at `100%` while hard families climbed.
 
-The seed script wrote YAML frontmatter with an unquoted colon in the description (`description: Rules for ... runs: scope, ...`), making the YAML invalid. Worse, `orc skill create` exited `0` when it rejected the file (tracked in [niradler/orc#637](https://github.com/niradler/orc/issues/637)). My oracle/no-op gate could not catch this because the reference solution already knew the procedure without reading ORC.
+After Stage 1 reached `76.8%`, inspecting per-task trajectories pointed straight to the next data addition. On `write-rule`, the policy dropped from `60%` to `40%` while spending up to `130` tool calls retrying policy JSON syntax. On `control`, one task (`ctl-slugify`) started failing because the model wrote code once and stopped without running tests. For Stage 2, I expanded the training set from `207` to `227` tasks by adding `10` new `write-rule` specs and `10` edge-case `control` coding tasks where one-shot writing fails.
 
-At the same time, the temporary `/tmp/seed` directory stayed readable inside the container. At least one passing rollout discovered the missing skill file via `find /` and read it straight off disk. That single leak inflated the no-`porc` baseline from `11.4%` to `20.4%` (`procedure-skill` without `porc` dropped from `34%` to `0%` once `/tmp/seed` was deleted) while capping `procedure-skill` with `porc` at `31%` instead of `77%`.
+Before training on any new task, the data pipeline enforces three invariants: the reference solution scores `1`, a no-op scores `0`, and a seed audit queries ORC from the agent's side to confirm every seeded skill, memory, KB doc, task, pad, and job actually exists (`295/295` task seeds in the container image, including the `12` excluded `past-session` training seeds, after catching a silent `orc skill create` rejection tracked in [niradler/orc#637](https://github.com/niradler/orc/issues/637) and removing `/tmp/seed` before Pi starts). That audit is what made `procedure-skill` jump from flat `77%` in Stage 1 to `91%` in Stage 2 once the training skills were present and readable through ORC.
 
-The fix was mechanical: quote descriptions with `json.dumps`, fail the seed immediately if the skill is missing from `orc skill list`, delete `/tmp/seed` before Pi starts, and add a pre-training seed audit that verifies every seeded skill, memory, KB doc, task, pad, and job from the agent's side (`295/295` task seeds in the container image, including the 12 excluded `past-session` training seeds). After rebuilding the container image, I re-ran the baseline, Stage 1, and final evaluations from scratch so none of the broken-bench numbers contaminate the report above. Re-evaluating rather than retraining Stage 1 also explains why `procedure-skill` stayed flat at `77%` in Stage 1 and jumped to `91%` in Stage 2 once the skills actually existed during training.
+### Turn off group std normalization so a token bonus stays a tie-break
 
-### Bug 2: group std normalization turned a 0.1 token bonus into a pass-rate killer
+Stage 1's pass-only reward taught persistence at a real token cost. Median generated tokens per attempt rose from `776` to `1,324`, and generated tokens per solved task jumped 50% (`2,603 -> 3,908`). On `write-rule`, median tokens jumped from `886` to `9,435`.
 
-Stage 1's pass-only reward lifted pass rate from `67.1%` to `76.8%`, but it taught pure persistence. Median generated tokens per attempt jumped from `776` to `1,324`, and generated tokens per solved task jumped 50% (`2,603 -> 3,908`). On `write-rule`, median tokens jumped from `886` to `9,435` as the model made up to `130` tool calls retrying policy JSON until it validated.
+Adding a small `0.1` token-efficiency bonus on passing episodes looked like the obvious fix. Instead, three intermediate efficiency runs cut tokens and dragged dev pass rate down right alongside them. Even on the fixed data with `n=6`, dev pass fell from `83.3%` to `78.1%` by step 3 while dev median tokens fell from `1,262` to `980`.
 
-Adding a small `0.1` token-efficiency bonus on passing episodes looked like the obvious fix. Instead, three consecutive intermediate efficiency runs pushed tokens down and dragged dev pass rate down right alongside them. Even after fixing the broken seeds and raising group size to `n=6`, the third run fell from `83.3%` to `78.1%` on dev by step 3 while dev median tokens dropped from `1,262` to `980`.
-
-The bug was group standard-deviation normalization. When every rollout in a group passes, their rewards differ only by the token bonus (for example `1.095`, `1.090`, and `1.085`). Dividing by that tiny `0.0041` group standard deviation blows a `0.005` token gap up into `±1.22` policy advantages, just as large as a real pass/fail group. The `0.1` weight never mattered.
+The culprit was group standard-deviation normalization. When every rollout in a group passes, their rewards differ only by the token bonus (for example `1.095`, `1.090`, and `1.085`). Dividing by that tiny `0.0041` group standard deviation blows a `0.005` token gap up into `±1.22` policy advantages, matching the magnitude of a pass/fail group. The `0.1` weight never mattered.
 
 ![Side-by-side comparison of an all-pass group with rewards 1.095, 1.090, and 1.085 under group std normalization versus mean-centred advantages: dividing by std 0.0041 blows up the 0.005 token gap to +/-1.22 advantages matching pass/fail and drops dev pass from 83.3% to 78.1%, while disabling group std normalization keeps the length bonus at +/-0.005 against +/-0.50 for pass/fail, lifts Stage 2 dev pass from 82.3% to 85.4% with dev median tokens down 14% (1,127 to 974), and cuts full-bench median tokens 20% while lifting 5/5 tasks from 27 to 37](/media/fine-tuning-a-pi-harness-adapter-for-porc/std-norm-trap.svg)
 
-Disabling group standard-deviation normalization (`--disable-grpo-std-normalization`, using plain mean-centred advantages) fixed it immediately. The length term stayed a `~0.01` tie-break against `~0.50` for pass/fail. Resuming from Stage 1 step 21 (never from the regressed runs) at `lr=5e-6` and `n=6`, Stage 2 climbed on dev from `82.3%` to `85.4%` at step 3 while cutting dev median tokens 14% (`1,127 -> 974`), then plateaued between `82%` and `84%`. Step 3 became the released checkpoint.
+Disabling group standard-deviation normalization (`--disable-grpo-std-normalization`, using plain mean-centred advantages) fixed it immediately. The length term stayed a `~0.01` tie-break against `~0.50` for pass/fail. Resuming from Stage 1 step 21 at `lr=5e-6` and `n=6`, Stage 2 climbed on dev from `82.3%` to `85.4%` at step 3 while cutting dev median tokens 14% (`1,127 -> 974`), then plateaued between `82%` and `84%`. Step 3 became the released checkpoint.
 
 ## What changed in the trajectories beyond pass rate
 
-Looking past the top-line percentage turned up four behaviors that matter in daily use:
+Looking past the headline average surfaced three operational shifts:
 
 - Plain coding controls stayed clean: on the 5 `control` tasks (25 attempts), pass rate stayed at `80%`, total `orc` calls across all 25 attempts stayed at `5` (identical to baseline), and median generated tokens edged down from `239` to `219`. RL did not make the model spam ORC on ordinary code.
-- The adapter learned ORC beyond the `porc` tool wrapper: when `porc` was disabled (`porc` off, `orc` CLI still on `PATH`), pass rate still climbed from `11.4%` (`32/280`) to `21.1%` (`59/280`). Inspecting the transcripts showed passing attempts mentioning `orc` rose from `8` to `31`, while `control` stayed flat at `21/25`. The model learned to look up ORC via `bash` even when the extension was turned off.
-- Narrowing the training mix broke saturated families: an early run at `lr=2e-5` on only the 137 non-saturated training tasks collapsed in 10 steps (`64.3% -> 45.8%`) into zero-tool-call repetition hitting the `8,192`-token turn cap. Putting saturated families back in the mix at `lr=5e-6` kept a corrective gradient whenever the policy drifted on them.
+- The adapter learned ORC beyond the `porc` tool wrapper: when `porc` was disabled (`porc` off, `orc` CLI still on `PATH`), pass rate still climbed from `11.4%` (`32/280`) to `21.1%` (`59/280`). Passing attempts mentioning `orc` rose from `8` to `31`, while `control` stayed flat at `21/25`. The model learned to call the `orc` CLI via `bash` even when the extension was turned off.
 - De-duplicating eval rows prevented false alarms: raw sample dumps occasionally repeated attempt indices. At step 27 of Stage 1, the raw metric read as a collapse to `0.646` when the de-duplicated score was `0.750`. Every table in this post counts each `(arm, task, attempt)` exactly once.
-
-## What this experiment cannot prove
-
-A few clear limits sit right next to the headline gain:
-
-- The held-out test split is small: on the 24 held-out test tasks with `porc`, the final adapter moves from `69.2%` to `75.8%` (`+6.7` points), and the 95% bootstrap CI `[-0.8, +15.8]` slightly crosses zero. Stage 2 versus Stage 1 on held-out test pass rate is nearly flat (`75.0% -> 75.8%`, `+0.8` points, 95% CI `[-6.7, +6.7]`), so Stage 2's clearest verified gain over Stage 1 is 5-attempt consistency (`27 -> 37`) and lower token usage (`1,324 -> 1,063`) rather than held-out pass rate alone. In addition, Stage 1 step 21 was chosen on all 56 tasks before I introduced the dev/test split, so only Stage 2's checkpoint choice is strictly dev-only.
-- General coding benchmarks were not re-run: I did not re-evaluate `Qwen3.8-27B-pi-porc` on SWE-bench Pro or Terminal-Bench 2.1. The 5-task `control` family is the only check on plain coding retention so far.
-- Two families still lag: `procedure-pad` rose from `0%` to `47%` in Stage 1, then slipped back to `20%` in Stage 2. `write-rule` reached `80%` accuracy, but still spends `13,080` median tokens (up to `116` tool calls) retrying policy JSON syntax.
-- `past-session` stayed unsolvable in the container: `ORC v0.1.75` inside the container never indexed the seeded Pi session transcripts, leaving `past-session` flat at `20%`. Those tasks were dropped from training and kept in eval so the gap stays visible.
-- Fixed evaluation regime: all training and evaluation ran with thinking off (`enable_thinking: false`), temperature `0.8`, and a single 27B base model (`Qwen/Qwen3.8-27B`).
 
 ## Try Qwen3.8-27B-pi-porc with Pi
 
@@ -176,5 +173,9 @@ Then start Pi against the local model and bind a repository to an ORC project wi
 ```sh
 pi --provider local --model qwen3.8-pi-porc
 ```
+
+## Summary
+
+A few high-level caveats stay open. The held-out test split is small (24 tasks, `69.2% -> 75.8%`, 95% CI `[-0.8, +15.8]`, with Stage 2 vs Stage 1 nearly flat on test pass rate at `75.0% -> 75.8%` while winning on 5/5 consistency and lower token cost, and Stage 1 step 21 chosen before the dev/test split). General coding benchmarks (SWE-bench Pro, Terminal-Bench 2.1) were not re-run beyond the 5-task `control` family, `procedure-pad` (`20%`) and `write-rule` token retries (`13,080` median tokens) still have headroom, `past-session` stayed unindexed in `ORC v0.1.75` containers (`20%`), and everything ran with thinking off on a single 27B base model.
 
 The main lesson from both this run and my earlier notes in [Post-Training: When a Specialist Beats a Bigger Model](/post-training-when-a-specialist-beats-a-bigger-model) is how much of post-training is environment and measurement hygiene. Auditing seeded state from the agent's side and turning off group std normalization moved the score more than any sweep over reward weights. Next, I want to fix container session indexing so `past-session` can enter training, tighten `write-rule` policy validation in ORC so the agent stops burning retries on schema errors, and measure retention on Terminal-Bench 2.1.
