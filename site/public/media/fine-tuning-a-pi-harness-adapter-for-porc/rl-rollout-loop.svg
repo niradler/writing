@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="1760" height="800" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Containerized RL rollout architecture and two-stage GSPO training pipeline for Qwen3.8-27B-pi-porc</title>
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#14B88A"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#FF6B3D"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#8FA39B"/>
+    </marker>
+  </defs>
+  <style>
+    .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+    .sub { fill: #8FA39B; font-size: 12px; }
+    .box-title { fill: #DCE7E2; font-size: 13px; font-weight: 600; }
+    .box-line { fill: #8FA39B; font-size: 11.5px; }
+    .mono { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; }
+    .accent { fill: #14B88A; font-size: 11.5px; font-weight: 600; }
+    .coral { fill: #FF8A65; font-size: 11.5px; font-weight: 600; }
+  </style>
+
+  <rect width="880" height="400" rx="16" fill="#0E1412"/>
+  <text x="36" y="40" class="title">Containerized RL Rollout Loop and Two-Stage Training</text>
+  <text x="36" y="60" class="sub">Every rollout runs real Pi 1.7.0 + porc against a live ORC v0.1.75 daemon inside an isolated task container</text>
+
+  <!-- Step 1: Starting Policy -->
+  <rect x="36" y="86" width="176" height="136" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1.5"/>
+  <text x="50" y="110" class="box-title">1. Starting Policy</text>
+  <text x="50" y="132" class="mono">Qwen3.8-27B</text>
+  <text x="50" y="150" class="box-line">+ pi-adapted LoRA (r32)</text>
+  <text x="50" y="170" class="box-line">Stacked RL LoRA: r96/a192</text>
+  <text x="50" y="190" class="box-line">thinking: off, temp 0.8</text>
+  <text x="50" y="208" class="box-line">65k ctx, 8k turn cap</text>
+
+  <line x1="212" y1="154" x2="246" y2="154" stroke="#14B88A" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 2: Task Container -->
+  <rect x="250" y="86" width="234" height="136" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.8"/>
+  <text x="264" y="110" class="box-title">2. Isolated Task Container</text>
+  <text x="264" y="132" class="mono">ORC v0.1.75 + Pi 1.7.0</text>
+  <text x="264" y="150" class="box-line">porc over HTTP MCP transport</text>
+  <text x="264" y="170" class="box-line">Seeds ORC state, cleans /tmp/seed</text>
+  <text x="264" y="190" class="box-line">207 (S1) -&gt; 227 (S2) train tasks</text>
+  <text x="264" y="208" class="accent">Non-root agent, /tests locked</text>
+
+  <line x1="484" y1="154" x2="518" y2="154" stroke="#14B88A" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 3: End-State Grader -->
+  <rect x="522" y="86" width="166" height="136" rx="10" fill="#16201C" stroke="#3A4A44" stroke-width="1.5"/>
+  <text x="536" y="110" class="box-title">3. End-State Grader</text>
+  <text x="536" y="132" class="box-line">Checks files, simulated</text>
+  <text x="536" y="148" class="box-line">apps, and ORC objects</text>
+  <text x="536" y="170" class="mono">oracle=1, no-op=0</text>
+  <text x="536" y="190" class="accent">Fixed seeds: 295/295</text>
+  <text x="536" y="208" class="box-line">Binary pass (no partial)</text>
+
+  <line x1="688" y1="154" x2="722" y2="154" stroke="#FF6B3D" stroke-width="2" marker-end="url(#arr-coral)"/>
+
+  <!-- Step 4: GSPO Update -->
+  <rect x="726" y="86" width="118" height="136" rx="10" fill="#16201C" stroke="#FF6B3D" stroke-width="1.8"/>
+  <text x="740" y="110" class="box-title">4. GSPO</text>
+  <text x="740" y="132" class="box-line">KL coef: 0</text>
+  <text x="740" y="150" class="box-line">lr: 5e-6</text>
+  <text x="740" y="170" class="box-line">S2 dev eval (32)</text>
+  <text x="740" y="188" class="box-line">every 3 steps</text>
+  <text x="740" y="208" class="coral">24 held-out test</text>
+
+  <!-- Return arrow above boxes -->
+  <path d="M 785 86 L 785 74 L 124 74 L 124 83" fill="none" stroke="#3A4A44" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arr-muted)"/>
+
+  <!-- Divider -->
+  <line x1="36" y1="246" x2="844" y2="246" stroke="#26332E" stroke-width="1"/>
+  <text x="36" y="266" class="sub">TWO-STAGE SCHEDULE (ALL SCORES RE-MEASURED ON THE FIXED 56-TASK BENCH x 5 ATTEMPTS)</text>
+
+  <!-- Stage 1 -->
+  <rect x="36" y="278" width="382" height="94" rx="10" fill="#121A17" stroke="#5AA9E6" stroke-width="1.5"/>
+  <text x="50" y="300" class="box-title">Stage 1: Pass-Only RL (21 steps, n=3, lr 5e-6)</text>
+  <text x="50" y="320" class="box-line">207 tasks, binary reward only (re-scored on fixed bench).</text>
+  <text x="50" y="340" class="mono">Pass: 67.1% -&gt; 76.8% | 5/5 tasks: 24 -&gt; 27</text>
+  <text x="50" y="358" class="coral">Cost: tokens / solved rose 2,603 -&gt; 3,908 (+50%)</text>
+
+  <line x1="418" y1="325" x2="458" y2="325" stroke="#14B88A" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Stage 2 -->
+  <rect x="462" y="278" width="382" height="94" rx="10" fill="#0F3D31" stroke="#14B88A" stroke-width="1.8"/>
+  <text x="476" y="300" class="box-title">Stage 2: Mean-Centred + Token Bonus (3 steps, n=6)</text>
+  <text x="476" y="320" class="box-line">Resumes from S1 step 21 on fixed 227 tasks, no std-norm.</text>
+  <text x="476" y="340" class="mono">Pass: 76.8% -&gt; 80.7% | 5/5 tasks: 27 -&gt; 37</text>
+  <text x="476" y="358" class="accent">Full-bench median tokens fell 1,324 -&gt; 1,063 (-20%)</text>
+</svg>
