@@ -26,7 +26,7 @@
   </style>
   <rect width="920" height="420" rx="16" fill="#0E1412"/>
 
-  <text x="36" y="40" class="title">Host-native Harbor agent: benchmark the setup people actually run</text>
+  <text x="36" y="40" class="title">Wiring Pi and porc into Harbor</text>
   <text x="36" y="60" class="sub">Pi, porc, your model provider, and ORC stay on the host. docker-tools.ts forwards only file and shell tools into the task container.</text>
 
   <!-- Zone 1: Host machine (x=36..544) -->

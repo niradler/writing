@@ -1,6 +1,6 @@
 ---
 title: "How We Evaluate and Improve porc (Pi + ORC) with Harbor"
-description: "porc wires ORC's shared memories, skills, pads, tasks, jobs, rules, and integrations into Pi through one tool. Here is how we evaluate the real setup in Harbor and lifted cross-session tasks from 6/24 to 24/24 with zero wasted calls on coding benchmarks."
+description: "porc wires ORC's shared memories, skills, pads, tasks, jobs, rules, and integrations into Pi through one tool. Here is how we evaluate and improve porc in Harbor, lifting cross-session tasks from 6/24 to 24/24 with zero wasted calls on coding benchmarks."
 publishedAt: "2026-12-02T12:00:00.000Z"
 updatedAt: "2026-12-02T12:00:00.000Z"
 tags:
@@ -22,7 +22,7 @@ Adding shared memory, skills, or external tools to a coding agent is easy to dem
 
 [Pi](https://pi.dev) is a small, extensible coding agent. [ORC](https://github.com/niradler/orc) is the local hub I maintain for shared memories, skills, pads, tasks, runbooks, cron jobs, external integrations, and workspace rules across every coding agent on a machine (covered earlier in [Agent Collaboration Across Coding Agents](/agent-collaboration-across-coding-agents)). `porc` (`@orc/pi`, in [`packages/pi`](https://github.com/niradler/orc/tree/master/packages/pi)) connects the two so Pi shares state with every other agent you run through one `orc` tool.
 
-To make `porc` reliable in daily use, we built a host-native [Harbor](https://github.com/harbor-framework/harbor) evaluation loop and tuned it from real trajectories. On an 8-task Terminal-Bench 2.1 control, `porc` added about 780 tokens per request and made 0 `orc` calls. On a 12-task cross-session ORC suite (24 trials per round), iterating from trajectory logs took `porc` from 6/24 to 24/24 while plain Pi scored 2/24 (the negative control only).
+To make `porc` reliable in daily use, we built a [Harbor](https://github.com/harbor-framework/harbor) evaluation loop and tuned it from real trajectories. On an 8-task Terminal-Bench 2.1 control, `porc` added about 780 tokens per request and made 0 `orc` calls. On a 12-task cross-session ORC suite (24 trials per round), iterating from trajectory logs took `porc` from 6/24 to 24/24 while plain Pi scored 2/24 (the negative control only).
 
 ## What porc adds to Pi
 
@@ -42,15 +42,11 @@ Instead of packing context with dozens of tool schemas, `porc` adds four lightwe
 | Runbooks and session search | Query team knowledge bases (`kb_search`) and recall earlier coding sessions (`session_search`) across agents |
 | Jobs, rules, and integrations | Schedule recurring Pi cron jobs from chat, add guardrails (`rule_add`), and register OpenAPI or MCP tools for every agent via `spec add` |
 
-## Benchmarking the real host setup in Harbor
+## How we wire Pi and porc into Harbor
 
-[Harbor](https://github.com/harbor-framework/harbor) is an open-source evaluation runner for coding agents. Every task is a self-contained folder with a `Dockerfile`, an `instruction.md`, and verifier tests that Harbor uploads into the container only after the agent finishes, so the agent can never peek at the grading script. Out of the box, Harbor handles container isolation, parallel runs, retries (`-k`), trajectory capture, and public benchmarks like Terminal-Bench.
+[Harbor](https://github.com/harbor-framework/harbor) is an open-source evaluation runner for coding agents (I also used it in [Teaching Claude to Draft My Israeli Tax Return, Measured with Harbor](/teaching-claude-israeli-tax-return-harbor)). Every task is a self-contained folder with a `Dockerfile`, an `instruction.md`, and verifier tests that Harbor uploads into the container only after the agent finishes, so the agent can never peek at the grading script. Out of the box, Harbor handles container isolation, parallel runs, retries (`-k`), trajectory capture, and public benchmarks like Terminal-Bench.
 
-Normally Harbor installs and runs the agent inside the task container (as I did in [Teaching Claude to Draft My Israeli Tax Return, Measured with Harbor](/teaching-claude-israeli-tax-return-harbor)). For an agent wired into a local hub, running a stripped-down copy inside Docker tests a setup nobody actually uses.
-
-Instead, we keep real Pi and ORC on the host and forward only Pi's four filesystem and shell tools into the task container.
-
-![Architecture diagram of the host-native Harbor agent: real Pi, porc, the user's own model provider, and host ORC stay on the host machine, while harbor/docker-tools.ts forwards read, write, edit, and bash into Harbor's Docker task container via docker exec, and score_orc.py grades verifier reward plus ORC trajectory calls](/media/porc-pi-orc-evaluated-with-harbor/host-native-harbor-architecture.svg)
+![Architecture diagram showing how Pi and porc wire into Harbor: Pi, porc, the user's own model provider, and host ORC run on the host machine, while harbor/docker-tools.ts forwards read, write, edit, and bash into Harbor's Docker task container via docker exec, and score_orc.py grades verifier reward plus ORC trajectory calls](/media/porc-pi-orc-evaluated-with-harbor/host-native-harbor-architecture.svg)
 
 [`porc_pi.py`](https://github.com/niradler/orc/blob/master/packages/pi/harbor/porc_pi.py) subclasses Harbor's built-in `Pi` agent into two arms: `HostPi` (`PORC_DISABLED=true`, plain Pi baseline) and `HostPorcPi` (`PORC_PROJECT=harbor-eval`, scoped to a scratch ORC project). Both launch host `pi` with [`docker-tools.ts`](https://github.com/niradler/orc/blob/master/packages/pi/harbor/docker-tools.ts), a small extension adapted from Pi's SSH example that routes `read`, `write`, `edit`, and `bash` into Harbor's container via `docker exec` and points `cwd` at the container workdir.
 
@@ -105,4 +101,4 @@ pi install npm:@orc/pi
 
 Open Pi in any repository and run `/orc` to bind a project, `/orc-remember` to save a convention across sessions, or `/orc-skills` to browse shared skills. To inspect the Harbor agents, task suite, and 216 exported trial rows, see [`packages/pi/harbor`](https://github.com/niradler/orc/tree/master/packages/pi/harbor) and [`packages/pi/docs/eval-data`](https://github.com/niradler/orc/tree/master/packages/pi/docs/eval-data).
 
-If you are adding memory, skills, or tools to a coding agent, wire your real host setup into Harbor, score both final answers and tool trajectories, and let the failing runs tell you what to fix next.
+If you are adding memory, skills, or tools to a coding agent, wire your agent into Harbor, score both final answers and tool trajectories, and let the failing runs tell you what to fix next.
