@@ -1,81 +1,141 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 680 420"
+  viewBox="0 0 680 640"
   width="1360"
-  height="840"
+  height="1280"
   role="img"
   font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
 >
-  <title>Recent expert use beat a fixed hot set</title>
+  <title>
+    Offline cache coverage at the same 30 percent expert-weight capacity per layer
+  </title>
   <defs>
     <marker
-      id="arrow"
+      id="a"
       viewBox="0 0 10 10"
       refX="9"
       refY="5"
       markerWidth="6"
       markerHeight="6"
-      orient="auto-start-reverse"
+      orient="auto"
     >
       <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
     </marker>
   </defs>
-  <rect width="680" height="420" rx="16" fill="#0E1412" />
-  <text x="30" y="42" fill="#DCE7E2" font-size="21" font-weight="600">
-    Recent expert use beat a fixed hot set
+  <rect width="680" height="640" rx="16" fill="#0E1412" />
+  <text x="30" y="43" fill="#DCE7E2" font-size="23" font-weight="600">
+    Which experts should stay cached?
   </text>
-  <text x="30" y="70" fill="#8FA39B" font-size="15" font-weight="400">
-    30% per-layer capacity / held-out router-trace replay
+  <text x="30" y="77" fill="#8FA39B" font-size="18" font-weight="400">
+    Same 30% expert-weight capacity in each layer.
   </text>
-  <text x="30" y="115" fill="#DCE7E2" font-size="17" font-weight="400">
-    Frozen frequency
+  <text x="30" y="106" fill="#8FA39B" font-size="17" font-weight="400">
+    Bars: requested expert bytes already cached. Higher is better.
+  </text>
+  <text x="30" y="145" fill="#DCE7E2" font-size="21" font-weight="600">
+    Fixed popular set
+  </text>
+  <text x="30" y="173" fill="#8FA39B" font-size="17" font-weight="400">
+    Keep the ranking from earlier requests.
   </text>
   <rect
-    x="260"
-    y="95"
-    width="162.18"
-    height="25"
+    x="30"
+    y="188"
+    width="530"
+    height="22"
+    rx="10"
+    fill="#26332E"
+    stroke="#26332E"
+  />
+  <rect
+    x="30"
+    y="188"
+    width="252.81"
+    height="22"
     rx="10"
     fill="#56645F"
     stroke="#56645F"
   />
-  <text x="585" y="115" fill="#DCE7E2" font-size="16" font-weight="400">47.7%</text>
-  <text x="30" y="180" fill="#DCE7E2" font-size="17" font-weight="400">Online LFU</text>
+  <text x="580" y="207" fill="#DCE7E2" font-size="18" font-weight="400">47.7%</text>
+  <text x="30" y="250" fill="#DCE7E2" font-size="21" font-weight="600">
+    Most frequent so far (LFU)
+  </text>
+  <text x="30" y="278" fill="#8FA39B" font-size="17" font-weight="400">
+    Use running counts of expert accesses.
+  </text>
   <rect
-    x="260"
-    y="160"
-    width="266.56"
-    height="25"
+    x="30"
+    y="293"
+    width="530"
+    height="22"
+    rx="10"
+    fill="#26332E"
+    stroke="#26332E"
+  />
+  <rect
+    x="30"
+    y="293"
+    width="415.52"
+    height="22"
     rx="10"
     fill="#5AA9E6"
     stroke="#5AA9E6"
   />
-  <text x="585" y="180" fill="#DCE7E2" font-size="16" font-weight="400">78.4%</text>
-  <text x="30" y="245" fill="#DCE7E2" font-size="17" font-weight="400">LRU</text>
+  <text x="580" y="312" fill="#DCE7E2" font-size="18" font-weight="400">78.4%</text>
+  <text x="30" y="355" fill="#DCE7E2" font-size="21" font-weight="600">
+    Most recent use (LRU)
+  </text>
+  <text x="30" y="383" fill="#8FA39B" font-size="17" font-weight="400">
+    Evict the entry unused for the longest time.
+  </text>
   <rect
-    x="260"
-    y="225"
-    width="291.03999999999996"
-    height="25"
+    x="30"
+    y="398"
+    width="530"
+    height="22"
+    rx="10"
+    fill="#26332E"
+    stroke="#26332E"
+  />
+  <rect
+    x="30"
+    y="398"
+    width="453.68"
+    height="22"
     rx="10"
     fill="#14B88A"
     stroke="#14B88A"
   />
-  <text x="585" y="245" fill="#DCE7E2" font-size="16" font-weight="400">85.6%</text>
-  <text x="30" y="310" fill="#DCE7E2" font-size="17" font-weight="400">
-    Future-aware oracle
+  <text x="580" y="417" fill="#DCE7E2" font-size="18" font-weight="400">85.6%</text>
+  <text x="30" y="460" fill="#DCE7E2" font-size="21" font-weight="600">
+    Future-aware ideal (oracle)
+  </text>
+  <text x="30" y="488" fill="#8FA39B" font-size="17" font-weight="400">
+    Read future accesses in the saved log. Offline only.
   </text>
   <rect
-    x="260"
-    y="290"
-    width="307.02"
-    height="25"
+    x="30"
+    y="503"
+    width="530"
+    height="22"
+    rx="10"
+    fill="#26332E"
+    stroke="#26332E"
+  />
+  <rect
+    x="30"
+    y="503"
+    width="478.59"
+    height="22"
     rx="10"
     fill="#B39DDB"
     stroke="#B39DDB"
   />
-  <text x="585" y="310" fill="#DCE7E2" font-size="16" font-weight="400">90.3%</text>
-  <text x="30" y="392" fill="#8FA39B" font-size="14" font-weight="400">
-    Routed-byte coverage. Cold online caches include compulsory misses.
+  <text x="580" y="522" fill="#DCE7E2" font-size="18" font-weight="400">90.3%</text>
+  <text x="30" y="570" fill="#DCE7E2" font-size="17" font-weight="400">
+    Offline simulation results, not percentage inference speedups.
+  </text>
+  <text x="30" y="605" fill="#8FA39B" font-size="17" font-weight="400">
+    Fixed set starts loaded; the other caches start empty.
   </text>
 </svg>
