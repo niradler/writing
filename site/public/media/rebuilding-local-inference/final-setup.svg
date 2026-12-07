@@ -25,7 +25,7 @@
     The setup I chose
   </text>
   <text x="30" y="72" fill="#8FA39B" font-size="16" font-weight="400">
-    Studio is the interface. Strata runs Qwen4.
+    Unsloth Studio is the interface. Strata runs Qwen4.
   </text>
   <rect
     x="30"
@@ -107,9 +107,7 @@
     fill="#16201C"
     stroke="#26332E"
   />
-  <text x="52" y="449" fill="#DCE7E2" font-size="19" font-weight="400">
-    GPU
-  </text>
+  <text x="52" y="449" fill="#DCE7E2" font-size="19" font-weight="400">GPU</text>
   <text x="52" y="476" fill="#8FA39B" font-size="16" font-weight="400">
     Resident work
   </text>
@@ -122,9 +120,7 @@
     fill="#16201C"
     stroke="#26332E"
   />
-  <text x="267" y="449" fill="#DCE7E2" font-size="19" font-weight="400">
-    Host RAM
-  </text>
+  <text x="267" y="449" fill="#DCE7E2" font-size="19" font-weight="400">Host RAM</text>
   <text x="267" y="476" fill="#8FA39B" font-size="16" font-weight="400">
     Experts + KV
   </text>
@@ -137,9 +133,7 @@
     fill="#16201C"
     stroke="#26332E"
   />
-  <text x="482" y="449" fill="#DCE7E2" font-size="19" font-weight="400">
-    SSD
-  </text>
+  <text x="482" y="449" fill="#DCE7E2" font-size="19" font-weight="400">SSD</text>
   <text x="482" y="476" fill="#8FA39B" font-size="16" font-weight="400">
     Sparse rows
   </text>

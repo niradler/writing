@@ -119,21 +119,21 @@ Most performance settings got two repetitions. These are workstation screening r
 
 ## What the engine comparison showed
 
-The December 7 comparison used Strata 0.2.28 with CUDA engine 0.1.75.1, and Studio 2026.12.3 with llama.cpp build 13019. Both used Q4 KV and one 256K slot.
+The December 7 comparison used Strata 0.2.28 with CUDA engine 0.1.75.1, and Unsloth Studio 2026.12.3 with llama.cpp build 13019. Both used Q4 KV and one 256K slot.
 
-| Same API retrieval workload |     Studio llama.cpp |               Strata |
-| --------------------------- | -------------------: | -------------------: |
-| Fresh request, two trials   |   134.44 to 148.85 s |     36.50 to 37.71 s |
-| Fresh median                |             141.64 s |              37.10 s |
-| Fresh input processing      | 1,936 to 1,952 tok/s | 6,990 to 7,238 tok/s |
-| Identical replay            |      1.25 to 10.40 s |       0.26 to 0.44 s |
-| Estimated minimum free VRAM |              822 MiB |            1,643 MiB |
+| Same API retrieval workload | Unsloth Studio llama.cpp |               Strata |
+| --------------------------- | -----------------------: | -------------------: |
+| Fresh request, two trials   |       134.44 to 148.85 s |     36.50 to 37.71 s |
+| Fresh median                |                 141.64 s |              37.10 s |
+| Fresh input processing      |     1,936 to 1,952 tok/s | 6,990 to 7,238 tok/s |
+| Identical replay            |          1.25 to 10.40 s |       0.26 to 0.44 s |
+| Estimated minimum free VRAM |                  822 MiB |            1,643 MiB |
 
-![The tested Studio profile took 141.64 seconds median and Strata took 37.10 seconds on identical fresh retrieval input and output. Placement differed, and Studio crossed the desktop memory floor.](/media/rebuilding-local-inference/engine-comparison.svg)
+![The tested Unsloth Studio profile took 141.64 seconds median and Strata took 37.10 seconds on identical fresh retrieval input and output. Placement differed, and Unsloth Studio crossed the desktop memory floor.](/media/rebuilding-local-inference/engine-comparison.svg)
 
 Strata completed this request about 3.8 times as fast by median wall time. The biggest difference was processing the input.
 
-The comparison also needed a caveat that affects the choice: the Studio profile crossed my desktop memory floor. These were different placement strategies, with different headroom. The result describes those configurations and doesn't establish an intrinsic speed limit for llama.cpp.
+The comparison also needed a caveat that affects the choice: the Unsloth Studio profile crossed my desktop memory floor. These were different placement strategies, with different headroom. The result describes those configurations and doesn't establish an intrinsic speed limit for llama.cpp.
 
 I caught a measurement mistake too. Total memory minus used memory included approximately 422 MiB reserved by the driver. The table above corrects for that reservation. Later tests sampled NVIDIA's free-memory counter directly.
 
@@ -141,11 +141,11 @@ With a larger 2,560 MiB Strata reserve, a follow-up completed in 37.88 seconds a
 
 ## Which optimizations helped, and which didn't
 
-I also tuned the Studio-managed llama.cpp path. It was a useful baseline and a fallback I could keep using through the same interface.
+I also tuned the Unsloth Studio-managed llama.cpp path. It was a useful baseline and a fallback I could keep using through the same interface.
 
 A small GPU expert cache helped. At the same 4,352 MiB load-time reserve, a 256 MiB cache reduced the native full-context median from 115.62 to 84.95 seconds. Directly measured free memory fell from 2,535 to 2,213 MiB, which still passed my threshold.
 
-Those are the native 261,632-input, 64-output tests, not the API comparison above. An independent check through the saved Studio alias later took 112.07 seconds and left 2,265 MiB free. The faster tuning median wasn't a guarantee for every run.
+Those are the native 261,632-input, 64-output tests, not the API comparison above. An independent check through the saved Unsloth Studio alias later took 112.07 seconds and left 2,265 MiB free. The faster tuning median wasn't a guarantee for every run.
 
 Some settings produced a faster number at a cost I didn't want:
 
@@ -194,17 +194,17 @@ I also tried a small dense-model experiment: a one-pass CPU comparison using Qwe
 
 So the model could execute with fewer live parameter bytes in that experiment, at a latency cost. It didn't establish a GPU memory saving of the same percentage, or a working MoE graph engine. Those are still separate questions.
 
-## I chose Studio for the interface and Strata for the engine
+## I chose Unsloth Studio for the interface and Strata for the engine
 
-The setup I chose pairs Unsloth Studio with Strata. Studio gives me the model interface and the API my clients use. Strata runs the Qwen4 inference path behind a saved Custom connection.
+The setup I chose pairs Unsloth Studio with Strata. Unsloth Studio gives me the model interface and the API my clients use. Strata runs the Qwen4 inference path behind a saved Custom connection.
 
-The installed Studio package didn't support managed Strata on Windows, even after its updater. I ran Strata alongside it and pointed Studio at the local endpoint instead. Upstream documentation described newer Windows support, so this was a limitation of my installed package, not a claim that Strata only works on Linux.
+The installed Unsloth Studio package didn't support managed Strata on Windows, even after its updater. I ran Strata alongside it and pointed Unsloth Studio at the local endpoint instead. Upstream documentation described newer Windows support, so this was a limitation of my installed package, not a claim that Strata only works on Linux.
 
-![Coding clients and the browser connect to Studio. Studio forwards Qwen4 requests to a separate local Strata process, which manages GPU execution, host memory, and sparse table reads from SSD.](/media/rebuilding-local-inference/final-setup.svg)
+![Coding clients and the browser connect to Unsloth Studio. Unsloth Studio forwards Qwen4 requests to a separate local Strata process, which manages GPU execution, host memory, and sparse table reads from SSD.](/media/rebuilding-local-inference/final-setup.svg)
 
 The tested Strata settings kept one 262,144-token slot, Q4 KV, a 2,560 MiB reserve, and 4,096-token input chunks. Only 32,768 KV positions were GPU-resident. The remaining capacity lived in pinned host RAM. The context didn't shrink to 32K when its state moved off the GPU.
 
-I checked vision as well. With the existing projector on the CPU, direct and Studio-proxied image requests correctly identified the red and blue halves of a test image.
+I checked vision as well. With the existing projector on the CPU, direct and Unsloth Studio-proxied image requests correctly identified the red and blue halves of a test image.
 
 | Strata at the same 2,560 MiB reserve | Fresh text retrieval | Directly measured minimum free VRAM |
 | ------------------------------------ | -------------------: | ----------------------------------: |
@@ -213,15 +213,15 @@ I checked vision as well. With the existing projector on the CPU, direct and Stu
 
 Each row is a single 260,835-input, 30-output run, with all three codes recovered. This screen found no material text slowdown from the CPU vision path. Desktop activity and the small sample prevent attributing the memory difference to vision.
 
-I retained the tuned Studio llama.cpp alias as a fallback. It uses the 256 MiB expert cache, 4,352 MiB reserve, Q4 KV, and ordinary eight-expert routing. The Studio results quoted here belong to build 13019. Its updater later installed 13029, which I hadn't requalified for performance.
+I retained the tuned Unsloth Studio llama.cpp alias as a fallback. It uses the 256 MiB expert cache, 4,352 MiB reserve, Q4 KV, and ordinary eight-expert routing. The Unsloth Studio results quoted here belong to build 13019. Its updater later installed 13029, which I hadn't requalified for performance.
 
 The broader model inventory also gave me existing files for embeddings, image generation, and speech. Those workflows had separate smoke checks and some integration limits. I ran them sequentially, not alongside a fully loaded 256K chat model. Choosing a common interface didn't make the memory budget disappear.
 
 ## The custom addition was cleanup of unused downloads
 
-I wanted models to stop occupying memory when I wasn't using them. Both the Studio and Strata profiles use a 120-second idle policy, and the tests observed automatic model unload. That releases working memory while leaving the downloaded files available for a later cold load. It is built into the runtimes.
+I wanted models to stop occupying memory when I wasn't using them. Both the Unsloth Studio and Strata profiles use a 120-second idle policy, and the tests observed automatic model unload. That releases working memory while leaving the downloaded files available for a later cold load. It is built into the runtimes.
 
-Disk cleanup is different. The custom addition on top of this setup was a [retention job for selected cached downloads](https://github.com/niradler/local-infernace-benchmarks/blob/main/docs/workstation-model-lifecycle.md#retain-selected-unsloth-studio-downloads). It checks for 90 days without file access or modification, then asks Studio to remove an eligible cached repository.
+Disk cleanup is different. The custom addition on top of this setup was a [retention job for selected cached downloads](https://github.com/niradler/local-infernace-benchmarks/blob/main/docs/workstation-model-lifecycle.md#retain-selected-unsloth-studio-downloads). It checks for 90 days without file access or modification, then asks Unsloth Studio to remove an eligible cached repository.
 
 The job uses an explicit allowlist. It doesn't sweep through my manually imported GGUFs or the shared media-model library. File activity is also only a proxy for actual model use, so the rule is deliberately conservative.
 
@@ -254,6 +254,6 @@ The next thing I want to do is fork Strata and start experimenting, including wi
 
 A learned scheduler is still a hypothesis. So is the possibility that a different split will improve this workload once transfer costs, memory, and correctness are measured together. The cache replay and dense control give me specific experiments to try before claiming that either idea works.
 
-For now, I'm enjoying running the models locally with Studio and Strata, and thinking about how to run them more efficiently. The setup works well enough for me to use while the research continues.
+For now, I'm enjoying running the models locally with Unsloth Studio and Strata, and thinking about how to run them more efficiently. The setup works well enough for me to use while the research continues.
 
 The [benchmark project](https://github.com/niradler/local-infernace-benchmarks) contains the public workflow. A <a href="/media/rebuilding-local-inference/evidence.md" download>companion evidence file</a> preserves the December 7 study summaries, hypothesis ledger, failed settings, and exact quality fixtures. The limits are part of those results: one workstation, mostly two-run screens, synthetic long inputs, and no broad quality or multi-GPU qualification.

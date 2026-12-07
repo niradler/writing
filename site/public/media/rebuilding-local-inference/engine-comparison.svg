@@ -28,7 +28,7 @@
     260,835 input tokens / 30 output tokens / two fresh trials
   </text>
   <text x="30" y="122" fill="#DCE7E2" font-size="18" font-weight="400">
-    Studio llama.cpp
+    Unsloth Studio llama.cpp
   </text>
   <text x="510" y="122" fill="#DCE7E2" font-size="20" font-weight="600">141.64 s</text>
   <rect
@@ -55,7 +55,7 @@
     3.82x faster by median wall time in this comparison
   </text>
   <text x="30" y="356" fill="#FF8A65" font-size="15" font-weight="400">
-    Studio crossed the desktop memory floor. Budgets differed.
+    Unsloth Studio crossed the desktop memory floor. Budgets differed.
   </text>
   <text x="30" y="383" fill="#8FA39B" font-size="14" font-weight="400">
     Fresh prompt after model load. Speculation off. Lower is better.
