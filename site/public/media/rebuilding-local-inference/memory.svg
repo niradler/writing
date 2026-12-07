@@ -1,0 +1,111 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 680 400"
+  width="1360"
+  height="800"
+  role="img"
+  font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
+>
+  <title>What occupies GPU memory?</title>
+  <defs>
+    <marker
+      id="arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
+    </marker>
+  </defs>
+  <rect width="680" height="400" rx="16" fill="#0E1412" />
+  <text x="30" y="42" fill="#DCE7E2" font-size="21" font-weight="600">
+    What occupies GPU memory?
+  </text>
+  <text x="30" y="70" fill="#8FA39B" font-size="15" font-weight="400">
+    The weight file is only part of the budget.
+  </text>
+  <rect
+    x="30"
+    y="100"
+    width="620"
+    height="190"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="50" y="132" fill="#DCE7E2" font-size="19" font-weight="600">
+    24 GiB GPU shared with the desktop
+  </text>
+  <rect
+    x="50"
+    y="150"
+    width="210"
+    height="110"
+    rx="10"
+    fill="#0F3D31"
+    stroke="#14B88A"
+  />
+  <text x="68" y="183" fill="#DCE7E2" font-size="19" font-weight="400">
+    Model weights
+  </text>
+  <text x="68" y="214" fill="#8FA39B" font-size="16" font-weight="400">
+    Dense layers
+  </text>
+  <text x="68" y="239" fill="#8FA39B" font-size="16" font-weight="400">
+    Selected experts
+  </text>
+  <rect
+    x="275"
+    y="150"
+    width="165"
+    height="110"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="290" y="183" fill="#DCE7E2" font-size="19" font-weight="400">KV cache</text>
+  <text x="290" y="214" fill="#8FA39B" font-size="16" font-weight="400">
+    Conversation
+  </text>
+  <text x="290" y="239" fill="#8FA39B" font-size="16" font-weight="400">state</text>
+  <rect
+    x="455"
+    y="150"
+    width="175"
+    height="110"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="470" y="183" fill="#DCE7E2" font-size="19" font-weight="400">Other use</text>
+  <text x="470" y="214" fill="#8FA39B" font-size="16" font-weight="400">Workspace</text>
+  <text x="470" y="239" fill="#8FA39B" font-size="15" font-weight="400">
+    Desktop + driver
+  </text>
+  <path
+    d="M155 305 L155 280"
+    fill="none"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
+  <path
+    d="M495 305 L495 280"
+    fill="none"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
+  <text x="48" y="336" fill="#DCE7E2" font-size="17" font-weight="400">
+    RAM: offloaded work + state
+  </text>
+  <text x="382" y="336" fill="#DCE7E2" font-size="17" font-weight="400">
+    SSD: weights + sparse rows
+  </text>
+  <text x="30" y="375" fill="#8FA39B" font-size="14" font-weight="400">
+    Conceptual allocation. Box widths are not measured sizes.
+  </text>
+</svg>

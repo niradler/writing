@@ -1,0 +1,117 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 680 410"
+  width="1360"
+  height="820"
+  role="img"
+  font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
+>
+  <title>How the research changed the setup</title>
+  <defs>
+    <marker
+      id="arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
+    </marker>
+  </defs>
+  <rect width="680" height="410" rx="16" fill="#0E1412" />
+  <text x="30" y="42" fill="#DCE7E2" font-size="21" font-weight="600">
+    How the research changed the setup
+  </text>
+  <text x="30" y="70" fill="#8FA39B" font-size="15" font-weight="400">
+    Each proposed improvement needed a test that could reject it.
+  </text>
+  <rect
+    x="30"
+    y="100"
+    width="295"
+    height="82"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="48" y="130" fill="#DCE7E2" font-size="18" font-weight="400">
+    1. Identify the constraint
+  </text>
+  <text x="48" y="158" fill="#8FA39B" font-size="16" font-weight="400">
+    Context + latency + free VRAM
+  </text>
+  <rect
+    x="355"
+    y="100"
+    width="295"
+    height="82"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="373" y="130" fill="#DCE7E2" font-size="18" font-weight="400">
+    2. State a hypothesis
+  </text>
+  <text x="373" y="158" fill="#8FA39B" font-size="16" font-weight="400">
+    Example: experts are reused
+  </text>
+  <path
+    d="M327 141 L350 141"
+    fill="none"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
+  <rect
+    x="355"
+    y="220"
+    width="295"
+    height="82"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="373" y="250" fill="#DCE7E2" font-size="17" font-weight="400">
+    3. Find an implementation
+  </text>
+  <text x="373" y="278" fill="#8FA39B" font-size="15" font-weight="400">
+    Configure it before rebuilding it
+  </text>
+  <path
+    d="M500 185 L500 213"
+    fill="none"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
+  <rect
+    x="30"
+    y="220"
+    width="295"
+    height="82"
+    rx="10"
+    fill="#0F3D31"
+    stroke="#14B88A"
+  />
+  <text x="48" y="250" fill="#DCE7E2" font-size="18" font-weight="400">
+    4. Test and inspect
+  </text>
+  <text x="48" y="278" fill="#8FA39B" font-size="16" font-weight="400">
+    Speed, memory, actual answers
+  </text>
+  <path
+    d="M352 261 L332 261"
+    fill="none"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
+  <text x="30" y="350" fill="#14B88A" font-size="17" font-weight="400">
+    Keep: bounded cache + headroom + prefix reuse
+  </text>
+  <text x="30" y="380" fill="#FF8A65" font-size="16" font-weight="400">
+    Reject for daily use: reduced routing + MTP depth two
+  </text>
+</svg>
