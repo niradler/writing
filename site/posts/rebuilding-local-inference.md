@@ -59,6 +59,16 @@ For a dense model, placing some layers on the CPU saves GPU memory, but those la
 
 A mixture-of-experts model, or MoE, offered a different possibility. Inside a layer, a router chooses a few expert networks to process each token. The tested Qwen4 router selected eight of 256 experts per layer.
 
+A model has a sequence of layers. Each layer updates the token's numerical representation and passes it to the next layer. Each MoE layer has its own router and its own expert weights.
+
+![A token's numerical representation passes from the previous model layer through an MoE layer and into the next layer. Each MoE layer has a separate router and expert weights.](/media/rebuilding-local-inference/model-layers.svg)
+
+Inside an MoE layer, the router scores the experts and selects which ones should process the token's current representation. The selected experts each process that same representation and calculate their outputs. The layer combines those outputs using the router's weights, then continues through the model.
+
+![Simplified MoE layer: attention uses the context, the router scores four experts and selects experts 1 and 3, those experts process the token representation, and their outputs combine using routing weights before the next layer. The illustration selects two of four experts, while the tested Qwen4 selected eight of 256.](/media/rebuilding-local-inference/moe-routing.svg)
+
+The diagram uses two selected experts out of four to keep the paths readable. It omits shared experts, residual connections, and normalization. It shows selection inside the model, independently of whether the selected weights live on the GPU or in RAM.
+
 That suggested a cache: keep useful experts on the GPU, and handle the others when the router asks for them.
 
 ![Whole-layer offload places different layers on CPU and GPU. Expert caching manages smaller conditional parts. Multi-GPU splitting distributes calculations across devices and was outside this workstation test.](/media/rebuilding-local-inference/splitting.svg)
