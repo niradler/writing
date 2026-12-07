@@ -1,0 +1,81 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 680 280"
+  width="1360"
+  height="560"
+  role="img"
+  font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
+>
+  <title>
+    A token's numerical representation passes through successive model layers.
+    Each MoE layer makes its own routing decision.
+  </title>
+  <defs>
+    <marker
+      id="arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto"
+    >
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
+    </marker>
+  </defs>
+  <rect width="680" height="280" rx="16" fill="#0E1412" />
+  <text x="30" y="43" fill="#DCE7E2" font-size="23" font-weight="600">
+    A model updates the token layer by layer
+  </text>
+  <text x="30" y="77" fill="#8FA39B" font-size="18">
+    The next layer receives the previous layer's output.
+  </text>
+  <rect
+    x="30"
+    y="115"
+    width="180"
+    height="80"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="57" y="150" fill="#DCE7E2" font-size="21">Previous layer</text>
+  <text x="57" y="179" fill="#8FA39B" font-size="17">Token state</text>
+  <path
+    d="M214 155 L246 155"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
+  <rect
+    x="250"
+    y="115"
+    width="180"
+    height="80"
+    rx="10"
+    fill="#0F3D31"
+    stroke="#14B88A"
+  />
+  <text x="286" y="150" fill="#DCE7E2" font-size="21">MoE layer</text>
+  <text x="273" y="179" fill="#8FA39B" font-size="17">Router + experts</text>
+  <path
+    d="M434 155 L466 155"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
+  <rect
+    x="470"
+    y="115"
+    width="180"
+    height="80"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="507" y="150" fill="#DCE7E2" font-size="21">Next layer</text>
+  <text x="491" y="179" fill="#8FA39B" font-size="17">New token state</text>
+  <text x="30" y="244" fill="#DCE7E2" font-size="18">
+    Each MoE layer has its own router and expert weights.
+  </text>
+</svg>

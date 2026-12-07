@@ -1,0 +1,143 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 680 565"
+  width="1360"
+  height="1130"
+  role="img"
+  font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
+>
+  <title>The setup I chose</title>
+  <defs>
+    <marker
+      id="a"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto"
+    >
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
+    </marker>
+  </defs>
+  <rect width="680" height="565" rx="16" fill="#0E1412" />
+  <text x="30" y="42" fill="#DCE7E2" font-size="22" font-weight="600">
+    The setup I chose
+  </text>
+  <text x="30" y="72" fill="#8FA39B" font-size="16" font-weight="400">
+    Unsloth Studio is the interface. Strata runs Qwen4.
+  </text>
+  <rect
+    x="30"
+    y="105"
+    width="620"
+    height="60"
+    rx="12"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="55" y="142" fill="#DCE7E2" font-size="20" font-weight="400">
+    Browser chat + coding clients
+  </text>
+  <path
+    d="M340 168 L340 193"
+    stroke="#14B88A"
+    stroke-width="2"
+    fill="none"
+    marker-end="url(#a)"
+  />
+  <rect
+    x="30"
+    y="200"
+    width="620"
+    height="64"
+    rx="12"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="55" y="238" fill="#DCE7E2" font-size="20" font-weight="400">
+    Unsloth Studio / local interface and API
+  </text>
+  <path
+    d="M340 267 L340 298"
+    stroke="#14B88A"
+    stroke-width="2"
+    fill="none"
+    marker-end="url(#a)"
+  />
+  <rect
+    x="30"
+    y="305"
+    width="620"
+    height="64"
+    rx="12"
+    fill="#0F3D31"
+    stroke="#14B88A"
+  />
+  <text x="55" y="343" fill="#DCE7E2" font-size="20" font-weight="400">
+    Strata / separate local Windows process
+  </text>
+  <path
+    d="M150 372 L150 411"
+    stroke="#14B88A"
+    stroke-width="2"
+    fill="none"
+    marker-end="url(#a)"
+  />
+  <path
+    d="M340 372 L340 411"
+    stroke="#14B88A"
+    stroke-width="2"
+    fill="none"
+    marker-end="url(#a)"
+  />
+  <path
+    d="M530 372 L530 411"
+    stroke="#14B88A"
+    stroke-width="2"
+    fill="none"
+    marker-end="url(#a)"
+  />
+  <rect
+    x="30"
+    y="420"
+    width="190"
+    height="70"
+    rx="12"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="52" y="449" fill="#DCE7E2" font-size="19" font-weight="400">GPU</text>
+  <text x="52" y="476" fill="#8FA39B" font-size="16" font-weight="400">
+    Resident work
+  </text>
+  <rect
+    x="245"
+    y="420"
+    width="190"
+    height="70"
+    rx="12"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="267" y="449" fill="#DCE7E2" font-size="19" font-weight="400">Host RAM</text>
+  <text x="267" y="476" fill="#8FA39B" font-size="16" font-weight="400">
+    Experts + KV
+  </text>
+  <rect
+    x="460"
+    y="420"
+    width="190"
+    height="70"
+    rx="12"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="482" y="449" fill="#DCE7E2" font-size="19" font-weight="400">SSD</text>
+  <text x="482" y="476" fill="#8FA39B" font-size="16" font-weight="400">
+    Sparse rows
+  </text>
+  <text x="30" y="537" fill="#8FA39B" font-size="15" font-weight="400">
+    Built-in idle unload releases model memory after 120 seconds.
+  </text>
+</svg>
