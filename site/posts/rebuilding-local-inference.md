@@ -1,6 +1,6 @@
 ---
 title: "Rebuilding my local inference setup turned into research"
-description: "I started with an untuned Ollama setup on WSL. Questions about how models run led to research, a closer look at Strata, and experiments that changed my local setup."
+description: "Qwen4's release made me revisit my untuned Ollama setup on WSL. Figuring out how to run it locally led to research, Strata internals, and experiments on my RTX 4090."
 publishedAt: "2026-12-07T12:00:00.000Z"
 updatedAt: "2026-12-07T12:00:00.000Z"
 tags:
@@ -17,11 +17,13 @@ coverAlt: "Questions about weights, memory, and GPU execution connect an Ollama 
 
 I had Ollama running on WSL. I downloaded models, ran them, and hadn't put much effort into optimization. It worked well enough that I could keep using it without understanding much about what happened underneath.
 
-Then I started wondering about the way we run models. Why does so much of a model need to stay loaded? Could we split it differently? Could we load only the parts needed for the next calculation?
+Then Qwen4 was released, and I wanted to run it locally. Figuring out how to run it on my hardware got me thinking about the way we run models in the first place.
+
+Why does so much of a model need to stay loaded? Could we split it differently? Could we load only the parts needed for the next calculation?
 
 I started talking through these questions with ChatGPT. It was very willing to tell me my ideas were brilliant. That wasn't particularly useful. I needed it to explain where they would fail.
 
-A setup change gradually became a research project. I ended up reading inference-engine code, testing assumptions on my own hardware, and changing the software I use to run local models.
+Getting Qwen4 running gradually became a research project. I ended up reading inference-engine code, testing assumptions on my own hardware, and changing the software I use to run local models. This is how I worked through those questions and arrived at my Qwen4 setup.
 
 ## Asking ChatGPT to break the ideas
 
