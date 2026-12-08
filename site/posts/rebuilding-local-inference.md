@@ -1,6 +1,6 @@
 ---
 title: "Rebuilding my local inference setup turned into research"
-description: "Running Qwen4 at 256K on an RTX 4090 taught me what offloading costs, when caching helps, and why a 580 tok/s result still needs memory and answer checks."
+description: "Running Qwen4 at 256K on an RTX 4090 led to experiments with expert caching, memory placement and speculative decoding. The results showed useful speed gains and concrete answer regressions."
 publishedAt: "2026-12-07T12:00:00.000Z"
 updatedAt: "2026-12-08T12:00:00.000Z"
 tags:
@@ -22,12 +22,12 @@ I started by asking ChatGPT whether I could load only the parts of a model neede
 That became the research question: **how much can I move out of GPU memory before the waiting costs more than the saved space?**
 
 ::: info Updated December 8
-This revision includes the follow-up experiments. It also corrects the storage description: the model files are on a Samsung 860 EVO SATA SSD. The earlier NVMe description was wrong.
+This revision includes the follow-up experiments and corrects the earlier storage description: the storage test used a SATA SSD.
 :::
 
 ## A model file fitting is only the beginning
 
-My workstation has a 24 GiB RTX 4090, an i7-14700K and 64 GiB of RAM.
+The experiments used a 24 GiB RTX 4090.
 
 I wanted a Windows chat interface, a local API for coding tools, vision using my existing model files, and memory released when idle.
 
@@ -66,17 +66,17 @@ The December 8 follow-up tested larger microbatches, the chunks of input process
 
 These use the same 261,632/64 native workload, Q4 KV, 256 MiB expert cache and speculation off. Fresh latency fell 24.5%, while decode and replay slowed. Both scored 8/9 on reasoning with thinking enabled and passed the memory floors. Larger chunks are a candidate for long fresh inputs, with a cost for other request types. <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>December 8 settings, ranges and results</a> keep this separate from the independent build 12966 experiment.
 
-## The disk and host-memory limits were real
+## Moving data can cost more than the saved memory
 
-The SATA correction changes the offloading budget. A read-only test measured about 0.548 GB/s for sequential reads and 0.0325 GB/s for random 4 KiB reads, at queue depth one across three samples. An assumption of 7 GB/s NVMe would badly understate this drive's cost.
+On the tested SATA SSD, a read-only test measured about 0.548 GB/s for sequential reads and 0.0325 GB/s for random 4 KiB reads, at queue depth one across three samples. Storage-backed loading depends on the actual drive and access pattern. Repeated reads may come from the operating system's RAM cache, so faster storage alone doesn't establish faster generation.
 
 Preparing RAM for GPU transfers helped in a separate copy test. Pinned memory reached 23.919 GB/s against 17.857 GB/s for ordinary pageable memory. Overlapping copies with matrix calculations reduced a small fixture's time by 3.6% to 16.0%, with identical outputs. Those are measured mechanics, not demonstrated LLM speedups.
 
 Windows also needs room against its commit limit, the memory it has promised to back. Eagerly loading the model without memory mapping failed that budget even after host memory recovered. Free VRAM alone wasn't enough to start.
 
-WSL complicated the diagnosis. Its host footprint changed while guest and container counters showed much smaller live allocations. A configured memory cap wasn't a fixed reservation. I needed both host and guest measurements before blaming containers. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>storage, transfer and loading evidence</a> records the conditions and failed attempts.
+Host and guest memory counters also measured different things. A VM's memory limit wasn't a fixed allocation, and its host footprint didn't equal live container use. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>storage, transfer and loading evidence</a> records the conditions and failed attempts.
 
-## More than 300 tok/s was real on short requests
+## Speculative decoding accelerated short answers
 
 I tested [Seppia](https://github.com/sfumato-ai/seppia) v0.6.3 on Windows with the same source GGUFs. It uses a different execution and precision policy, so shared weight files don't imply identical calculations.
 
@@ -94,7 +94,7 @@ MTP and DFlash2 propose future tokens for the model to verify. Their usefulness 
 
 Those FP8 profiles retrieved all markers near full context but failed the free-VRAM floor. Using Seppia's alternate compressed KV format, Seal2, completed three fresh/replay pairs per profile at 260,839 input and 30 output tokens, around 20.3 to 20.5 seconds fresh. Plain Seal2 retained 2,609 MiB free. MTP Seal2 passed with only 40 MiB above my floor.
 
-That retrieval workload differs from Studio's forced 261,632/64 test. I haven't turned the two timings into a speedup percentage. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>Seppia evidence</a> separates short decode, full retrieval, replay and resource failures.
+That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>Seppia evidence</a> separates short decode, full retrieval, replay and resource failures.
 
 ## Reading the wrong answers changed what I would keep
 
@@ -124,13 +124,11 @@ On a separate small dense model running on CPU, staging weights as needed reprod
 
 Together, those results point toward testing adaptive caching inside a live engine. A learned scheduler and portable model compiler remain hypotheses. The <a href="/media/rebuilding-local-inference/evidence.md" download>H1-H24 ledger</a> preserves the rest, including request-local table rows, layout experiments and failed scheduling ideas.
 
-## What I use, and what remains unqualified
+## What I kept and what still needs testing
 
-The setup I selected on December 7 pairs Unsloth Studio's interface and API with a separate local Strata process through a saved Custom connection. That worked around the installed package's managed-Strata limitation on Windows. I retained tuned Studio llama.cpp as a fallback. The follow-up candidates weren't silently promoted into those saved profiles.
+I kept Unsloth Studio as the interface, with Strata as the engine and tuned llama.cpp as a fallback. That choice dates to the December 7 tests.
 
 A different Strata refresh profile failed the host commit floor on December 8 before timing could begin. The older successful runs remain historical results. Smaller explicit-cache refresh profiles still need qualification.
-
-The Strata setup was also checked with a CPU vision projector. The memory-unload and download-retention details remain in the evidence companions.
 
 ::: details Other methods and the limits of this study
 
@@ -139,8 +137,6 @@ The broader Studio screen tested cache size, CPU expert placement and miss handl
 A Nomic embedding experiment first silently fell back to CPU. After CUDA execution was verified, Q4 was 34.5% faster than F16 and Q8 was 7.9% slower on warm batches. Four semantic fixtures passed, but Q4 vectors changed measurably. This doesn't establish Qwen quantization quality.
 
 NInfer initialization failed local resource qualification, so I have no reproduced throughput claim for it. Basalt's build rejected the RTX 4090 architecture. MFlashKV's hardware requirements excluded this workstation. External RTX 5090 benchmarks use different hardware and checkpoints.
-
-A separate AtomicChat Qwen4 checkpoint passed full-context retrieval/resource checks, two mock tools and image extraction, with reasoning still at 8/9. It is a functional setup result for different weights.
 
 These are single-workstation screens, mostly two or three performance repeats and three synthetic reasoning tasks. Fresh runs follow model loading, not a controlled cold-disk start. Sampled memory can miss peaks. Neither marker retrieval nor 8/9 reasoning certifies general coding, tool use or long-context accuracy. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>December 8 companion</a> records failures alongside completed measurements.
 :::
