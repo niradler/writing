@@ -2,7 +2,7 @@
 title: "Rebuilding my local inference setup turned into research"
 description: "Running Qwen4 at 256K on an RTX 4090 led to experiments with expert caching, memory placement and speculative decoding. The results showed useful speed gains and concrete answer regressions."
 publishedAt: "2026-12-07T12:00:00.000Z"
-updatedAt: "2026-12-08T12:00:00.000Z"
+updatedAt: "2026-12-08T22:22:56.000Z"
 tags:
   - llm
   - gpu
@@ -66,19 +66,24 @@ Windows also needs room against its commit limit, the memory it has promised to 
 
 I tested [Seppia](https://github.com/sfumato-ai/seppia) v0.6.3 on Windows with the same source GGUFs. It uses a different execution and precision policy, so shared weight files don't imply identical calculations.
 
+Speculative decoding proposes several future tokens, then asks the main model to verify them. In [Seppia's Qwen4 implementation](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/README.md), native MTP (multi-token prediction) uses the prediction module supplied with Qwen4. DFlash2 uses a separate smaller model to draft token blocks. Both depend on how many proposals the main model accepts.
+
+The KV format is a separate choice about storing earlier attention calculations. FP8 KV uses eight-bit floating-point values. [Seal2](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/docs/sealkv.md) compresses older KV blocks with two-bit codes plus metadata, while keeping recent state at higher precision. It saves cache memory and changes its numerical representation.
+
+![MTP uses a built-in prediction module and DFlash2 a separate drafter. Qwen4 verifies their token proposals. Independently, FP8 and Seal2 determine how attention state is stored, producing combinations such as DFlash2 plus FP8 KV or DFlash2 plus Seal2 KV.](/media/rebuilding-local-inference/drafting-and-kv.svg)
+
 On short coding prompts, it produced these median decode rates:
 
-| Seppia FP8 KV profile               | Output speed |
-| ----------------------------------- | -----------: |
-| Plain                               | 227.23 tok/s |
-| Native multi-token prediction (MTP) | 336.51 tok/s |
-| DFlash2 drafter                     | 580.25 tok/s |
+| Drafting   | KV format | Output speed |
+| ---------- | --------- | -----------: |
+| Plain      | FP8       | 227.23 tok/s |
+| Native MTP | FP8       | 336.51 tok/s |
+| DFlash2    | FP8       | 580.25 tok/s |
+| DFlash2    | Seal2     | 568.05 tok/s |
 
 Each row has three trials, 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. Generated code wasn't executed, so this measures output speed rather than coding accuracy.
 
-MTP and DFlash2 propose future tokens for the model to verify. Their usefulness depends on the request and how many proposals are accepted.
-
-Those FP8 profiles retrieved all markers near full context but failed the free-VRAM floor. Using Seppia's alternate compressed KV format, Seal2, completed three fresh/replay pairs per profile at 260,839 input and 30 output tokens, around 20.3 to 20.5 seconds fresh. Plain Seal2 retained 2,609 MiB free. MTP Seal2 passed with only 40 MiB above my floor.
+The FP8 profiles retrieved all markers near full context but failed the free-VRAM floor. Seal2 completed three fresh/replay pairs per profile at 260,839 input and 30 output tokens, around 20.3 to 20.5 seconds fresh. Plain Seal2 retained 2,609 MiB free. MTP Seal2 passed with only 40 MiB above my floor. On separate reasoning checks with thinking enabled, DFlash2 plus FP8 scored 8/9 fields and DFlash2 plus Seal2 scored 5/9, so the memory saving also needed an answer check.
 
 That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>Seppia evidence</a> separates short decode, full retrieval, replay and resource failures.
 
