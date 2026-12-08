@@ -10,7 +10,7 @@ tags:
 sourceUrl: "https://blog.niradler.com/rebuilding-local-inference"
 originalUrl: "https://blog.niradler.com/rebuilding-local-inference"
 cover: /media/rebuilding-local-inference/cover-research.png
-coverAlt: "Questions about model weights, memory and execution lead from Ollama on WSL to engine research, experiments and a usable local setup."
+coverAlt: "Expert-weight tiles move from a RAM rack into a 24 GiB GPU tray, illustrating Qwen4 expert caching and memory placement on one RTX 4090."
 ---
 
 # Rebuilding my local inference setup turned into research
