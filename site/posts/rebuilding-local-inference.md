@@ -62,9 +62,7 @@ These use the same 261,632/64 native workload, Q4 KV, 256 MiB expert cache and s
 
 ## Moving data can cost more than the saved memory
 
-The original tests read model files from a SATA SSD. A follow-up compared the same verified file on NVMe: sequential reads reached 5.57 GB/s versus 0.55 GB/s, about 10x faster. Random 128 KiB reads improved about 3.8x. Both used the same read pattern, queue depth one and three trials.
-
-NVMe provided substantially more read bandwidth. The inference timings above still belong to the earlier storage setup. The storage test doesn't establish a matching speedup for model generation, which can use data already in RAM or GPU memory.
+Faster NVMe reads reduce waiting when loading weights or fetching disk-backed model data. Calculations using data already in RAM or GPU memory don't depend on disk speed.
 
 Preparing RAM for GPU transfers helped in a separate copy test. Pinned memory reached 23.919 GB/s against 17.857 GB/s for ordinary pageable memory. Overlapping copies with matrix calculations reduced a small fixture's time by 3.6% to 16.0%, with identical outputs. Those are measured mechanics, not demonstrated LLM speedups.
 
