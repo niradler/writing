@@ -6,58 +6,84 @@
   role="img"
   font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
 >
-  <title>Same weights, different engine execution</title>
-  <defs>
-    <marker
-      id="arrow"
-      viewBox="0 0 10 10"
-      refX="9"
-      refY="5"
-      markerWidth="6"
-      markerHeight="6"
-      orient="auto-start-reverse"
-    >
-      <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
-    </marker>
-  </defs>
+  <title>
+    256K retrieval comparison on one RTX 4090 with the same Qwen4-35B-A3B GGUF:
+    Unsloth Studio llama.cpp auto-fit took 141.64 seconds median and crossed the
+    desktop VRAM floor, while Strata finished in 37.10 seconds (3.82x faster)
+    and 37.88 seconds with a larger 2,560 MiB reserve.
+  </title>
   <rect width="680" height="410" rx="16" fill="#0E1412" />
-  <text x="30" y="42" fill="#DCE7E2" font-size="21" font-weight="600">
-    Same weights, different engine execution
+  <text x="32" y="40" fill="#DCE7E2" font-size="16" font-weight="600">
+    Same Qwen4-35B-A3B GGUF, 260,835-token API retrieval
   </text>
-  <text x="30" y="70" fill="#8FA39B" font-size="15" font-weight="400">
-    260,835 input tokens / 30 output tokens / two fresh trials
+  <text x="32" y="60" fill="#8FA39B" font-size="12">
+    RTX 4090 (24 GiB) · 30 output tokens · Q4 KV · speculation off · lower wall
+    time is better
   </text>
-  <text x="30" y="122" fill="#DCE7E2" font-size="18" font-weight="400">
-    Unsloth Studio llama.cpp
+  <text x="32" y="102" fill="#DCE7E2" font-size="13.5" font-weight="600">
+    Unsloth Studio llama.cpp (auto-fit 3,200 MiB, 2 trials)
   </text>
-  <text x="510" y="122" fill="#DCE7E2" font-size="20" font-weight="600">141.64 s</text>
-  <rect
-    x="30"
-    y="140"
-    width="590"
-    height="40"
-    rx="10"
-    fill="#56645F"
-    stroke="#56645F"
-  />
-  <text x="30" y="222" fill="#DCE7E2" font-size="18" font-weight="400">Strata</text>
-  <text x="510" y="222" fill="#14B88A" font-size="20" font-weight="600">37.10 s</text>
-  <rect
-    x="30"
-    y="240"
-    width="154.5"
-    height="40"
-    rx="10"
+  <text
+    x="648"
+    y="102"
+    text-anchor="end"
+    fill="#DCE7E2"
+    font-size="14"
+    font-weight="600"
+  >
+    141.64 s
+  </text>
+  <rect x="32" y="112" width="616" height="24" rx="6" fill="#26332E" />
+  <rect x="32" y="112" width="616" height="24" rx="6" fill="#56645F" />
+  <text x="32" y="153" fill="#FF8A65" font-size="11.5">
+    1,936-1,952 prefill tok/s · 2.2-68.7 decode · 822 MiB est. free (crossed
+    1,536 MiB desktop floor)
+  </text>
+  <text x="32" y="194" fill="#DCE7E2" font-size="13.5" font-weight="600">
+    Strata (2,048 MiB reserve, 2 trials)
+  </text>
+  <text
+    x="648"
+    y="194"
+    text-anchor="end"
     fill="#14B88A"
-    stroke="#14B88A"
-  />
-  <text x="30" y="326" fill="#DCE7E2" font-size="19" font-weight="600">
-    3.82x faster by median wall time in this comparison
+    font-size="14"
+    font-weight="600"
+  >
+    37.10 s (3.82x faster)
   </text>
-  <text x="30" y="356" fill="#FF8A65" font-size="15" font-weight="400">
-    Unsloth Studio crossed the desktop memory floor. Budgets differed.
+  <rect x="32" y="204" width="616" height="24" rx="6" fill="#26332E" />
+  <rect x="32" y="204" width="161" height="24" rx="6" fill="#14B88A" />
+  <text x="32" y="245" fill="#8FA39B" font-size="11.5">
+    6,990-7,238 prefill tok/s · 112-145 decode · 1,643 MiB est. free · 0.26-0.44
+    s replay
   </text>
-  <text x="30" y="383" fill="#8FA39B" font-size="14" font-weight="400">
-    Fresh prompt after model load. Speculation off. Lower is better.
+  <text x="32" y="286" fill="#DCE7E2" font-size="13.5" font-weight="600">
+    Strata (2,560 MiB reserve, 1 run, direct free VRAM)
+  </text>
+  <text
+    x="648"
+    y="286"
+    text-anchor="end"
+    fill="#14B88A"
+    font-size="14"
+    font-weight="600"
+  >
+    37.88 s
+  </text>
+  <rect x="32" y="296" width="616" height="24" rx="6" fill="#26332E" />
+  <rect x="32" y="296" width="165" height="24" rx="6" fill="#14B88A" />
+  <text x="32" y="337" fill="#8FA39B" font-size="11.5">
+    6,996 prefill tok/s · 108.3 decode · 1,891 MiB directly measured free · 0.33
+    s replay
+  </text>
+  <line x1="32" y1="358" x2="648" y2="358" stroke="#26332E" />
+  <text x="32" y="380" fill="#8FA39B" font-size="11.5">
+    Later tuned Studio fallback (native 261,632-token probe, 4,352 MiB fit + 256
+    MiB expert cache):
+  </text>
+  <text x="32" y="396" fill="#DCE7E2" font-size="11.5">
+    84.95 s median (112.07 s cold alias verification), 2,213 MiB directly
+    measured free.
   </text>
 </svg>

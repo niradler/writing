@@ -1,12 +1,17 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 680 565"
+  viewBox="0 0 680 430"
   width="1360"
-  height="1130"
+  height="860"
   role="img"
   font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
 >
-  <title>The setup I chose</title>
+  <title>
+    Daily Windows workstation setup: browser and coding tools connect to Unsloth
+    Studio, which forwards Qwen4 requests to a local Strata process backed by
+    RTX 4090 VRAM, 64 GiB pinned RAM, and NVMe SSD, with a tuned llama.cpp
+    fallback.
+  </title>
   <defs>
     <marker
       id="a"
@@ -19,125 +24,197 @@
     >
       <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
     </marker>
+    <marker
+      id="am"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto"
+    >
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8FA39B" />
+    </marker>
   </defs>
-  <rect width="680" height="565" rx="16" fill="#0E1412" />
-  <text x="30" y="42" fill="#DCE7E2" font-size="22" font-weight="600">
-    The setup I chose
+  <rect width="680" height="430" rx="16" fill="#0E1412" />
+  <text x="32" y="40" fill="#DCE7E2" font-size="16" font-weight="600">
+    Daily workstation setup on Windows + RTX 4090
   </text>
-  <text x="30" y="72" fill="#8FA39B" font-size="16" font-weight="400">
-    Unsloth Studio is the interface. Strata runs Qwen4.
+  <text x="32" y="60" fill="#8FA39B" font-size="12">
+    Unsloth Studio owns the UI and OpenAI API. Strata serves Qwen4 256K behind a
+    saved Custom connection.
   </text>
   <rect
-    x="30"
+    x="32"
+    y="78"
+    width="616"
+    height="44"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text
+    x="340"
     y="105"
-    width="620"
-    height="60"
-    rx="12"
-    fill="#16201C"
-    stroke="#26332E"
-  />
-  <text x="55" y="142" fill="#DCE7E2" font-size="20" font-weight="400">
-    Browser chat + coding clients
+    text-anchor="middle"
+    fill="#DCE7E2"
+    font-size="13.5"
+    font-weight="500"
+  >
+    Browser chat + coding tools (OpenAI-compatible client)
   </text>
   <path
-    d="M340 168 L340 193"
+    d="M340 122 L340 144"
+    fill="none"
     stroke="#14B88A"
     stroke-width="2"
-    fill="none"
     marker-end="url(#a)"
   />
   <rect
-    x="30"
-    y="200"
-    width="620"
-    height="64"
-    rx="12"
+    x="32"
+    y="148"
+    width="616"
+    height="46"
+    rx="10"
     fill="#16201C"
     stroke="#26332E"
   />
-  <text x="55" y="238" fill="#DCE7E2" font-size="20" font-weight="400">
-    Unsloth Studio / local interface and API
+  <text
+    x="340"
+    y="176"
+    text-anchor="middle"
+    fill="#DCE7E2"
+    font-size="13.5"
+    font-weight="600"
+  >
+    Unsloth Studio (local UI, model catalog, API gateway)
   </text>
   <path
-    d="M340 267 L340 298"
+    d="M200 194 L200 220"
+    fill="none"
     stroke="#14B88A"
     stroke-width="2"
-    fill="none"
     marker-end="url(#a)"
   />
+  <path
+    d="M525 194 L525 220"
+    fill="none"
+    stroke="#8FA39B"
+    stroke-width="1.5"
+    stroke-dasharray="4 4"
+    marker-end="url(#am)"
+  />
   <rect
-    x="30"
-    y="305"
-    width="620"
-    height="64"
-    rx="12"
+    x="32"
+    y="224"
+    width="370"
+    height="70"
+    rx="10"
     fill="#0F3D31"
     stroke="#14B88A"
   />
-  <text x="55" y="343" fill="#DCE7E2" font-size="20" font-weight="400">
-    Strata / separate local Windows process
+  <text x="48" y="248" fill="#DCE7E2" font-size="13.5" font-weight="600">
+    Local Strata process (Qwen4 primary)
+  </text>
+  <text x="48" y="268" fill="#8FA39B" font-size="11.5">
+    256K slot · Q4 KV · 2,560 MiB reserve · 4,096 prefill chunks
+  </text>
+  <text x="48" y="284" fill="#14B88A" font-size="11.5">
+    CPU vision projector · 120 s idle unload
+  </text>
+  <rect
+    x="418"
+    y="224"
+    width="230"
+    height="70"
+    rx="10"
+    fill="#16201C"
+    stroke="#3A4A44"
+  />
+  <text x="434" y="248" fill="#DCE7E2" font-size="13" font-weight="600">
+    Managed llama.cpp (fallback)
+  </text>
+  <text x="434" y="268" fill="#8FA39B" font-size="11.5">
+    4,352 MiB fit · 256 MiB cache
+  </text>
+  <text x="434" y="284" fill="#8FA39B" font-size="11.5">
+    Q4 KV · 8 experts · 120 s unload
   </text>
   <path
-    d="M150 372 L150 411"
+    d="M217 294 L217 308 L129 308 L129 322"
+    fill="none"
     stroke="#14B88A"
     stroke-width="2"
-    fill="none"
     marker-end="url(#a)"
   />
   <path
-    d="M340 372 L340 411"
+    d="M217 308 L340 308 L340 322"
+    fill="none"
     stroke="#14B88A"
     stroke-width="2"
-    fill="none"
     marker-end="url(#a)"
   />
   <path
-    d="M530 372 L530 411"
+    d="M340 308 L551 308 L551 322"
+    fill="none"
     stroke="#14B88A"
     stroke-width="2"
-    fill="none"
     marker-end="url(#a)"
   />
   <rect
-    x="30"
-    y="420"
-    width="190"
-    height="70"
-    rx="12"
+    x="32"
+    y="326"
+    width="194"
+    height="64"
+    rx="10"
     fill="#16201C"
     stroke="#26332E"
   />
-  <text x="52" y="449" fill="#DCE7E2" font-size="19" font-weight="400">GPU</text>
-  <text x="52" y="476" fill="#8FA39B" font-size="16" font-weight="400">
-    Resident work
+  <text x="46" y="348" fill="#DCE7E2" font-size="13" font-weight="600">
+    RTX 4090 (24 GiB)
+  </text>
+  <text x="46" y="366" fill="#8FA39B" font-size="11">
+    Dense + hot experts + 32K KV
+  </text>
+  <text x="46" y="381" fill="#14B88A" font-size="11">1.89-2.16 GiB free</text>
+  <rect
+    x="243"
+    y="326"
+    width="194"
+    height="64"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="257" y="348" fill="#DCE7E2" font-size="13" font-weight="600">
+    Pinned RAM (64 GiB)
+  </text>
+  <text x="257" y="366" fill="#8FA39B" font-size="11">
+    Offloaded experts
+  </text>
+  <text x="257" y="381" fill="#8FA39B" font-size="11">
+    224K KV overflow window
   </text>
   <rect
-    x="245"
-    y="420"
-    width="190"
-    height="70"
-    rx="12"
+    x="454"
+    y="326"
+    width="194"
+    height="64"
+    rx="10"
     fill="#16201C"
     stroke="#26332E"
   />
-  <text x="267" y="449" fill="#DCE7E2" font-size="19" font-weight="400">Host RAM</text>
-  <text x="267" y="476" fill="#8FA39B" font-size="16" font-weight="400">
-    Experts + KV
+  <text x="468" y="348" fill="#DCE7E2" font-size="13" font-weight="600">
+    NVMe SSD
   </text>
-  <rect
-    x="460"
-    y="420"
-    width="190"
-    height="70"
-    rx="12"
-    fill="#16201C"
-    stroke="#26332E"
-  />
-  <text x="482" y="449" fill="#DCE7E2" font-size="19" font-weight="400">SSD</text>
-  <text x="482" y="476" fill="#8FA39B" font-size="16" font-weight="400">
-    Sparse rows
+  <text x="468" y="366" fill="#8FA39B" font-size="11">
+    Verified GGUF shards
   </text>
-  <text x="30" y="537" fill="#8FA39B" font-size="15" font-weight="400">
-    Built-in idle unload releases model memory after 120 seconds.
+  <text x="468" y="381" fill="#8FA39B" font-size="11">
+    Lazy Engram table reads
+  </text>
+  <text x="32" y="414" fill="#8FA39B" font-size="11.5">
+    Allowlisted 90-day retention job cleans unused Studio cache downloads on
+    disk.
   </text>
 </svg>

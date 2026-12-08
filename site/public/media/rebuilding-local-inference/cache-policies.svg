@@ -1,141 +1,102 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 680 640"
+  viewBox="0 0 680 420"
   width="1360"
-  height="1280"
+  height="840"
   role="img"
   font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
 >
   <title>
-    Offline cache coverage at the same 30 percent expert-weight capacity per layer
+    Offline router trace replay across 39 Qwen4 layers at 30 percent capacity
+    per layer: fixed popular experts hit 47.7 percent, online LFU 78.4 percent,
+    LRU 85.6 percent, and offline Belady oracle 90.3 percent, backed by 44.0
+    percent adjacent-token reuse.
   </title>
-  <defs>
-    <marker
-      id="a"
-      viewBox="0 0 10 10"
-      refX="9"
-      refY="5"
-      markerWidth="6"
-      markerHeight="6"
-      orient="auto"
-    >
-      <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
-    </marker>
-  </defs>
-  <rect width="680" height="640" rx="16" fill="#0E1412" />
-  <text x="30" y="43" fill="#DCE7E2" font-size="23" font-weight="600">
-    Which experts should stay cached?
+  <rect width="680" height="420" rx="16" fill="#0E1412" />
+  <text x="32" y="40" fill="#DCE7E2" font-size="16" font-weight="600">
+    Router trace replay: adaptive caching beats fixed popular sets
   </text>
-  <text x="30" y="77" fill="#8FA39B" font-size="18" font-weight="400">
-    Same 30% expert-weight capacity in each layer.
+  <text x="32" y="60" fill="#8FA39B" font-size="12">
+    39 Qwen4 layers · 30% expert-weight budget per layer · share of requested
+    expert bytes hitting cache
   </text>
-  <text x="30" y="106" fill="#8FA39B" font-size="17" font-weight="400">
-    Bars: requested expert bytes already cached. Higher is better.
+  <text x="32" y="96" fill="#DCE7E2" font-size="13" font-weight="600">
+    Fixed popular set (preloaded from training prompts)
   </text>
-  <text x="30" y="145" fill="#DCE7E2" font-size="21" font-weight="600">
-    Fixed popular set
+  <text x="648" y="96" text-anchor="end" fill="#DCE7E2" font-size="13">
+    47.7%
   </text>
-  <text x="30" y="173" fill="#8FA39B" font-size="17" font-weight="400">
-    Keep the ranking from earlier requests.
+  <rect x="32" y="104" width="616" height="18" rx="6" fill="#26332E" />
+  <rect x="32" y="104" width="294" height="18" rx="6" fill="#56645F" />
+  <text x="32" y="148" fill="#DCE7E2" font-size="13" font-weight="600">
+    Online LFU (cold start, running frequency)
   </text>
-  <rect
-    x="30"
-    y="188"
-    width="530"
-    height="22"
-    rx="10"
-    fill="#26332E"
-    stroke="#26332E"
-  />
-  <rect
-    x="30"
-    y="188"
-    width="252.81"
-    height="22"
-    rx="10"
-    fill="#56645F"
-    stroke="#56645F"
-  />
-  <text x="580" y="207" fill="#DCE7E2" font-size="18" font-weight="400">47.7%</text>
-  <text x="30" y="250" fill="#DCE7E2" font-size="21" font-weight="600">
-    Most frequent so far (LFU)
+  <text x="648" y="148" text-anchor="end" fill="#DCE7E2" font-size="13">
+    78.4%
   </text>
-  <text x="30" y="278" fill="#8FA39B" font-size="17" font-weight="400">
-    Use running counts of expert accesses.
+  <rect x="32" y="156" width="616" height="18" rx="6" fill="#26332E" />
+  <rect x="32" y="156" width="483" height="18" rx="6" fill="#5AA9E6" />
+  <text x="32" y="200" fill="#DCE7E2" font-size="13" font-weight="600">
+    LRU (cold start, evict least recently used)
   </text>
-  <rect
-    x="30"
-    y="293"
-    width="530"
-    height="22"
-    rx="10"
-    fill="#26332E"
-    stroke="#26332E"
-  />
-  <rect
-    x="30"
-    y="293"
-    width="415.52"
-    height="22"
-    rx="10"
-    fill="#5AA9E6"
-    stroke="#5AA9E6"
-  />
-  <text x="580" y="312" fill="#DCE7E2" font-size="18" font-weight="400">78.4%</text>
-  <text x="30" y="355" fill="#DCE7E2" font-size="21" font-weight="600">
-    Most recent use (LRU)
-  </text>
-  <text x="30" y="383" fill="#8FA39B" font-size="17" font-weight="400">
-    Evict the entry unused for the longest time.
-  </text>
-  <rect
-    x="30"
-    y="398"
-    width="530"
-    height="22"
-    rx="10"
-    fill="#26332E"
-    stroke="#26332E"
-  />
-  <rect
-    x="30"
-    y="398"
-    width="453.68"
-    height="22"
-    rx="10"
+  <text
+    x="648"
+    y="200"
+    text-anchor="end"
     fill="#14B88A"
-    stroke="#14B88A"
-  />
-  <text x="580" y="417" fill="#DCE7E2" font-size="18" font-weight="400">85.6%</text>
-  <text x="30" y="460" fill="#DCE7E2" font-size="21" font-weight="600">
-    Future-aware ideal (oracle)
+    font-size="13"
+    font-weight="600"
+  >
+    85.6%
   </text>
-  <text x="30" y="488" fill="#8FA39B" font-size="17" font-weight="400">
-    Read future accesses in the saved log. Offline only.
+  <rect x="32" y="208" width="616" height="18" rx="6" fill="#26332E" />
+  <rect x="32" y="208" width="527" height="18" rx="6" fill="#14B88A" />
+  <text x="32" y="252" fill="#DCE7E2" font-size="13" font-weight="600">
+    Offline Belady oracle (cold start, future-aware ceiling)
   </text>
+  <text x="648" y="252" text-anchor="end" fill="#B39DDB" font-size="13">
+    90.3%
+  </text>
+  <rect x="32" y="260" width="616" height="18" rx="6" fill="#26332E" />
+  <rect x="32" y="260" width="556" height="18" rx="6" fill="#B39DDB" />
   <rect
-    x="30"
-    y="503"
-    width="530"
-    height="22"
+    x="32"
+    y="298"
+    width="298"
+    height="74"
     rx="10"
-    fill="#26332E"
+    fill="#16201C"
     stroke="#26332E"
   />
-  <rect
-    x="30"
-    y="503"
-    width="478.59"
-    height="22"
-    rx="10"
-    fill="#B39DDB"
-    stroke="#B39DDB"
-  />
-  <text x="580" y="522" fill="#DCE7E2" font-size="18" font-weight="400">90.3%</text>
-  <text x="30" y="570" fill="#DCE7E2" font-size="17" font-weight="400">
-    Offline simulation results, not percentage inference speedups.
+  <text x="48" y="320" fill="#14B88A" font-size="12" font-weight="600">
+    Consecutive-token reuse
   </text>
-  <text x="30" y="605" fill="#8FA39B" font-size="17" font-weight="400">
-    Fixed set starts loaded; the other caches start empty.
+  <text x="48" y="340" fill="#DCE7E2" font-size="12">
+    44.0% from previous token
+  </text>
+  <text x="48" y="358" fill="#8FA39B" font-size="11.5">
+    vs 27.0% shuffled · 11.2% static top-8
+  </text>
+  <rect
+    x="350"
+    y="298"
+    width="298"
+    height="74"
+    rx="10"
+    fill="#16201C"
+    stroke="#26332E"
+  />
+  <text x="366" y="320" fill="#5AA9E6" font-size="12" font-weight="600">
+    Request-specific working sets
+  </text>
+  <text x="366" y="340" fill="#DCE7E2" font-size="12">
+    0.413 distance within a request
+  </text>
+  <text x="366" y="358" fill="#8FA39B" font-size="11.5">
+    vs 0.815 between different requests
+  </text>
+  <text x="32" y="398" fill="#8FA39B" font-size="11.5">
+    3 training + 3 held-out requests. Byte-hit share in offline replay, not
+    direct wall-clock speedup.
   </text>
 </svg>
