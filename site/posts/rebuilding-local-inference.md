@@ -15,17 +15,11 @@ coverAlt: "Questions about model weights, memory and execution lead from Ollama 
 
 # Rebuilding my local inference setup turned into research
 
-I wanted to run Qwen4 locally on my RTX 4090, including a nearly full 256K-token conversation. Getting there led me from an untuned Ollama setup on WSL into engine code and experiments. The useful gains came from deciding what stays in GPU memory, measuring the whole request, and checking the answers.
-
-I started by asking ChatGPT whether I could load only the parts of a model needed next. It enthusiastically approved the ideas. The conversations became useful when I asked it to explain where they would fail: transfer cost, memory pressure, or changed calculations.
-
-That became the research question: **how much can I move out of GPU memory before the waiting costs more than the saved space?**
+I tested Qwen4 with nearly 256K tokens of input on a 24 GiB RTX 4090. Expert caching and larger input chunks shortened long requests, while one of the fastest decoding profiles produced worse answers. Getting a useful local setup meant measuring where the time went and reading what the model actually returned.
 
 ## A model file fitting is only the beginning
 
-The experiments used a 24 GiB RTX 4090.
-
-The stress target was capacity for one 262,144-token conversation, with at least 1,536 MiB of GPU memory actually free during the request. A token is a unit of text. I tested full inputs too.
+The stress target was capacity for one 262,144-token conversation, with at least 1,536 MiB of GPU memory free during the request. A token is a unit of text. The tests filled nearly all that capacity rather than checking only whether the model loaded.
 
 Three things compete with the desktop for GPU memory: model weights, conversation state, and temporary calculation buffers. The conversation state is called the KV cache. It retains earlier attention calculations so the model can continue without rebuilding everything.
 
@@ -41,11 +35,11 @@ That suggests a bounded cache: retain useful expert weights on the GPU, then fet
 
 The tested model also has an Engram table: learned numeric rows addressed using short sequences of adjacent tokens, called n-grams. The developer analogy is a read-only indexed file. The runtime reads selected rows, and the operating system can serve repeated reads from its RAM file cache. It needn't read the whole table from disk for every token.
 
-Reading [Strata's source](https://github.com/Niko1221/Strata) showed me implementations of ideas I had been discussing: expert placement, sparse table reads, and conversation state split between GPU and host RAM. I already had Strata installed. This time I started testing how it worked.
+[Strata](https://github.com/Niko1221/Strata) implements expert placement, sparse table reads, and conversation state split between GPU and host RAM. Those mechanisms made it a useful engine to compare with Unsloth Studio's llama.cpp runtime using the same source weights.
 
 ## Caching and larger input chunks helped different workloads
 
-The December 7 engine comparison used the same Qwen4-35B-A3B UD-IQ4_XS GGUF weight files and the same retrieval prompt: 260,835 input tokens, 30 output tokens, three planted codes, two runs per engine, Q4 KV and speculation off.
+The December 7 engine comparison used the same Qwen4-35B-A3B UD-IQ4_XS GGUF weight files and the same retrieval prompt: 260,835 input tokens, 30 output tokens, three planted codes, two runs per engine, Q4 KV and no speculative decoding. Fresh requests started after model loading, without reusable prompt state.
 
 Strata 0.2.28 finished in 37.10 seconds median. Unsloth Studio's llama.cpp build 13019 took 141.64 seconds. Both recovered the codes, but Studio's initial auto-fit profile crossed my free-memory floor. This compared whole configurations before I tuned Studio's cache. The <a href="/media/rebuilding-local-inference/evidence.md" download>December 7 evidence</a> records the settings.
 
@@ -88,19 +82,17 @@ Those FP8 profiles retrieved all markers near full context but failed the free-V
 
 That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>Seppia evidence</a> separates short decode, full retrieval, replay and resource failures.
 
-## Reading the wrong answers changed what I would keep
+## Faster output still needed answer checks
 
 Finding planted codes checks retrieval. I used three additional tasks to screen reasoning: a dependency schedule, a constrained allocation and stock reconciliation. They grade nine fields, with <a href="/media/rebuilding-local-inference/quality-fixtures.json" download>exact prompts and an independently computed answer key</a>.
 
 The December 7 thinking-off baseline scored only 3/9. Cutting routing from eight experts to four improved prefill about 11% and still scored 3/9. But the allocation became infeasible, and the stock error grew from 65 to 106 units. The tied total hid worse answers.
 
-The follow-up tested thinking with equal 4,096-token output budgets. Thinking on improved those native fixtures from 3/9 to 8/9, at higher latency. Stock reconciliation remained wrong.
+The follow-up tested the model's thinking mode with equal 4,096-token output budgets. Enabling that reasoning mode improved those native fixtures from 3/9 to 8/9, at higher latency. Stock reconciliation remained wrong.
 
 Seppia's DFlash2 plus Seal2 exposed another regression. With thinking on, plain Seal2 chose the correct allocation B,C,F. DFlash2 changed it to D,F, omitting F's required B. The score fell from 8/9 to 5/9. I rejected that combination as the default despite its fast short-request generation.
 
-## The trace research gave me a smaller next experiment
-
-My original idea was to keep a fixed set of popular experts on the GPU. Actual router logs challenged it.
+## Recent expert use beat fixed popularity
 
 I captured six short requests and replayed 39 aligned layers offline. Three requests supplied training profiles, and three were held out. At a cache capacity of 30% of each layer's expert weights, the fixed popular set covered 47.7% of requested expert bytes. LRU, which evicts the least recently used entry, covered 85.6%.
 
@@ -110,4 +102,4 @@ The oracle in the chart can read future accesses in the saved trace. It is an id
 
 Predicting the next layer was weaker: a learned table guessed 18.8% of selected experts against 11.4% for fixed popularity. Most required experts were still missing.
 
-Next I want to test adaptive cache replacement inside Strata, measuring transfer costs and checking answers. The [benchmark project](https://github.com/niradler/local-infernace-benchmarks), <a href="/media/rebuilding-local-inference/evidence.md" download>original research ledger</a> and <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>December 8 results</a> preserve the experiments behind this article.
+The trace result gives a concrete candidate for a live engine test: retain recently used experts instead of a frozen popular set, then measure transfer time and check the answers. The [benchmark project](https://github.com/niradler/local-infernace-benchmarks), <a href="/media/rebuilding-local-inference/evidence.md" download>original research ledger</a> and <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>December 8 results</a> contain the experiments behind this article.
