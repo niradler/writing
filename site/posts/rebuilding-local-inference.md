@@ -21,15 +21,9 @@ I started by asking ChatGPT whether I could load only the parts of a model neede
 
 That became the research question: **how much can I move out of GPU memory before the waiting costs more than the saved space?**
 
-::: info Updated December 8
-This revision includes the follow-up experiments and corrects the earlier storage description: the storage test used a SATA SSD.
-:::
-
 ## A model file fitting is only the beginning
 
 The experiments used a 24 GiB RTX 4090.
-
-I wanted a Windows chat interface, a local API for coding tools, vision using my existing model files, and memory released when idle.
 
 The stress target was capacity for one 262,144-token conversation, with at least 1,536 MiB of GPU memory actually free during the request. A token is a unit of text. I tested full inputs too.
 
@@ -53,7 +47,7 @@ Reading [Strata's source](https://github.com/Niko1221/Strata) showed me implemen
 
 The December 7 engine comparison used the same Qwen4-35B-A3B UD-IQ4_XS GGUF weight files and the same retrieval prompt: 260,835 input tokens, 30 output tokens, three planted codes, two runs per engine, Q4 KV and speculation off.
 
-Strata 0.2.28 finished in 37.10 seconds median. Unsloth Studio's llama.cpp build 13019 took 141.64 seconds. Both recovered the codes, but Studio's initial auto-fit profile crossed my free-memory floor. This compared whole configurations, including different placement and kernels, against a baseline I subsequently tuned. It doesn't establish a permanent engine ranking. The <a href="/media/rebuilding-local-inference/evidence.md" download>December 7 evidence</a> retains the failed profiles and memory accounting.
+Strata 0.2.28 finished in 37.10 seconds median. Unsloth Studio's llama.cpp build 13019 took 141.64 seconds. Both recovered the codes, but Studio's initial auto-fit profile crossed my free-memory floor. This compared whole configurations before I tuned Studio's cache. The <a href="/media/rebuilding-local-inference/evidence.md" download>December 7 evidence</a> records the settings.
 
 Tuning Studio produced useful gains too. In its separate native test, with 261,632 input tokens and 64 generated tokens, adding a 256 MiB expert cache cut fresh latency from 115.62 to 84.95 seconds at the same loader reserve. Both had two runs. The cache profile retained 2,213 MiB directly measured free VRAM.
 
@@ -64,7 +58,7 @@ The December 8 follow-up tested larger microbatches, the chunks of input process
 | 512 tokens   |      84.806 s |  77.63 tok/s |          0.973 s |
 | 1,024 tokens |      63.988 s |  73.14 tok/s |          1.036 s |
 
-These use the same 261,632/64 native workload, Q4 KV, 256 MiB expert cache and speculation off. Fresh latency fell 24.5%, while decode and replay slowed. Both scored 8/9 on reasoning with thinking enabled and passed the memory floors. Larger chunks are a candidate for long fresh inputs, with a cost for other request types. <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>December 8 settings, ranges and results</a> keep this separate from the independent build 12966 experiment.
+These use the same 261,632/64 native workload, Q4 KV, 256 MiB expert cache and speculation off. Fresh latency fell 24.5%, while decode and replay slowed. Both scored 8/9 on reasoning with thinking enabled and passed the memory floors. Larger chunks helped long fresh inputs at a cost to other request types.
 
 ## Moving data can cost more than the saved memory
 
@@ -73,8 +67,6 @@ On the tested SATA SSD, a read-only test measured about 0.548 GB/s for sequentia
 Preparing RAM for GPU transfers helped in a separate copy test. Pinned memory reached 23.919 GB/s against 17.857 GB/s for ordinary pageable memory. Overlapping copies with matrix calculations reduced a small fixture's time by 3.6% to 16.0%, with identical outputs. Those are measured mechanics, not demonstrated LLM speedups.
 
 Windows also needs room against its commit limit, the memory it has promised to back. Eagerly loading the model without memory mapping failed that budget even after host memory recovered. Free VRAM alone wasn't enough to start.
-
-Host and guest memory counters also measured different things. A VM's memory limit wasn't a fixed allocation, and its host footprint didn't equal live container use. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>storage, transfer and loading evidence</a> records the conditions and failed attempts.
 
 ## Speculative decoding accelerated short answers
 
@@ -88,7 +80,7 @@ On short coding prompts, it produced these median decode rates:
 | Native multi-token prediction (MTP) | 336.51 tok/s |
 | DFlash2 drafter                     | 580.25 tok/s |
 
-Each row has three trials, 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. The slow first plain sample remains included. Generated code was capped and wasn't executed, so this measures output speed rather than coding accuracy.
+Each row has three trials, 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. Generated code wasn't executed, so this measures output speed rather than coding accuracy.
 
 MTP and DFlash2 propose future tokens for the model to verify. Their usefulness depends on the request and how many proposals are accepted.
 
@@ -106,8 +98,6 @@ The follow-up tested thinking with equal 4,096-token output budgets. Thinking on
 
 Seppia's DFlash2 plus Seal2 exposed another regression. With thinking on, plain Seal2 chose the correct allocation B,C,F. DFlash2 changed it to D,F, omitting F's required B. The score fell from 8/9 to 5/9. I rejected that combination as the default despite its fast short-request generation.
 
-The earlier MTP depth-two profile had also lost a scheduling answer. The later Studio build retained 8/9 with MTP but took longer on its 16K workload. These are results for particular profiles, rather than evidence that speculation always harms quality. Full budgets and examples of wrong control answers remain in the evidence companions.
-
 ## The trace research gave me a smaller next experiment
 
 My original idea was to keep a fixed set of popular experts on the GPU. Actual router logs challenged it.
@@ -120,25 +110,4 @@ The oracle in the chart can read future accesses in the saved trace. It is an id
 
 Predicting the next layer was weaker: a learned table guessed 18.8% of selected experts against 11.4% for fixed popularity. Most required experts were still missing.
 
-On a separate small dense model running on CPU, staging weights as needed reproduced the reference scores for two fixed eight-token inputs with 72.4% fewer live weight bytes. It ran slower. That tested staged execution, without establishing an equivalent GPU-memory saving.
-
-Together, those results point toward testing adaptive caching inside a live engine. A learned scheduler and portable model compiler remain hypotheses. The <a href="/media/rebuilding-local-inference/evidence.md" download>H1-H24 ledger</a> preserves the rest, including request-local table rows, layout experiments and failed scheduling ideas.
-
-## What I kept and what still needs testing
-
-I kept Unsloth Studio as the interface, with Strata as the engine and tuned llama.cpp as a fallback. That choice dates to the December 7 tests.
-
-A different Strata refresh profile failed the host commit floor on December 8 before timing could begin. The older successful runs remain historical results. Smaller explicit-cache refresh profiles still need qualification.
-
-::: details Other methods and the limits of this study
-
-The broader Studio screen tested cache size, CPU expert placement and miss handling, KV precision, batching, Flash Attention and MTP. More CPU work or higher precision didn't consistently help. The December 8 F16/Flash-off profile failed the host commit floor.
-
-A Nomic embedding experiment first silently fell back to CPU. After CUDA execution was verified, Q4 was 34.5% faster than F16 and Q8 was 7.9% slower on warm batches. Four semantic fixtures passed, but Q4 vectors changed measurably. This doesn't establish Qwen quantization quality.
-
-NInfer initialization failed local resource qualification, so I have no reproduced throughput claim for it. Basalt's build rejected the RTX 4090 architecture. MFlashKV's hardware requirements excluded this workstation. External RTX 5090 benchmarks use different hardware and checkpoints.
-
-These are single-workstation screens, mostly two or three performance repeats and three synthetic reasoning tasks. Fresh runs follow model loading, not a controlled cold-disk start. Sampled memory can miss peaks. Neither marker retrieval nor 8/9 reasoning certifies general coding, tool use or long-context accuracy. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>December 8 companion</a> records failures alongside completed measurements.
-:::
-
-Next I want to test cache replacement inside Strata with real transfer costs and answer checks. The [benchmark project](https://github.com/niradler/local-infernace-benchmarks) and the evidence companions are the starting point for that experiment.
+Next I want to test adaptive cache replacement inside Strata, measuring transfer costs and checking answers. The [benchmark project](https://github.com/niradler/local-infernace-benchmarks), <a href="/media/rebuilding-local-inference/evidence.md" download>original research ledger</a> and <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>December 8 results</a> preserve the experiments behind this article.
