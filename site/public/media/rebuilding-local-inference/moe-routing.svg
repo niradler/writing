@@ -1,15 +1,16 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 680 720"
+  viewBox="0 0 680 430"
   width="1360"
-  height="1440"
+  height="860"
   role="img"
   font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
 >
   <title>
-    Inside a simplified MoE layer, attention updates the token representation,
-    the router scores experts and selects two of four, selected experts
-    calculate in parallel branches, and routing weights combine their outputs.
+    Inside one simplified MoE layer: attention updates the token state, the
+    router scores experts and activates only a small subset, selected experts
+    compute in parallel, and routing weights combine their outputs for the next
+    layer.
   </title>
   <defs>
     <marker
@@ -24,143 +25,199 @@
       <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
     </marker>
   </defs>
-  <rect width="680" height="720" rx="16" fill="#0E1412" />
-  <text x="30" y="43" fill="#DCE7E2" font-size="23" font-weight="600">
+  <rect width="680" height="430" rx="16" fill="#0E1412" />
+  <text x="32" y="40" fill="#DCE7E2" font-size="16" font-weight="600">
     Inside one mixture-of-experts layer
   </text>
-  <text x="30" y="78" fill="#8FA39B" font-size="18">
-    Illustration: 2 of 4 experts. Qwen4 test: 8 of 256.
+  <text x="32" y="60" fill="#8FA39B" font-size="12">
+    Illustrated as 2 of 4 experts. Qwen4-35B-A3B selects 8 of 256 per token
+    (3.1% of layer expert bytes).
   </text>
   <rect
-    x="180"
-    y="110"
-    width="320"
-    height="60"
+    x="190"
+    y="82"
+    width="300"
+    height="44"
     rx="10"
     fill="#16201C"
     stroke="#26332E"
   />
-  <text x="215" y="148" fill="#DCE7E2" font-size="21">
-    Attention uses the context
+  <text
+    x="340"
+    y="109"
+    text-anchor="middle"
+    fill="#DCE7E2"
+    font-size="13"
+    font-weight="500"
+  >
+    Attention updates token state from context
   </text>
   <path
-    d="M340 173 L340 205"
-    stroke="#14B88A"
-    stroke-width="2"
-    marker-end="url(#arrow)"
-  />
-  <rect
-    x="180"
-    y="210"
-    width="320"
-    height="80"
-    rx="10"
-    fill="#0F3D31"
-    stroke="#14B88A"
-  />
-  <text x="300" y="244" fill="#DCE7E2" font-size="23" font-weight="600">
-    Router
-  </text>
-  <text x="204" y="274" fill="#8FA39B" font-size="18">
-    Scores experts, selects a subset
-  </text>
-  <path
-    d="M340 293 L340 323 L100 323 L100 353"
-    stroke="#14B88A"
-    stroke-width="2"
+    d="M340 126 L340 148"
     fill="none"
-    marker-end="url(#arrow)"
-  />
-  <path
-    d="M340 323 L420 323 L420 353"
     stroke="#14B88A"
     stroke-width="2"
-    fill="none"
     marker-end="url(#arrow)"
   />
-  <rect
-    x="30"
-    y="360"
-    width="140"
-    height="85"
-    rx="10"
-    fill="#0F3D31"
-    stroke="#14B88A"
-  />
-  <text x="53" y="396" fill="#DCE7E2" font-size="21">Expert 1</text>
-  <text x="53" y="425" fill="#14B88A" font-size="17">Calculate</text>
   <rect
     x="190"
-    y="360"
-    width="140"
-    height="85"
-    rx="10"
-    fill="#16201C"
-    stroke="#56645F"
-  />
-  <text x="213" y="396" fill="#8FA39B" font-size="21">Expert 2</text>
-  <text x="207" y="425" fill="#8FA39B" font-size="16">Not selected</text>
-  <rect
-    x="350"
-    y="360"
-    width="140"
-    height="85"
+    y="152"
+    width="300"
+    height="54"
     rx="10"
     fill="#0F3D31"
     stroke="#14B88A"
   />
-  <text x="373" y="396" fill="#DCE7E2" font-size="21">Expert 3</text>
-  <text x="373" y="425" fill="#14B88A" font-size="17">Calculate</text>
+  <text
+    x="340"
+    y="174"
+    text-anchor="middle"
+    fill="#DCE7E2"
+    font-size="14"
+    font-weight="600"
+  >
+    Layer router
+  </text>
+  <text x="340" y="194" text-anchor="middle" fill="#8FA39B" font-size="11.5">
+    Conditional function dispatch from learned scores
+  </text>
+  <path
+    d="M340 206 L340 224 L106 224 L106 244"
+    fill="none"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
+  <path
+    d="M340 224 L418 224 L418 244"
+    fill="none"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
   <rect
-    x="510"
-    y="360"
+    x="36"
+    y="248"
     width="140"
-    height="85"
-    rx="10"
-    fill="#16201C"
-    stroke="#56645F"
-  />
-  <text x="533" y="396" fill="#8FA39B" font-size="21">Expert 4</text>
-  <text x="527" y="425" fill="#8FA39B" font-size="16">Not selected</text>
-  <path
-    d="M100 448 L100 490 L260 490 L260 533"
-    stroke="#14B88A"
-    stroke-width="2"
-    fill="none"
-    marker-end="url(#arrow)"
-  />
-  <path
-    d="M420 448 L420 533"
-    stroke="#14B88A"
-    stroke-width="2"
-    fill="none"
-    marker-end="url(#arrow)"
-  />
-  <rect
-    x="180"
-    y="540"
-    width="320"
-    height="70"
+    height="60"
     rx="10"
     fill="#0F3D31"
     stroke="#14B88A"
   />
-  <text x="205" y="570" fill="#DCE7E2" font-size="21">
-    Combine selected outputs
+  <text
+    x="106"
+    y="273"
+    text-anchor="middle"
+    fill="#DCE7E2"
+    font-size="13"
+    font-weight="600"
+  >
+    Expert 1
   </text>
-  <text x="232" y="598" fill="#8FA39B" font-size="17">
-    Use the router's weights
+  <text x="106" y="294" text-anchor="middle" fill="#14B88A" font-size="11.5">
+    Selected (run)
+  </text>
+  <rect
+    x="192"
+    y="248"
+    width="140"
+    height="60"
+    rx="10"
+    fill="#16201C"
+    stroke="#56645F"
+  />
+  <text
+    x="262"
+    y="273"
+    text-anchor="middle"
+    fill="#8FA39B"
+    font-size="13"
+    font-weight="500"
+  >
+    Expert 2
+  </text>
+  <text x="262" y="294" text-anchor="middle" fill="#56645F" font-size="11.5">
+    Skipped
+  </text>
+  <rect
+    x="348"
+    y="248"
+    width="140"
+    height="60"
+    rx="10"
+    fill="#0F3D31"
+    stroke="#14B88A"
+  />
+  <text
+    x="418"
+    y="273"
+    text-anchor="middle"
+    fill="#DCE7E2"
+    font-size="13"
+    font-weight="600"
+  >
+    Expert 3
+  </text>
+  <text x="418" y="294" text-anchor="middle" fill="#14B88A" font-size="11.5">
+    Selected (run)
+  </text>
+  <rect
+    x="504"
+    y="248"
+    width="140"
+    height="60"
+    rx="10"
+    fill="#16201C"
+    stroke="#56645F"
+  />
+  <text
+    x="574"
+    y="273"
+    text-anchor="middle"
+    fill="#8FA39B"
+    font-size="13"
+    font-weight="500"
+  >
+    Expert 4
+  </text>
+  <text x="574" y="294" text-anchor="middle" fill="#56645F" font-size="11.5">
+    Skipped
   </text>
   <path
-    d="M340 613 L340 638"
+    d="M106 308 L106 328 L280 328 L280 344"
+    fill="none"
     stroke="#14B88A"
     stroke-width="2"
     marker-end="url(#arrow)"
   />
-  <text x="135" y="665" fill="#DCE7E2" font-size="20">
-    Updated representation goes to the next layer.
+  <path
+    d="M418 308 L418 328 L400 328 L400 344"
+    fill="none"
+    stroke="#14B88A"
+    stroke-width="2"
+    marker-end="url(#arrow)"
+  />
+  <rect
+    x="190"
+    y="348"
+    width="300"
+    height="44"
+    rx="10"
+    fill="#0F3D31"
+    stroke="#14B88A"
+  />
+  <text
+    x="340"
+    y="375"
+    text-anchor="middle"
+    fill="#DCE7E2"
+    font-size="13"
+    font-weight="500"
+  >
+    Combine weighted outputs -> Next layer
   </text>
-  <text x="30" y="701" fill="#8FA39B" font-size="14">
-    Simplified: shared experts, residual paths, and normalization omitted.
+  <text x="32" y="414" fill="#8FA39B" font-size="11.5">
+    Simplified: omits shared experts, residuals, and normalization. Each MoE
+    layer runs its own router.
   </text>
 </svg>

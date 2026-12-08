@@ -1,115 +1,126 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 680 620"
+  viewBox="0 0 680 355"
   width="1360"
-  height="1240"
+  height="710"
   role="img"
   font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
 >
-  <title>LRU uses the past; an offline oracle can read the future</title>
-  <defs>
-    <marker
-      id="a"
-      viewBox="0 0 10 10"
-      refX="9"
-      refY="5"
-      markerWidth="6"
-      markerHeight="6"
-      orient="auto"
-    >
-      <path d="M0 0 L10 5 L0 10 Z" fill="#14B88A" />
-    </marker>
-  </defs>
-  <rect width="680" height="620" rx="16" fill="#0E1412" />
-  <text x="30" y="43" fill="#DCE7E2" font-size="23" font-weight="600">
-    A full cache needs room for expert C
+  <title>
+    LRU versus offline Belady oracle on a two-slot expert cache: after accesses
+    A, B, A and a miss on C, LRU evicts B so the next B misses, whereas the
+    offline oracle sees B coming next, evicts A, and hits B.
+  </title>
+  <rect width="680" height="355" rx="16" fill="#0E1412" />
+  <text x="32" y="40" fill="#DCE7E2" font-size="16" font-weight="600">
+    LRU vs offline oracle on a two-slot cache
   </text>
-  <text x="30" y="78" fill="#8FA39B" font-size="17" font-weight="400">
-    Two slots for expert weights. A, B, and C are expert IDs.
+  <text x="32" y="60" fill="#8FA39B" font-size="12">
+    Cache currently holds [A, B] (A used last). Expert C arrives and one entry
+    must leave.
   </text>
   <rect
-    x="30"
-    y="105"
-    width="620"
-    height="65"
+    x="32"
+    y="78"
+    width="616"
+    height="54"
     rx="10"
     fill="#16201C"
     stroke="#26332E"
   />
-  <text x="50" y="128" fill="#8FA39B" font-size="16" font-weight="400">
-    Past accesses
-  </text>
-  <text x="50" y="158" fill="#DCE7E2" font-size="23" font-weight="400">
+  <text x="50" y="99" fill="#8FA39B" font-size="11.5">Past accesses</text>
+  <text
+    x="50"
+    y="120"
+    fill="#DCE7E2"
+    font-size="14"
+    font-family="IBM Plex Mono, Menlo, monospace"
+  >
     A, B, A
   </text>
-  <text x="305" y="128" fill="#8FA39B" font-size="16" font-weight="400">
-    Now
+  <line x1="250" y1="88" x2="250" y2="122" stroke="#26332E" />
+  <text x="274" y="99" fill="#8FA39B" font-size="11.5">Now (miss)</text>
+  <text
+    x="274"
+    y="120"
+    fill="#FF8A65"
+    font-size="14"
+    font-weight="600"
+    font-family="IBM Plex Mono, Menlo, monospace"
+  >
+    C
   </text>
-  <text x="312" y="158" fill="#DCE7E2" font-size="23" font-weight="400">C</text>
-  <text x="452" y="128" fill="#8FA39B" font-size="16" font-weight="400">
-    Future accesses
+  <line x1="420" y1="88" x2="420" y2="122" stroke="#26332E" />
+  <text x="444" y="99" fill="#8FA39B" font-size="11.5">
+    Future accesses (saved log only)
   </text>
-  <text x="452" y="158" fill="#DCE7E2" font-size="23" font-weight="400">
+  <text
+    x="444"
+    y="120"
+    fill="#14B88A"
+    font-size="14"
+    font-family="IBM Plex Mono, Menlo, monospace"
+  >
     B, A
   </text>
-  <text x="30" y="205" fill="#DCE7E2" font-size="20" font-weight="400">
-    Before C: cache holds [A, B]. A was used last.
-  </text>
   <rect
-    x="30"
-    y="230"
-    width="300"
-    height="245"
+    x="32"
+    y="150"
+    width="298"
+    height="156"
     rx="10"
     fill="#16201C"
     stroke="#26332E"
   />
-  <text x="48" y="264" fill="#DCE7E2" font-size="20" font-weight="600">
-    LRU: use recent access
+  <text x="50" y="178" fill="#DCE7E2" font-size="14" font-weight="600">
+    LRU (live, causal)
   </text>
-  <text x="48" y="296" fill="#8FA39B" font-size="18" font-weight="400">
-    Remove B, which is older.
+  <text x="50" y="200" fill="#8FA39B" font-size="12">
+    Evict B (older than A).
   </text>
-  <text x="48" y="338" fill="#DCE7E2" font-size="20" font-weight="400">
-    After loading C: [A, C]
+  <text
+    x="50"
+    y="230"
+    fill="#DCE7E2"
+    font-size="13"
+    font-family="IBM Plex Mono, Menlo, monospace"
+  >
+    Cache becomes: [A, C]
   </text>
-  <text x="48" y="391" fill="#DCE7E2" font-size="20" font-weight="400">
-    Next request: B
-  </text>
-  <text x="48" y="435" fill="#FF8A65" font-size="20" font-weight="600">
-    MISS: B must be loaded
+  <text x="50" y="260" fill="#8FA39B" font-size="12">Next request: B</text>
+  <text x="50" y="286" fill="#FF8A65" font-size="13.5" font-weight="600">
+    MISS: must reload B
   </text>
   <rect
     x="350"
-    y="230"
-    width="300"
-    height="245"
+    y="150"
+    width="298"
+    height="156"
     rx="10"
     fill="#0F3D31"
     stroke="#14B88A"
   />
-  <text x="368" y="264" fill="#DCE7E2" font-size="20" font-weight="600">
-    Oracle: read future log
+  <text x="368" y="178" fill="#DCE7E2" font-size="14" font-weight="600">
+    Belady oracle (offline ceiling)
   </text>
-  <text x="368" y="296" fill="#8FA39B" font-size="17" font-weight="400">
-    B comes first, so remove A.
+  <text x="368" y="200" fill="#8FA39B" font-size="12">
+    Sees B arrives before A, so evicts A.
   </text>
-  <text x="368" y="338" fill="#DCE7E2" font-size="20" font-weight="400">
-    After loading C: [B, C]
+  <text
+    x="368"
+    y="230"
+    fill="#DCE7E2"
+    font-size="13"
+    font-family="IBM Plex Mono, Menlo, monospace"
+  >
+    Cache becomes: [B, C]
   </text>
-  <text x="368" y="391" fill="#DCE7E2" font-size="20" font-weight="400">
-    Next request: B
+  <text x="368" y="260" fill="#8FA39B" font-size="12">Next request: B</text>
+  <text x="368" y="286" fill="#14B88A" font-size="13.5" font-weight="600">
+    HIT: B stays resident
   </text>
-  <text x="368" y="435" fill="#14B88A" font-size="20" font-weight="600">
-    HIT: B is already cached
-  </text>
-  <text x="30" y="528" fill="#DCE7E2" font-size="18" font-weight="400">
-    The oracle can look ahead because the log is already saved.
-  </text>
-  <text x="30" y="563" fill="#8FA39B" font-size="18" font-weight="400">
-    A live cache cannot read future requests.
-  </text>
-  <text x="30" y="601" fill="#8FA39B" font-size="15" font-weight="400">
-    Illustration only. Both policies get the same two-entry capacity.
+  <text x="32" y="334" fill="#8FA39B" font-size="11.5">
+    The gap between LRU and the offline oracle bounds how much a smarter
+    eviction rule can win.
   </text>
 </svg>
