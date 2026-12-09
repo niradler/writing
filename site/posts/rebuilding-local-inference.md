@@ -100,7 +100,7 @@ Finding planted codes checks retrieval. The reasoning check graded nine answer f
 
 The December 7 thinking-off baseline scored only 3/9. Cutting routing from eight experts to four improved prefill about 11% and still scored 3/9. But the allocation became infeasible, and the stock error grew from 65 to 106 units. The tied total hid worse answers.
 
-The follow-up tested the model's thinking mode with equal 4,096-token output budgets. Enabling that reasoning mode improved those native fixtures from 3/9 to 8/9, at higher latency. Stock reconciliation remained wrong.
+Thinking mode lets Qwen4 generate reasoning tokens before its final answer. In the native llama.cpp comparison, enabling it raised the score from 3/9 to 8/9 with the same 4,096-token output budget. The allocation answer became correct and took 13.13 seconds, up from 4.46 seconds. The closing stock count was still wrong. For requests that use thinking, time to the final answer captures the wait that the short decode rates leave out.
 
 With thinking on, plain Seal2 chose the correct allocation B, C and F. Adding DFlash2 returned D and F, omitting F's required B. The invalid selection missed all three allocation fields and dropped the score from 8/9 to 5/9. The score counts fields within these tasks, so one bad decision can cost several points.
 
