@@ -82,11 +82,15 @@ The KV cache holds the keys and values that attention reuses from earlier tokens
 
 Each profile pairs one KV format with a drafting mode. The plain baseline runs without a drafter. The chart compares decode speed, long-context GPU headroom, and reasoning in separate tests.
 
-![Short coding decode, minimum free GPU memory near 256K, and reasoning fields, respectively. Plain with FP8: 227.23 tokens/s, 560 MiB, 8/9. MTP with FP8: 336.51 tokens/s, 129 MiB, 8/9. DFlash2 with FP8: 580.25 tokens/s, 131 MiB, 8/9. DFlash2 with Seal2: 568.05 tokens/s, 1,790 MiB, 5/9. The desktop memory margin was 1,536 MiB.](/media/rebuilding-local-inference/drafting-and-kv.svg)
+![Short coding decode, minimum free GPU memory near 256K, and reasoning fields. FP8 profiles all missed the 1,536 MiB margin: plain 227.23 tokens/s, 560 MiB, 8/9; MTP 336.51 tokens/s, 129 MiB, 8/9; DFlash2 580.25 tokens/s, 131 MiB, 8/9. Seal2 profiles cleared it: plain 221.98 tokens/s, 2,609 MiB, 8/9; MTP 342.02 tokens/s, 1,576 MiB, 8/9; DFlash2 568.05 tokens/s, 1,790 MiB, 5/9.](/media/rebuilding-local-inference/drafting-and-kv.svg)
 
 Each short decode result is the median of three trials with 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. Generated code wasn't executed.
 
-At 260,839 input and 30 output tokens, the FP8 profiles retrieved all markers but stopped after one run each because they missed the desktop-memory margin. The Seal2 profiles completed three fresh/replay pairs each, taking about 20.3 to 20.5 seconds fresh. Plain Seal2 retained 2,609 MiB free. MTP with Seal2 cleared the margin by only 40 MiB. The reasoning column comes from separate checks with thinking enabled.
+At 260,839 input and 30 output tokens, the FP8 profiles retrieved all markers but stopped after one run each because they missed the desktop-memory margin. The Seal2 profiles completed three fresh/replay pairs each, taking about 20.3 to 20.5 seconds fresh. MTP with Seal2 cleared the margin by only 40 MiB. The reasoning column comes from separate checks with thinking enabled.
+
+Plain Seal2 gave up short-prompt speed and left the most room for the desktop while retaining 8/9 on the reasoning check. DFlash2 with Seal2 cleared the memory margin too, but lost three reasoning fields. That's the tradeoff when long context and answer checks matter more than peak decode.
+
+The Engram table stayed in system RAM in these tests, and the KV cache stayed on the GPU. The comparison did not use RAM or SSD for KV overflow.
 
 That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage.
 
