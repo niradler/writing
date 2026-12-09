@@ -80,20 +80,13 @@ MTP stands for multi-token prediction. It uses prediction weights that ship with
 
 The KV cache holds the keys and values that attention reuses from earlier tokens. FP8 stores those numbers as eight-bit floats. Seal2 uses two-bit codes plus metadata for older blocks and keeps recent state at higher precision. Switching DFlash2 from FP8 to Seal2 keeps the drafter and changes the cache representation. That saves GPU memory and can change the answers. See the [SealKV documentation](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/docs/sealkv.md).
 
-![MTP uses Qwen4's built-in multi-token predictor. DFlash2 uses a separate draft model. FP8 stores cache values as 8-bit floats. Seal2 encodes older cache blocks with 2-bit codes. Qwen4 uses the cached state to verify drafts.](/media/rebuilding-local-inference/drafting-and-kv.svg)
+Each profile pairs one KV format with a drafting mode. The plain baseline runs without a drafter. The chart compares decode speed, long-context GPU headroom, and reasoning in separate tests.
 
-On short coding prompts, it produced these median decode rates:
+![Short coding decode, minimum free GPU memory near 256K, and reasoning fields, respectively. Plain with FP8: 227.23 tokens/s, 560 MiB, 8/9. MTP with FP8: 336.51 tokens/s, 129 MiB, 8/9. DFlash2 with FP8: 580.25 tokens/s, 131 MiB, 8/9. DFlash2 with Seal2: 568.05 tokens/s, 1,790 MiB, 5/9. The desktop memory margin was 1,536 MiB.](/media/rebuilding-local-inference/drafting-and-kv.svg)
 
-| Drafting   | KV format | Output speed |
-| ---------- | --------- | -----------: |
-| Plain      | FP8       | 227.23 tok/s |
-| Native MTP | FP8       | 336.51 tok/s |
-| DFlash2    | FP8       | 580.25 tok/s |
-| DFlash2    | Seal2     | 568.05 tok/s |
+Each short decode result is the median of three trials with 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. Generated code wasn't executed.
 
-Each row has three trials, 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. Generated code wasn't executed, so this measures output speed rather than coding accuracy.
-
-The earlier FP8 profiles retrieved all markers near full context but missed the chosen desktop-memory margin. Seal2 completed three fresh/replay pairs per profile at 260,839 input and 30 output tokens, around 20.3 to 20.5 seconds fresh. Plain Seal2 retained 2,609 MiB free. MTP Seal2 cleared that margin by only 40 MiB. On separate reasoning checks with thinking enabled, DFlash2 plus FP8 scored 8/9 fields and DFlash2 plus Seal2 scored 5/9, so the memory saving also needed an answer check.
+At 260,839 input and 30 output tokens, the FP8 profiles retrieved all markers but stopped after one run each because they missed the desktop-memory margin. The Seal2 profiles completed three fresh/replay pairs each, taking about 20.3 to 20.5 seconds fresh. Plain Seal2 retained 2,609 MiB free. MTP with Seal2 cleared the margin by only 40 MiB. The reasoning column comes from separate checks with thinking enabled.
 
 That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage.
 

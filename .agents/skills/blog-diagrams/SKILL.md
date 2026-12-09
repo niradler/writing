@@ -11,6 +11,8 @@ Build visuals that carry real technical information and look native to Piece by 
 
 Label the actual components, data, and relationships. Skip option counts, numbered badges for independent settings, generic titles like "Two choices in one profile," and boxed recaps of nearby prose or tables. Use numbering when the order of a real process matters.
 
+When readers need to choose between benchmark profiles, show the measured tradeoffs. Label each tested combination and keep metrics from different workloads distinct.
+
 | When the post explains...                                         | Use                                        | Example                                                                                                 |
 | ----------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | Every published post's hero / social card (mandatory)             | **16:9 Raster Cover** (`cover.jpg`/`.png`) | Explanatory diagram (e.g. `harness-engineering/cover.jpg`), literal scene, metaphor, or hero data chart |
