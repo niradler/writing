@@ -1,134 +1,68 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 440 750"
+  viewBox="0 0 440 256"
   role="img"
   aria-labelledby="title desc"
   font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
 >
-  <title id="title">
-    MTP and DFlash2 draft tokens. FP8 and Seal2 store attention state.
-  </title>
+  <title id="title">Draft proposals and the attention cache during verification</title>
   <desc id="desc">
-    Native MTP uses the model's built-in prediction module. DFlash2 uses a separate
-    smaller draft model. Qwen4 verifies their token proposals before accepting output.
-    Independently, the KV cache stores earlier attention state as FP8 eight-bit floats
-    or Seal2 compressed blocks. The three combinations are MTP with FP8, DFlash2 with
-    FP8, and DFlash2 with Seal2. Verification checks token proposals, not factual
-    correctness.
+    MTP or DFlash2 sends token proposals to Qwen4. Qwen4 reads earlier attention state
+    from an FP8 or Seal2 KV cache and checks the proposals before continuing generation.
   </desc>
   <defs>
     <marker
-      id="arrow"
+      id="mint"
       viewBox="0 0 10 10"
       refX="9"
       refY="5"
       markerWidth="7"
       markerHeight="7"
-      orient="auto-start-reverse"
+      orient="auto"
     >
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14B88A" />
+      <path d="M0 0 10 5 0 10Z" fill="#14B88A" />
+    </marker>
+    <marker
+      id="blue"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto"
+    >
+      <path d="M0 0 10 5 0 10Z" fill="#5AA9E6" />
     </marker>
   </defs>
-  <rect width="440" height="750" rx="16" fill="#0E1412" />
-  <text x="28" y="38" font-size="21" font-weight="600" fill="#DCE7E2">
-    Two choices in one profile
-  </text>
-  <text x="28" y="65" font-size="15" fill="#8FA39B">
-    Drafting tokens + storing attention state
-  </text>
-
-  <rect
-    x="24"
-    y="88"
-    width="392"
-    height="140"
-    rx="12"
-    fill="#16201C"
-    stroke="#3A4A44"
-  />
-  <text x="42" y="116" font-size="18" font-weight="600" fill="#14B88A">
-    1. Choose a drafter
-  </text>
-  <text x="42" y="150" font-size="18" font-weight="600" fill="#DCE7E2">MTP</text>
-  <text x="124" y="150" font-size="16" fill="#DCE7E2">Built-in prediction module</text>
-  <line x1="42" x2="398" y1="168" y2="168" stroke="#3A4A44" />
-  <text x="42" y="198" font-size="18" font-weight="600" fill="#DCE7E2">DFlash2</text>
-  <text x="124" y="198" font-size="16" fill="#DCE7E2">Separate small draft model</text>
-
-  <path d="M220 228 V255" stroke="#14B88A" stroke-width="2" marker-end="url(#arrow)" />
-  <rect
-    x="64"
-    y="264"
-    width="312"
-    height="62"
-    rx="10"
-    fill="#0F3D31"
-    stroke="#14B88A"
-  />
-  <text
-    x="220"
-    y="290"
-    text-anchor="middle"
-    font-size="19"
-    font-weight="600"
-    fill="#DCE7E2"
-  >
-    Qwen4 verifies proposals
-  </text>
-  <text x="220" y="313" text-anchor="middle" font-size="15" fill="#DCE7E2">
-    Accept tokens or reject and continue
-  </text>
-  <path d="M220 326 V351" stroke="#14B88A" stroke-width="2" marker-end="url(#arrow)" />
-  <text
-    x="220"
-    y="379"
-    text-anchor="middle"
-    font-size="18"
-    font-weight="600"
-    fill="#DCE7E2"
-  >
-    Accepted tokens become output
-  </text>
-  <text x="220" y="404" text-anchor="middle" font-size="14" fill="#8FA39B">
-    Token verification is not a fact check.
-  </text>
-
-  <rect
-    x="24"
-    y="430"
-    width="392"
-    height="154"
-    rx="12"
-    fill="#16201C"
-    stroke="#3A4A44"
-  />
-  <text x="42" y="459" font-size="18" font-weight="600" fill="#5AA9E6">
-    2. Choose KV storage
-  </text>
-  <text x="42" y="483" font-size="15" fill="#8FA39B">
-    Earlier attention state used by the model
-  </text>
-  <text x="42" y="515" font-size="18" font-weight="600" fill="#DCE7E2">FP8 KV</text>
-  <text x="171" y="515" font-size="16" fill="#DCE7E2">8-bit floating-point values</text>
-  <text x="42" y="544" font-size="18" font-weight="600" fill="#DCE7E2">Seal2 KV</text>
-  <text x="171" y="544" font-size="16" fill="#DCE7E2">2-bit coded older blocks*</text>
-  <text x="42" y="570" font-size="12.5" fill="#8FA39B">
-    *Plus metadata and higher-precision recent state.
-  </text>
-
-  <text x="28" y="617" font-size="17" font-weight="600" fill="#DCE7E2">
-    Combine the choices:
-  </text>
-  <rect
-    x="24"
-    y="633"
-    width="392"
-    height="88"
-    rx="12"
-    fill="#121A17"
-    stroke="#3A4A44"
-  />
-  <text x="42" y="659" font-size="16" fill="#DCE7E2">MTP + FP8 KV</text>
-  <text x="42" y="684" font-size="16" fill="#DCE7E2">DFlash2 + FP8 KV</text>
-  <text x="42" y="709" font-size="16" fill="#DCE7E2">DFlash2 + Seal2 KV</text>
+  <rect width="440" height="256" rx="16" fill="#0E1412" />
+  <g text-anchor="middle">
+    <text x="106" y="43" font-size="19" font-weight="600" fill="#DCE7E2">
+      MTP or DFlash2
+    </text>
+    <text x="106" y="68" font-size="15" fill="#8FA39B">Token proposals</text>
+    <text x="334" y="43" font-size="19" font-weight="600" fill="#DCE7E2">
+      FP8 or Seal2 KV
+    </text>
+    <text x="334" y="68" font-size="15" fill="#8FA39B">Earlier attention state</text>
+    <path
+      d="M106 82 V110 Q106 127 123 127 H178"
+      fill="none"
+      stroke="#14B88A"
+      stroke-width="2"
+      marker-end="url(#mint)"
+    />
+    <path
+      d="M334 82 V110 Q334 127 317 127 H262"
+      fill="none"
+      stroke="#5AA9E6"
+      stroke-width="2"
+      marker-end="url(#blue)"
+    />
+    <text x="220" y="134" font-size="19" font-weight="600" fill="#DCE7E2">Qwen4</text>
+    <text x="220" y="159" font-size="15" fill="#8FA39B">Checks the proposals</text>
+    <path d="M220 173 V201" stroke="#14B88A" stroke-width="2" marker-end="url(#mint)" />
+    <text x="220" y="230" font-size="18" font-weight="600" fill="#DCE7E2">
+      Generation continues
+    </text>
+  </g>
 </svg>

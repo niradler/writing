@@ -25,6 +25,8 @@ Decide the mode before writing.
 
 ## Voice and Prose Rules
 
+- **Research links and privacy**: Link readers to the public benchmark repository using ordinary Markdown links. Keep supporting notes, raw receipts, and workstation setup exports out of the site's public media. Include only hardware and test conditions that change how readers interpret a result.
+
 - **Register**: plain, direct senior-engineer voice. First person `I` for hands-on experiments and opinions, `we` for team work. Take a clear position where evidence supports it; state uncertainty plainly where evidence is thin.
 - **Punctuation**: zero em dashes (`—` or `--`) in prose and titles. Zero semicolons (`;`) in prose. Use periods, commas, colons, or parentheses instead. Use straight ASCII quotes (`"` `'`).
 - **Paragraphs and rhythm**: one idea per paragraph, usually 1-4 sentences. Mix short sentences (<10 words) with longer ones. Each paragraph must depend on the previous one.

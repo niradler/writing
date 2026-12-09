@@ -48,7 +48,7 @@ The December 8 follow-up tested larger microbatches, the chunks of input process
 
 These use the same 261,632/64 native workload, Q4 KV, 256 MiB expert cache and speculation off. Fresh latency fell 24.5%, while decode and replay slowed. Both scored 8/9 on reasoning with thinking enabled and passed the memory floors. Larger chunks helped long fresh inputs at a cost to other request types.
 
-An earlier [Strata](https://github.com/Niko1221/Strata) comparison completed a 260,835-input/30-output retrieval in 37.10 seconds against 141.64 seconds for the then-untuned Studio profile. Both recovered the codes across two runs. That dated whole-configuration comparison is preserved in the <a href="/media/rebuilding-local-inference/evidence.md" download>original evidence</a>, rather than treated as a ranking of today's tuned engines.
+In an earlier 260,835-input/30-output retrieval test, Strata took 37.10 seconds and the then-untuned Studio profile took 141.64 seconds. Both recovered the codes across two runs.
 
 ## Compare vision and text under the same workload
 
@@ -62,7 +62,7 @@ The December 9 comparison held the Qwen4 weights, source vision projector and 12
 
 These are practical profile comparisons with different KV implementations. The allocated 128K capacity doesn't make them full-context generation rates. Sampled free GPU memory reached a minimum of 394 MiB for Ollama versus 3,859 MiB for Seppia.
 
-Both engines passed two mock tool calls and the image fixture, and both scored 8/9 reasoning fields with thinking on. Seppia's default quantized vision path failed the image fixture, while its BF16 vision path passed. Precision choices need image checks as well as text checks. The <a href="/media/rebuilding-local-inference/update-2026-12-09.md" download>comparison evidence</a> records the conditions.
+Both engines passed two mock tool calls and the image fixture, and both scored 8/9 reasoning fields with thinking on. Seppia's default quantized vision path failed the image fixture, while its BF16 vision path passed. Precision choices need image checks as well as text checks.
 
 ## Moving data can cost more than the saved memory
 
@@ -80,7 +80,7 @@ Speculative decoding proposes several future tokens, then asks the main model to
 
 The KV format is a separate choice about storing earlier attention calculations. FP8 KV uses eight-bit floating-point values. [Seal2](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/docs/sealkv.md) compresses older KV blocks with two-bit codes plus metadata, while keeping recent state at higher precision. It saves cache memory and changes its numerical representation.
 
-![MTP uses a built-in prediction module and DFlash2 a separate drafter. Qwen4 verifies their token proposals. Independently, FP8 and Seal2 determine how attention state is stored, producing combinations such as DFlash2 plus FP8 KV or DFlash2 plus Seal2 KV.](/media/rebuilding-local-inference/drafting-and-kv.svg)
+![MTP and DFlash2 send token proposals to Qwen4 for verification. Qwen4 reads attention state from a KV cache stored as FP8 or Seal2.](/media/rebuilding-local-inference/drafting-and-kv.svg)
 
 On short coding prompts, it produced these median decode rates:
 
@@ -95,11 +95,11 @@ Each row has three trials, 54 to 71 input tokens and exactly 512 output tokens, 
 
 The earlier FP8 profiles retrieved all markers near full context but missed the chosen desktop-memory margin. Seal2 completed three fresh/replay pairs per profile at 260,839 input and 30 output tokens, around 20.3 to 20.5 seconds fresh. Plain Seal2 retained 2,609 MiB free. MTP Seal2 cleared that margin by only 40 MiB. On separate reasoning checks with thinking enabled, DFlash2 plus FP8 scored 8/9 fields and DFlash2 plus Seal2 scored 5/9, so the memory saving also needed an answer check.
 
-That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>Seppia evidence</a> separates short decode, full retrieval, replay and resource failures.
+That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage.
 
 ## Faster output still needed answer checks
 
-Finding planted codes checks retrieval. I used three additional tasks to screen reasoning: a dependency schedule, a constrained allocation and stock reconciliation. They grade nine fields, with <a href="/media/rebuilding-local-inference/quality-fixtures.json" download>exact prompts and an independently computed answer key</a>.
+Finding planted codes checks retrieval. I graded nine fields across three additional reasoning tasks covering a dependency schedule, a constrained allocation and stock reconciliation.
 
 The December 7 thinking-off baseline scored only 3/9. Cutting routing from eight experts to four improved prefill about 11% and still scored 3/9. But the allocation became infeasible, and the stock error grew from 65 to 106 units. The tied total hid worse answers.
 
@@ -117,8 +117,6 @@ Seppia's DFlash2 plus Seal2 exposed another regression. With thinking on, plain 
 | Images and tool calls            | Projector precision and actual image/tool fixtures, alongside text speed. |
 | Context near the memory budget   | KV format and peak free memory during the full request, not just loading. |
 
-The 200-211 tok/s vision-capable comparison and the 580 tok/s text-only DFlash2 result describe different workloads and profiles. Thinking-on reasoning checks are also separate from thinking-off speed tests. Choose the comparison that matches your requests before choosing an engine.
-
 ## Recent expert use beat fixed popularity
 
 I captured six short requests and replayed 39 aligned layers offline. Three requests supplied training profiles, and three were held out. At a cache capacity of 30% of each layer's expert weights, the fixed popular set covered 47.7% of requested expert bytes. LRU, which evicts the least recently used entry, covered 85.6%.
@@ -129,4 +127,4 @@ The oracle in the chart can read future accesses in the saved trace. It is an id
 
 Predicting the next layer was weaker: a learned table guessed 18.8% of selected experts against 11.4% for fixed popularity. Most required experts were still missing.
 
-The trace result gives a concrete candidate for a live engine test: retain recently used experts instead of a frozen popular set, then measure transfer time and check the answers. The [benchmark project](https://github.com/niradler/local-infernace-benchmarks), <a href="/media/rebuilding-local-inference/evidence.md" download>original research ledger</a> and <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>December 8 results</a> contain the experiments behind this article.
+The next live test would compare recency with fixed popularity by measuring time spent transferring weights and checking the answers. The benchmark code is in the [benchmark repository](https://github.com/niradler/local-infernace-benchmarks).
