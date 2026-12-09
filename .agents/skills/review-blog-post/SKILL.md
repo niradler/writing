@@ -72,6 +72,8 @@ Inspect the post across four lenses. Consult [references/slop-catalog.md](refere
 
 ### Lens 4: Visuals and Blog Compliance
 
+- **Reader value and disclosures**: Flag counted-choice headings, decorative numbering, and boxes that repeat nearby text or tables. Check public media as well as Markdown for workstation details. Benchmark evidence should link to its public repository with ordinary Markdown links.
+
 - **Cover image gate (P0 blocker)**: confirm frontmatter defines both `cover` (pointing to an existing local raster image under `site/public/media/<slug>/`, 16:9 PNG/JPG) and specific `coverAlt`. Visually inspect the cover: flag generic sci-fi/decorative filler unrelated to the thesis, images that fail at thumbnail size, garbled icons, or spelling errors in diagram labels. **Never approve or merge a post PR without a verified cover image.**
 - **Visual opportunities**: flag dense multi-step flows, architectures, or numeric comparisons that would be much clearer as an SVG diagram (see `blog-diagrams`) or data chart.
 - **SVG hygiene** (if SVGs exist): check `role="img"`, `<title>`, `prefers-reduced-motion: reduce`, valid `<defs>` marker references, monotonic SMIL `keyTimes` within `[0, 1]`, and legible contrast.

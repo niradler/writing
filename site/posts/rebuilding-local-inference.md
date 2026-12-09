@@ -21,7 +21,7 @@ I tested Qwen4 with nearly 256K tokens of input on a 24 GiB RTX 4090. Expert cac
 
 The initial stress target was capacity for one 262,144-token conversation, while reserving 1,536 MiB of free GPU memory for the desktop. That was a chosen margin, not a universal minimum. A token is a unit of text. The tests filled nearly all that capacity rather than checking only whether the model loaded.
 
-Three things compete with the desktop for GPU memory: model weights, conversation state, and temporary calculation buffers. The conversation state is called the KV cache. It retains earlier attention calculations so the model can continue without rebuilding everything.
+Model weights, the KV cache and temporary work buffers all compete with the desktop for GPU memory. The KV cache stores attention keys and values from earlier tokens so the model can reuse them.
 
 Moving data into RAM or storage saves GPU space, but introduces waiting. Processing the input is **prefill**. Generating the answer is **decode**. I measured both, plus total request time and an identical replay that could reuse the earlier prompt state.
 
@@ -48,7 +48,7 @@ The December 8 follow-up tested larger microbatches, the chunks of input process
 
 These use the same 261,632/64 native workload, Q4 KV, 256 MiB expert cache and speculation off. Fresh latency fell 24.5%, while decode and replay slowed. Both scored 8/9 on reasoning with thinking enabled and passed the memory floors. Larger chunks helped long fresh inputs at a cost to other request types.
 
-An earlier [Strata](https://github.com/Niko1221/Strata) comparison completed a 260,835-input/30-output retrieval in 37.10 seconds against 141.64 seconds for the then-untuned Studio profile. Both recovered the codes across two runs. That dated whole-configuration comparison is preserved in the <a href="/media/rebuilding-local-inference/evidence.md" download>original evidence</a>, rather than treated as a ranking of today's tuned engines.
+In an earlier 260,835-input/30-output retrieval test, Strata took 37.10 seconds and the then-untuned Studio profile took 141.64 seconds. Both recovered the codes across two runs.
 
 ## Compare vision and text under the same workload
 
@@ -62,7 +62,7 @@ The December 9 comparison held the Qwen4 weights, source vision projector and 12
 
 These are practical profile comparisons with different KV implementations. The allocated 128K capacity doesn't make them full-context generation rates. Sampled free GPU memory reached a minimum of 394 MiB for Ollama versus 3,859 MiB for Seppia.
 
-Both engines passed two mock tool calls and the image fixture, and both scored 8/9 reasoning fields with thinking on. Seppia's default quantized vision path failed the image fixture, while its BF16 vision path passed. Precision choices need image checks as well as text checks. The <a href="/media/rebuilding-local-inference/update-2026-12-09.md" download>comparison evidence</a> records the conditions.
+Both engines passed two mock tool calls and the image fixture, and both scored 8/9 reasoning fields with thinking on. Seppia's default quantized vision path failed the image fixture, while its BF16 vision path passed. Precision choices need image checks as well as text checks.
 
 ## Moving data can cost more than the saved memory
 
@@ -76,36 +76,33 @@ Windows also needs room against its commit limit, the memory it has promised to 
 
 I tested [Seppia](https://github.com/sfumato-ai/seppia) v0.6.3 on Windows with the same source GGUFs. It uses a different execution and precision policy, so shared weight files don't imply identical calculations.
 
-Speculative decoding proposes several future tokens, then asks the main model to verify them. In [Seppia's Qwen4 implementation](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/README.md), native MTP (multi-token prediction) uses the prediction module supplied with Qwen4. DFlash2 uses a separate smaller model to draft token blocks. Both depend on how many proposals the main model accepts.
+MTP stands for multi-token prediction. It uses prediction weights that ship with Qwen4, so there's no separate drafter checkpoint to load. DFlash2 loads a smaller model trained to propose a block of tokens in parallel. Qwen4 can emit several tokens in one verification pass when it accepts the draft. See the [Seppia implementation notes](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/README.md).
 
-The KV format is a separate choice about storing earlier attention calculations. FP8 KV uses eight-bit floating-point values. [Seal2](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/docs/sealkv.md) compresses older KV blocks with two-bit codes plus metadata, while keeping recent state at higher precision. It saves cache memory and changes its numerical representation.
+FP8 stores KV values as eight-bit floats. Seal2 uses two-bit codes plus metadata for older blocks and keeps recent state at higher precision. Comparing DFlash2 with each format holds the drafter fixed and shows the memory and answer differences between the cache formats. See the [SealKV documentation](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/docs/sealkv.md).
 
-![MTP uses a built-in prediction module and DFlash2 a separate drafter. Qwen4 verifies their token proposals. Independently, FP8 and Seal2 determine how attention state is stored, producing combinations such as DFlash2 plus FP8 KV or DFlash2 plus Seal2 KV.](/media/rebuilding-local-inference/drafting-and-kv.svg)
+Each profile pairs one KV format with a drafting mode. The plain baseline runs without a drafter. The chart compares decode speed, long-context GPU headroom, and reasoning in separate tests.
 
-On short coding prompts, it produced these median decode rates:
+![Short coding decode, minimum free GPU memory near 256K, and reasoning fields. FP8 profiles all missed the 1,536 MiB margin: plain 227.23 tokens/s, 560 MiB, 8/9; MTP 336.51 tokens/s, 129 MiB, 8/9; DFlash2 580.25 tokens/s, 131 MiB, 8/9. Seal2 profiles cleared it: plain 221.98 tokens/s, 2,609 MiB, 8/9; MTP 342.02 tokens/s, 1,576 MiB, 8/9; DFlash2 568.05 tokens/s, 1,790 MiB, 5/9.](/media/rebuilding-local-inference/drafting-and-kv.svg)
 
-| Drafting   | KV format | Output speed |
-| ---------- | --------- | -----------: |
-| Plain      | FP8       | 227.23 tok/s |
-| Native MTP | FP8       | 336.51 tok/s |
-| DFlash2    | FP8       | 580.25 tok/s |
-| DFlash2    | Seal2     | 568.05 tok/s |
+Each decode result is the median of three short coding prompts with 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. The generated code was left unexecuted.
 
-Each row has three trials, 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. Generated code wasn't executed, so this measures output speed rather than coding accuracy.
+At 260,839 input and 30 output tokens, the FP8 profiles retrieved all markers but stopped after one run each because they missed the desktop-memory margin. The Seal2 profiles completed three fresh/replay pairs each, taking about 20.3 to 20.5 seconds fresh. MTP with Seal2 cleared the margin by only 40 MiB. The reasoning column comes from separate checks with thinking enabled.
 
-The earlier FP8 profiles retrieved all markers near full context but missed the chosen desktop-memory margin. Seal2 completed three fresh/replay pairs per profile at 260,839 input and 30 output tokens, around 20.3 to 20.5 seconds fresh. Plain Seal2 retained 2,609 MiB free. MTP Seal2 cleared that margin by only 40 MiB. On separate reasoning checks with thinking enabled, DFlash2 plus FP8 scored 8/9 fields and DFlash2 plus Seal2 scored 5/9, so the memory saving also needed an answer check.
+Plain Seal2 gave up short-prompt speed and left the most room for the desktop while retaining 8/9 on the reasoning check. DFlash2 with Seal2 cleared the memory margin too, but lost three reasoning fields. That's the tradeoff when long context and answer checks matter more than peak decode.
 
-That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage. The <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>Seppia evidence</a> separates short decode, full retrieval, replay and resource failures.
+The Engram table stayed in system RAM and the KV cache stayed on the GPU throughout these tests.
+
+That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage.
 
 ## Faster output still needed answer checks
 
-Finding planted codes checks retrieval. I used three additional tasks to screen reasoning: a dependency schedule, a constrained allocation and stock reconciliation. They grade nine fields, with <a href="/media/rebuilding-local-inference/quality-fixtures.json" download>exact prompts and an independently computed answer key</a>.
+Finding planted codes checks retrieval. The reasoning check graded nine answer fields across three synthetic tasks. Scheduling counted the task start times as one field and the project finish as another. Allocation checked the chosen items, total cost and total value. Inventory checked units released, closing stock, full boxes and leftover units.
 
 The December 7 thinking-off baseline scored only 3/9. Cutting routing from eight experts to four improved prefill about 11% and still scored 3/9. But the allocation became infeasible, and the stock error grew from 65 to 106 units. The tied total hid worse answers.
 
-The follow-up tested the model's thinking mode with equal 4,096-token output budgets. Enabling that reasoning mode improved those native fixtures from 3/9 to 8/9, at higher latency. Stock reconciliation remained wrong.
+Thinking mode lets Qwen4 generate reasoning tokens before its final answer. In the native llama.cpp comparison, enabling it raised the score from 3/9 to 8/9 with the same 4,096-token output budget. The allocation answer became correct and took 13.13 seconds, up from 4.46 seconds. The closing stock count was still wrong. For requests that use thinking, time to the final answer captures the wait that the short decode rates leave out.
 
-Seppia's DFlash2 plus Seal2 exposed another regression. With thinking on, plain Seal2 chose the correct allocation B,C,F. DFlash2 changed it to D,F, omitting F's required B. The score fell from 8/9 to 5/9. That combination lost a correct allocation despite its fast short-request generation.
+With thinking on, plain Seal2 chose the correct allocation B, C and F. Adding DFlash2 returned D and F, omitting F's required B. The invalid selection missed all three allocation fields and dropped the score from 8/9 to 5/9. The score counts fields within these tasks, so one bad decision can cost several points.
 
 ## Choose by the work the engine needs to do
 
@@ -115,9 +112,7 @@ Seppia's DFlash2 plus Seal2 exposed another regression. With thinking on, plain 
 | Follow-ups sharing a long prefix | Cached replay and time to first output.                                   |
 | Short text or code output        | Decode with plain, MTP and DFlash2 profiles, then grade the answers.      |
 | Images and tool calls            | Projector precision and actual image/tool fixtures, alongside text speed. |
-| Context near the memory budget   | KV format and peak free memory during the full request, not just loading. |
-
-The 200-211 tok/s vision-capable comparison and the 580 tok/s text-only DFlash2 result describe different workloads and profiles. Thinking-on reasoning checks are also separate from thinking-off speed tests. Choose the comparison that matches your requests before choosing an engine.
+| Context near the memory budget   | KV format and the lowest free GPU memory during the request.              |
 
 ## Recent expert use beat fixed popularity
 
@@ -129,4 +124,4 @@ The oracle in the chart can read future accesses in the saved trace. It is an id
 
 Predicting the next layer was weaker: a learned table guessed 18.8% of selected experts against 11.4% for fixed popularity. Most required experts were still missing.
 
-The trace result gives a concrete candidate for a live engine test: retain recently used experts instead of a frozen popular set, then measure transfer time and check the answers. The [benchmark project](https://github.com/niradler/local-infernace-benchmarks), <a href="/media/rebuilding-local-inference/evidence.md" download>original research ledger</a> and <a href="/media/rebuilding-local-inference/update-2026-12-08.md" download>December 8 results</a> contain the experiments behind this article.
+The next live test would compare recency with fixed popularity by measuring time spent transferring weights and checking the answers. The benchmark code is in the [benchmark repository](https://github.com/niradler/local-infernace-benchmarks).
