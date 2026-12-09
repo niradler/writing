@@ -76,11 +76,11 @@ Windows also needs room against its commit limit, the memory it has promised to 
 
 I tested [Seppia](https://github.com/sfumato-ai/seppia) v0.6.3 on Windows with the same source GGUFs. It uses a different execution and precision policy, so shared weight files don't imply identical calculations.
 
-Speculative decoding proposes several future tokens, then asks the main model to verify them. In [Seppia's Qwen4 implementation](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/README.md), native MTP (multi-token prediction) uses the prediction module supplied with Qwen4. DFlash2 uses a separate smaller model to draft token blocks. Both depend on how many proposals the main model accepts.
+MTP stands for multi-token prediction. It uses prediction weights that ship with Qwen4, so there's no separate drafter checkpoint to load. DFlash2 loads a smaller model trained to propose a block of tokens in parallel. Qwen4 can emit several tokens in one verification pass when it accepts the draft. See the [Seppia implementation notes](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/README.md).
 
-The KV format is a separate choice about storing earlier attention calculations. FP8 KV uses eight-bit floating-point values. [Seal2](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/docs/sealkv.md) compresses older KV blocks with two-bit codes plus metadata, while keeping recent state at higher precision. It saves cache memory and changes its numerical representation.
+The KV cache holds the keys and values that attention reuses from earlier tokens. FP8 stores those numbers as eight-bit floats. Seal2 uses two-bit codes plus metadata for older blocks and keeps recent state at higher precision. Switching DFlash2 from FP8 to Seal2 keeps the drafter and changes the cache representation. That saves GPU memory and can change the answers. See the [SealKV documentation](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/docs/sealkv.md).
 
-![MTP and DFlash2 send token proposals to Qwen4 for verification. Qwen4 reads attention state from a KV cache stored as FP8 or Seal2.](/media/rebuilding-local-inference/drafting-and-kv.svg)
+![MTP uses Qwen4's built-in multi-token predictor. DFlash2 uses a separate draft model. FP8 stores cache values as 8-bit floats. Seal2 encodes older cache blocks with 2-bit codes. Qwen4 uses the cached state to verify drafts.](/media/rebuilding-local-inference/drafting-and-kv.svg)
 
 On short coding prompts, it produced these median decode rates:
 

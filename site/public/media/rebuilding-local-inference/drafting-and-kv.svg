@@ -1,14 +1,15 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 440 256"
+  viewBox="0 0 440 302"
   role="img"
   aria-labelledby="title desc"
   font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif"
 >
   <title id="title">Draft proposals and the attention cache during verification</title>
   <desc id="desc">
-    MTP or DFlash2 sends token proposals to Qwen4. Qwen4 reads earlier attention state
-    from an FP8 or Seal2 KV cache and checks the proposals before continuing generation.
+    MTP uses Qwen4's built-in predictor. DFlash2 uses a separate draft model. FP8 stores
+    attention state as 8-bit floats. Seal2 compresses older blocks with 2-bit codes.
+    Qwen4 uses the stored state to verify token proposals.
   </desc>
   <defs>
     <marker
@@ -34,35 +35,39 @@
       <path d="M0 0 10 5 0 10Z" fill="#5AA9E6" />
     </marker>
   </defs>
-  <rect width="440" height="256" rx="16" fill="#0E1412" />
+  <rect width="440" height="302" rx="16" fill="#0E1412" />
   <g text-anchor="middle">
-    <text x="106" y="43" font-size="19" font-weight="600" fill="#DCE7E2">
-      MTP or DFlash2
+    <text x="106" y="38" font-size="17" font-weight="600" fill="#14B88A">
+      Token drafts
     </text>
-    <text x="106" y="68" font-size="15" fill="#8FA39B">Token proposals</text>
-    <text x="334" y="43" font-size="19" font-weight="600" fill="#DCE7E2">
-      FP8 or Seal2 KV
+    <text x="334" y="38" font-size="17" font-weight="600" fill="#5AA9E6">KV cache</text>
+    <text x="106" y="78" font-size="20" font-weight="600" fill="#DCE7E2">MTP</text>
+    <text x="106" y="102" font-size="16" fill="#DCE7E2">Built-in predictor</text>
+    <text x="334" y="78" font-size="20" font-weight="600" fill="#DCE7E2">FP8</text>
+    <text x="334" y="102" font-size="16" fill="#DCE7E2">8-bit floating point</text>
+    <text x="106" y="146" font-size="20" font-weight="600" fill="#DCE7E2">DFlash2</text>
+    <text x="106" y="170" font-size="16" fill="#DCE7E2">Separate draft model</text>
+    <text x="334" y="146" font-size="20" font-weight="600" fill="#DCE7E2">Seal2</text>
+    <text x="334" y="170" font-size="16" fill="#DCE7E2">
+      2-bit codes for older blocks
     </text>
-    <text x="334" y="68" font-size="15" fill="#8FA39B">Earlier attention state</text>
     <path
-      d="M106 82 V110 Q106 127 123 127 H178"
+      d="M106 188 V231 Q106 248 123 248 H178"
       fill="none"
       stroke="#14B88A"
       stroke-width="2"
       marker-end="url(#mint)"
     />
     <path
-      d="M334 82 V110 Q334 127 317 127 H262"
+      d="M334 188 V231 Q334 248 317 248 H262"
       fill="none"
       stroke="#5AA9E6"
       stroke-width="2"
       marker-end="url(#blue)"
     />
-    <text x="220" y="134" font-size="19" font-weight="600" fill="#DCE7E2">Qwen4</text>
-    <text x="220" y="159" font-size="15" fill="#8FA39B">Checks the proposals</text>
-    <path d="M220 173 V201" stroke="#14B88A" stroke-width="2" marker-end="url(#mint)" />
-    <text x="220" y="230" font-size="18" font-weight="600" fill="#DCE7E2">
-      Generation continues
+    <text x="220" y="255" font-size="19" font-weight="600" fill="#DCE7E2">Qwen4</text>
+    <text x="220" y="280" font-size="16" fill="#DCE7E2">
+      Verifies the draft using the cached state
     </text>
   </g>
 </svg>
