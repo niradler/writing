@@ -96,13 +96,13 @@ That retrieval workload differs from Studio's forced 261,632/64 test, so their t
 
 ## Faster output still needed answer checks
 
-Finding planted codes checks retrieval. I graded nine fields across three additional reasoning tasks covering a dependency schedule, a constrained allocation and stock reconciliation.
+Finding planted codes checks retrieval. The reasoning check graded nine answer fields across three synthetic tasks. Scheduling counted the task start times as one field and the project finish as another. Allocation checked the chosen items, total cost and total value. Inventory checked units released, closing stock, full boxes and leftover units.
 
 The December 7 thinking-off baseline scored only 3/9. Cutting routing from eight experts to four improved prefill about 11% and still scored 3/9. But the allocation became infeasible, and the stock error grew from 65 to 106 units. The tied total hid worse answers.
 
 The follow-up tested the model's thinking mode with equal 4,096-token output budgets. Enabling that reasoning mode improved those native fixtures from 3/9 to 8/9, at higher latency. Stock reconciliation remained wrong.
 
-Seppia's DFlash2 plus Seal2 exposed another regression. With thinking on, plain Seal2 chose the correct allocation B,C,F. DFlash2 changed it to D,F, omitting F's required B. The score fell from 8/9 to 5/9. That combination lost a correct allocation despite its fast short-request generation.
+With thinking on, plain Seal2 chose the correct allocation B, C and F. Adding DFlash2 returned D and F, omitting F's required B. The invalid selection missed all three allocation fields and dropped the score from 8/9 to 5/9. The score counts fields within these tasks, so one bad decision can cost several points.
 
 ## Choose by the work the engine needs to do
 
