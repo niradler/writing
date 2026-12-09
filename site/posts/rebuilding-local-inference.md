@@ -21,7 +21,7 @@ I tested Qwen4 with nearly 256K tokens of input on a 24 GiB RTX 4090. Expert cac
 
 The initial stress target was capacity for one 262,144-token conversation, while reserving 1,536 MiB of free GPU memory for the desktop. That was a chosen margin, not a universal minimum. A token is a unit of text. The tests filled nearly all that capacity rather than checking only whether the model loaded.
 
-Three things compete with the desktop for GPU memory: model weights, conversation state, and temporary calculation buffers. The conversation state is called the KV cache. It retains earlier attention calculations so the model can continue without rebuilding everything.
+Model weights, the KV cache and temporary work buffers all compete with the desktop for GPU memory. The KV cache stores attention keys and values from earlier tokens so the model can reuse them.
 
 Moving data into RAM or storage saves GPU space, but introduces waiting. Processing the input is **prefill**. Generating the answer is **decode**. I measured both, plus total request time and an identical replay that could reuse the earlier prompt state.
 
@@ -78,19 +78,19 @@ I tested [Seppia](https://github.com/sfumato-ai/seppia) v0.6.3 on Windows with t
 
 MTP stands for multi-token prediction. It uses prediction weights that ship with Qwen4, so there's no separate drafter checkpoint to load. DFlash2 loads a smaller model trained to propose a block of tokens in parallel. Qwen4 can emit several tokens in one verification pass when it accepts the draft. See the [Seppia implementation notes](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/README.md).
 
-The KV cache holds the keys and values that attention reuses from earlier tokens. FP8 stores those numbers as eight-bit floats. Seal2 uses two-bit codes plus metadata for older blocks and keeps recent state at higher precision. Switching DFlash2 from FP8 to Seal2 keeps the drafter and changes the cache representation. That saves GPU memory and can change the answers. See the [SealKV documentation](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/docs/sealkv.md).
+FP8 stores KV values as eight-bit floats. Seal2 uses two-bit codes plus metadata for older blocks and keeps recent state at higher precision. Comparing DFlash2 with each format holds the drafter fixed and shows the memory and answer differences between the cache formats. See the [SealKV documentation](https://github.com/sfumato-ai/seppia/blob/d42194aed7479cf794520764b5d1d5e0fd26c704/docs/sealkv.md).
 
 Each profile pairs one KV format with a drafting mode. The plain baseline runs without a drafter. The chart compares decode speed, long-context GPU headroom, and reasoning in separate tests.
 
 ![Short coding decode, minimum free GPU memory near 256K, and reasoning fields. FP8 profiles all missed the 1,536 MiB margin: plain 227.23 tokens/s, 560 MiB, 8/9; MTP 336.51 tokens/s, 129 MiB, 8/9; DFlash2 580.25 tokens/s, 131 MiB, 8/9. Seal2 profiles cleared it: plain 221.98 tokens/s, 2,609 MiB, 8/9; MTP 342.02 tokens/s, 1,576 MiB, 8/9; DFlash2 568.05 tokens/s, 1,790 MiB, 5/9.](/media/rebuilding-local-inference/drafting-and-kv.svg)
 
-Each short decode result is the median of three trials with 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. Generated code wasn't executed.
+Each decode result is the median of three short coding prompts with 54 to 71 input tokens and exactly 512 output tokens, one request at a time, thinking off. Decode timing starts after the first output. The generated code was left unexecuted.
 
 At 260,839 input and 30 output tokens, the FP8 profiles retrieved all markers but stopped after one run each because they missed the desktop-memory margin. The Seal2 profiles completed three fresh/replay pairs each, taking about 20.3 to 20.5 seconds fresh. MTP with Seal2 cleared the margin by only 40 MiB. The reasoning column comes from separate checks with thinking enabled.
 
 Plain Seal2 gave up short-prompt speed and left the most room for the desktop while retaining 8/9 on the reasoning check. DFlash2 with Seal2 cleared the memory margin too, but lost three reasoning fields. That's the tradeoff when long context and answer checks matter more than peak decode.
 
-The Engram table stayed in system RAM in these tests, and the KV cache stayed on the GPU. The comparison did not use RAM or SSD for KV overflow.
+The Engram table stayed in system RAM and the KV cache stayed on the GPU throughout these tests.
 
 That retrieval workload differs from Studio's forced 261,632/64 test, so their timings don't support a direct speedup percentage.
 
@@ -112,7 +112,7 @@ With thinking on, plain Seal2 chose the correct allocation B, C and F. Adding DF
 | Follow-ups sharing a long prefix | Cached replay and time to first output.                                   |
 | Short text or code output        | Decode with plain, MTP and DFlash2 profiles, then grade the answers.      |
 | Images and tool calls            | Projector precision and actual image/tool fixtures, alongside text speed. |
-| Context near the memory budget   | KV format and peak free memory during the full request, not just loading. |
+| Context near the memory budget   | KV format and the lowest free GPU memory during the request.              |
 
 ## Recent expert use beat fixed popularity
 
