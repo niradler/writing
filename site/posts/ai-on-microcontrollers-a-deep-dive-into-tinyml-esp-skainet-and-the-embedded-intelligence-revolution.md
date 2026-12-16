@@ -280,7 +280,7 @@ Many modern microcontrollers include DSP instructions or dedicated ML accelerato
 
 AI on microcontrollers represents a paradigm shift in how we think about embedded intelligence. Machine learning at the very edge enables valuable use of the 99% of sensor data that is discarded today due to cost, bandwidth or power constraints, with applications spanning health, white goods, mobility, industry, retail and agriculture.
 
-While the technology is still maturing, the tools available today—from ESP-Skainet's voice capabilities to TensorFlow Lite's flexibility and Edge Impulse's user-friendly platform—make it possible for developers to add AI capabilities to their embedded projects without needing deep machine learning expertise.
+While the technology is still maturing, the tools available today, from ESP-Skainet's voice capabilities to TensorFlow Lite's flexibility and Edge Impulse's user-friendly platform, make it possible for developers to add AI capabilities to their embedded projects without needing deep machine learning expertise.
 
 The key is understanding the constraints: work within memory limits, optimize aggressively, and choose problems suited to edge inference. Most papers on TinyML have shown quite promising results in terms of accuracy, execution time, power consumption, and memory footprint, though edge computing is a relatively new research topic facing many new challenges.
 

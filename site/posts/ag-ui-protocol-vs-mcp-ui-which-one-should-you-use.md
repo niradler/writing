@@ -17,13 +17,13 @@ coverAlt: 'AG UI Protocol vs MCP UI: Which One Should You Use?'
 
 The way agents interact with users is changing fast. Some teams need real-time, production-grade collaboration between humans and agents. Others care more about embedding rich, interactive UI elements directly into agent responses.
 
-That’s where **AG UI Protocol** and **MCP UI** come in. They share a similar mission—making agent-user interaction smoother—but they take very different paths to get there.
+That’s where **AG UI Protocol** and **MCP UI** come in. They share a similar mission, making agent-user interaction smoother, but they take very different paths to get there.
 
 ## Two philosophies of agent–UI interaction
 
-**AG UI Protocol** is built around **event streams**. Agents don’t send UI elements directly—they send events: lifecycle updates, tool calls, token-by-token messages, or state diffs. The frontend consumes those events with a client SDK (React, Vue, etc.) and re-renders the UI in real time. Think *“chatting with an agent that’s typing in front of you”* or *“watching tool calls unfold as they happen.”*
+**AG UI Protocol** is built around **event streams**. Agents don’t send UI elements directly. They send events: lifecycle updates, tool calls, token-by-token messages, or state diffs. The frontend consumes those events with a client SDK (React, Vue, etc.) and re-renders the UI in real time. Think *“chatting with an agent that’s typing in front of you”* or *“watching tool calls unfold as they happen.”*
 
-**MCP UI**, on the other hand, is all about **embedding UI resources**. Instead of events, the agent returns a `UIResource` that might be raw HTML, an external app URL, or a **Shopify Remote DOM component tree**. The client renders this in a sandbox—usually an iframe—or directly through Remote DOM. Think *“the agent gives you a form, a product gallery, or a media player right inside the chat window.”*
+**MCP UI**, on the other hand, is all about **embedding UI resources**. Instead of events, the agent returns a `UIResource` that might be raw HTML, an external app URL, or a **Shopify Remote DOM component tree**. The client renders this in a sandbox (usually an iframe) or directly through Remote DOM. Think *“the agent gives you a form, a product gallery, or a media player right inside the chat window.”*
 
 ## What it feels like for the user
 
@@ -32,7 +32,7 @@ That’s where **AG UI Protocol** and **MCP UI** come in. They share a similar m
 * With **MCP UI**, the user feels like they’re interacting with mini-apps spawned by the agent: a shopping widget, a chart viewer, a quiz form, all sandboxed for security.
     
 
-Both experiences are valuable—but very different.
+Both experiences are valuable, but very different.
 
 ## Where AG UI Protocol shines
 
@@ -53,7 +53,7 @@ The ecosystem is strong, with SDKs in TypeScript and Python, and integrations wi
 
 ## Where MCP UI makes sense
 
-MCP UI is younger, but don’t underestimate it—especially with Shopify’s **Remote DOM** backing. It’s purpose-built for teams already inside the **MCP ecosystem** who want to enrich agent responses with actual UI components, not just text.
+MCP UI is younger, but don’t underestimate it, especially with Shopify’s **Remote DOM** backing. It’s purpose-built for teams already inside the **MCP ecosystem** who want to enrich agent responses with actual UI components, not just text.
 
 It’s ideal for:
 
@@ -87,7 +87,7 @@ So how do you decide? It comes down to what matters more for your product:
 
 * **Do you need streaming, low-latency collaboration with enterprise reliability?** → Go with **AG UI Protocol**.
     
-* **Do you want to give users embedded, sandboxed components inside responses—forms, widgets, visual apps—especially if you’re already using MCP?** → Try **MCP UI**.
+* **Do you want to give users embedded, sandboxed components inside responses (forms, widgets, visual apps), especially if you’re already using MCP?** → Try **MCP UI**.
     
 
 Some teams may even combine them: AG UI Protocol for the real-time backbone, MCP UI for rich component embedding where visual interactivity adds value.

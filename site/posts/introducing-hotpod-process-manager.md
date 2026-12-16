@@ -23,7 +23,7 @@ coverAlt: 'Introducing HotPod: Fast Debugging and Process Management for Contain
 
 # Overview
 
-When debugging code inside a container, developers often need to build a new image and deploy a new pod, which can be slow and cumbersome. HotPod eliminates this hassle by allowing developers to copy updated files into a running container and restart the process with the new code—without redeploying the container. This makes debugging and development faster and more efficient.
+When debugging code inside a container, developers often need to build a new image and deploy a new pod, which can be slow and cumbersome. HotPod eliminates this hassle by allowing developers to copy updated files into a running container and restart the process with the new code without redeploying the container. This makes debugging and development faster and more efficient.
 
 HotPod is an open-source, lightweight process manager built in Go, designed to dynamically start, stop, and restart processes inside running containers. It provides an easy way to manage processes while keeping the pod alive.
 

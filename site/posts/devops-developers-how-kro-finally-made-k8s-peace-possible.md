@@ -173,6 +173,6 @@ The best part? It works with your existing tools and processes. No need to rip a
 
 ## The Bottom Line 📝
 
-Kro doesn't just solve technical problems—it solves people problems. It gives developers the simplicity they crave while giving DevOps the control they need. It's like relationship therapy, but for Kubernetes teams.
+Kro doesn't just solve technical problems. It solves people problems. It gives developers the simplicity they crave while giving DevOps the control they need. It's like relationship therapy, but for Kubernetes teams.
 
 #Kubernetes #DevOps #DeveloperExperience #Kro #PlatformEngineering #CloudNative #TeamWork #YAML #APIs

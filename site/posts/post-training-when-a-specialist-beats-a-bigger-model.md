@@ -22,7 +22,7 @@ The opportunity is compelling: take an existing model and train it to perform th
 
 Post-training is additional training that shapes an existing model’s capabilities and behavior. Instead of building a model from scratch, you start with one that already has broad abilities and teach it through examples, preferences, or rewards.
 
-A prompt gives the model instructions for an interaction. Retrieval gives it information to work with. Post-training changes its learned parameters—or trains an adapter applied alongside them—so the behavior can carry across interactions.
+A prompt gives the model instructions for an interaction. Retrieval gives it information to work with. Post-training changes its learned parameters (or trains an adapter applied alongside them) so the behavior can carry across interactions.
 
 These approaches work together. A specialist model may still need a good prompt, current documents, and reliable tools.
 
@@ -73,4 +73,4 @@ My expectation is that better tooling will simplify training, evaluation, model 
 
 That will make post-training accessible to more teams. The technical machinery will become less of a barrier, while domain expertise will remain valuable: knowing which examples to teach, which outcomes to reward, and which failures matter.
 
-My bet is that post-training will become a routine part of building AI products—especially where teams understand a recurring task well enough to teach it and measure whether the model has improved.
+My bet is that post-training will become a routine part of building AI products, especially where teams understand a recurring task well enough to teach it and measure whether the model has improved.

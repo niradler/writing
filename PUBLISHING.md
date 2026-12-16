@@ -5,7 +5,7 @@ One public origin: `https://blog.niradler.com`, served by GitHub Pages. Two buil
 - **Production** (`npm run build:production`, `dist-production/`): `index, follow`, self canonicals, sitemap and RSS on the public origin. This is what the deploy workflow publishes from `main`.
 - **Preview** (`npm run build`, `dist/`): `noindex, nofollow`, `robots.txt` disallows crawling, canonicals point at the production URLs. A staging build for local review and CI; it is not deployed.
 
-`writing.niradler.com` is retired. It was the migration preview; once the cutover below is done, remove its DNS record so only `blog` answers. Do not keep both hosts serving the site — one origin, no duplicate copies.
+`writing.niradler.com` is retired. It was the migration preview; once the cutover below is done, remove its DNS record so only `blog` answers. Do not keep both hosts serving the site: one origin, no duplicate copies.
 
 Do not add a `CNAME` file. Pages deployed by a workflow ignores it, and the custom domain is managed in **Settings → Pages**.
 

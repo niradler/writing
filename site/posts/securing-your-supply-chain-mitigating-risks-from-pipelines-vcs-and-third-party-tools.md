@@ -16,7 +16,7 @@ coverAlt: 'Securing Your Supply Chain: Mitigating Risks from Pipelines, VCS, and
 
 ### **Introduction**
 
-Supply chain attacks have surged in recent years, exploiting the trust organizations place in vendors, tools, and pipelines. Attackers are increasingly targeting software delivery pipelines, version control systems (VCS), and third-party dependencies to infiltrate organizations. These attacks bypass traditional defenses by weaponizing legitimate tools and processes, making them harder to detect. In this post, we’ll dissect the problem, explore real-world examples, and provide actionable strategies to defend your organization—with a focus on **reclaiming control over external access to critical resources**.
+Supply chain attacks have surged in recent years, exploiting the trust organizations place in vendors, tools, and pipelines. Attackers are increasingly targeting software delivery pipelines, version control systems (VCS), and third-party dependencies to infiltrate organizations. These attacks bypass traditional defenses by weaponizing legitimate tools and processes, making them harder to detect. In this post, we’ll dissect the problem, explore real-world examples, and provide actionable strategies to defend your organization, with a focus on **reclaiming control over external access to critical resources**.
 
 ---
 
@@ -180,7 +180,7 @@ Supply chain attacks will continue to evolve, but organizations don’t need to 
 3. Educate teams on dependency and pipeline risks.
     
 
-Don’t let your vendors become your weakest link—reclaim control of your supply chain.
+Don’t let your vendors become your weakest link. Reclaim control of your supply chain.
 
 ---
 
