@@ -47,7 +47,7 @@ const themeBoot = `(() => {
 
 export default defineConfig({
   title: SITE_TITLE,
-  titleTemplate: ":title — Piece by Piece",
+  titleTemplate: ":title - Piece by Piece",
   description: SITE_DESCRIPTION,
   lang: "en",
   base: site.base,
@@ -150,7 +150,7 @@ export default defineConfig({
     }
     if (pageData.relativePath === "index.md") {
       pageData.title = SITE_TITLE;
-      pageData.titleTemplate = ":title — Nir Adler";
+      pageData.titleTemplate = ":title - Nir Adler";
     }
     pageData.frontmatter.siteTarget = site.target;
   },

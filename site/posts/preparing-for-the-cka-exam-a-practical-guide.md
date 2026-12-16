@@ -128,14 +128,14 @@ Knowing where Kubernetes stores configurations will help troubleshoot issues fas
 
 ## Exam Tips
 
-* **You can use the** [**official Kubernetes documentation**](https://kubernetes.io/docs) **during the exam**—but only the CKA-specific sections.
+* **You can use the** [**official Kubernetes documentation**](https://kubernetes.io/docs) **during the exam**, but only the CKA-specific sections.
     
 * **Use bookmarks** for quick navigation in the Kubernetes docs (e.g., API references, troubleshooting guides).
     
-* **Time management is key**—practice answering questions quickly and efficiently.
+* **Time management is key**: practice answering questions quickly and efficiently.
     
 
-A curated [**CKA bookmarks folder**](https://drive.google.com/file/d/1gh9HIYoEP5iW8osayXOGncfSA5xCaN3Z/view?usp=sharing) is available online—search for one to speed up navigation.
+A curated [**CKA bookmarks folder**](https://drive.google.com/file/d/1gh9HIYoEP5iW8osayXOGncfSA5xCaN3Z/view?usp=sharing) is available online. Search for one to speed up navigation.
 
 ---
 

@@ -41,20 +41,20 @@ No single benchmark answers either question, so **we cross-check against multipl
 | Model | Strongest showing so far | Also good | Rough edges | Evidence |
 |---|---|---|---|---|
 | **DeepSeek V4.1 Flash** | **DeepSeek's own CLI** (most accurate, fastest) or **Pi** (cheapest) | Claude Code | Codex CLI (slow, times out) | 🟢 Strong: 5 sources |
-| **Qwen3.8 Max** | **Claude Code** (Alibaba benchmarks in it) | — | — | 🔴 Weak: no independent Qwen Code numbers exist |
-| **Kimi K3** | **Kimi Code CLI ≈ Claude Code** (tie) | — | OpenCode via OpenRouter (schema errors) | 🟡 Medium: 4 sources, small samples |
-| **Grok 4.7** | **Grok Build** (the only option) | — | Claude Code (not possible) | 🟢 Clear-cut |
-| **GPT-6.x** | **Codex** | OpenCode / Pi (statistical tie) | — | 🟡 Medium: 3 sources |
-| **Claude Opus / Sonnet 5.5** | **Claude Code** | Pi / OpenCode (API key only) | — | 🟡 Medium |
+| **Qwen3.8 Max** | **Claude Code** (Alibaba benchmarks in it) | - | - | 🔴 Weak: no independent Qwen Code numbers exist |
+| **Kimi K3** | **Kimi Code CLI ≈ Claude Code** (tie) | - | OpenCode via OpenRouter (schema errors) | 🟡 Medium: 4 sources, small samples |
+| **Grok 4.7** | **Grok Build** (the only option) | - | Claude Code (not possible) | 🟢 Clear-cut |
+| **GPT-6.x** | **Codex** | OpenCode / Pi (statistical tie) | - | 🟡 Medium: 3 sources |
+| **Claude Opus / Sonnet 5.5** | **Claude Code** | Pi / OpenCode (API key only) | - | 🟡 Medium |
 
 **Same harness, which model?**
 
 | If you live in… | Highest score so far | Strong value so far | Weaker spot |
 |---|---|---|---|
 | **Claude Code** | Opus 5.5 | **DeepSeek V4.1 Flash** (Sonnet-level in long sessions at about 1/9 of the cost) | Qwen3.8 Max on long terminal tasks (coding itself is fine) |
-| **Codex CLI** | GPT-6 Astra / GPT-6.1 Sol | GPT-6.1 Terra or DeepSeek V4.1 Flash | — |
+| **Codex CLI** | GPT-6 Astra / GPT-6.1 Sol | GPT-6.1 Terra or DeepSeek V4.1 Flash | - |
 | **OpenCode** | No clean data; GPT and DeepSeek both score in the middle of the pack | DeepSeek V4.1 Flash | Kimi via OpenRouter (compatibility issues) |
-| **Pi** | Opus (strong on Terminal-Bench since 2025) | **DeepSeek V4.1 Flash** (best cost per point in 2 of 2 tests) | — |
+| **Pi** | Opus (strong on Terminal-Bench since 2025) | **DeepSeek V4.1 Flash** (best cost per point in 2 of 2 tests) | - |
 
 **Harnesses by what they're good at:** Claude Code for top quality with Claude models · Codex for value with GPT · Pi for low cost and full control · OpenCode for openness and provider breadth. Each is a reasonable home base; none is "the" answer.
 
@@ -69,14 +69,14 @@ No single benchmark answers either question, so **we cross-check against multipl
 | Source | What it measures | Same-model comparison? | Same-harness comparison? |
 |---|---|---|---|
 | [Artificial Analysis Coding Agent Index v2.0](https://artificialanalysis.ai/agents/coding-agents) | 290 tasks (FrontierCode, Terminal-Bench 4.0, SWE-QnA), ×3 attempts | DeepSeek: native vs Codex | Claude Code (6 models), Codex (4+ models) |
-| [Official Terminal-Bench 4.0 board](https://aicost.tools/benchmarks/terminal-bench-4/) (via aicost / BenchLM) | 330 trials per entry | — | Claude Code: Opus, Sonnet, Qwen |
+| [Official Terminal-Bench 4.0 board](https://aicost.tools/benchmarks/terminal-bench-4/) (via aicost / BenchLM) | 330 trials per entry | - | Claude Code: Opus, Sonnet, Qwen |
 | [Bug Hunt Bench (Product Compass)](https://www.productcompass.pm/p/deepseek-harness-vs-claude-code) | 105 planted bugs, 5–7 runs each | DeepSeek: native, Claude Code, Codex, Pi | Claude Code: Sonnet vs DeepSeek; Codex: Astra vs DeepSeek |
-| [Bito](https://bito.ai/blog/best-open-weight-model-for-coding-kimi-k3-1-pro-glm-5-3-deepseek/) | Long agent sessions + short questions | — | Claude Code: 7 models |
-| [Tensorlake](https://www.tensorlake.ai/blog/best-ai-coding-agents-2026) | 30 hard tool-use tasks | DeepSeek V4: Pi, Claude Code, Codex, OpenCode | — |
-| [OpenBench (via kingy.ai)](https://kingy.ai/blog/opencode-review/) | 37–42 tasks | GPT-5.6 Sol and DeepSeek V4 across 5 harnesses | — |
-| [Owners Not Renters](https://newsletter.ownersnotrenters.com/p/putting-kimi-k3-to-the-claude-code) | 30 runs, 2 tasks | Kimi K3: Claude Code vs Kimi Code | — |
-| [Akita on Rails](https://akitaonrails.com/en/2026/07/17/llm-benchmarks-kimi-k3/) | 1 Rails app build per model | Kimi: Kimi CLI vs OpenCode | — |
-| [Efraín Garay](https://efraingaray.com/en/blog/arneses-agentes-minimax-terminal-bench/) | 39 Terminal-Bench 2.0 tasks | MiniMax-M3 across 7 harnesses | — |
+| [Bito](https://bito.ai/blog/best-open-weight-model-for-coding-kimi-k3-1-pro-glm-5-3-deepseek/) | Long agent sessions + short questions | - | Claude Code: 7 models |
+| [Tensorlake](https://www.tensorlake.ai/blog/best-ai-coding-agents-2026) | 30 hard tool-use tasks | DeepSeek V4: Pi, Claude Code, Codex, OpenCode | - |
+| [OpenBench (via kingy.ai)](https://kingy.ai/blog/opencode-review/) | 37–42 tasks | GPT-5.6 Sol and DeepSeek V4 across 5 harnesses | - |
+| [Owners Not Renters](https://newsletter.ownersnotrenters.com/p/putting-kimi-k3-to-the-claude-code) | 30 runs, 2 tasks | Kimi K3: Claude Code vs Kimi Code | - |
+| [Akita on Rails](https://akitaonrails.com/en/2026/07/17/llm-benchmarks-kimi-k3/) | 1 Rails app build per model | Kimi: Kimi CLI vs OpenCode | - |
+| [Efraín Garay](https://efraingaray.com/en/blog/arneses-agentes-minimax-terminal-bench/) | 39 Terminal-Bench 2.0 tasks | MiniMax-M3 across 7 harnesses | - |
 
 ---
 
@@ -88,11 +88,11 @@ This is the best-covered model, with five independent sources.
 
 | Source | DeepSeek Harness | Claude Code | Codex CLI | Pi | OpenCode |
 |---|---:|---:|---:|---:|---:|
-| **Artificial Analysis** (index) | 46 · $0.30 · **21 min** | — | **47** · $0.39 · 38 min | — | — |
-| **Bug Hunt**, max effort (bugs /105, 7 runs) | **42.7** · $1.84 · 62 min | 39.1 · **$1.01** · 58 min | — | 42.2 · $0.83 | — |
-| **Bug Hunt**, high effort (5 runs) | **39.2** · $1.27 · 53 min | — | 33.2* · $3.97 · **232 min** | — | — |
-| **Tensorlake** (V4 Flash, /30) | — | 16 · $3.12 | 16 · $1.29 | **20** · **$0.56** | 14 · $1.03 |
-| **OpenBench** (V4 Flash) | — | **81.1%** | 64.9% | 75.7% | 70.3% |
+| **Artificial Analysis** (index) | 46 · $0.30 · **21 min** | - | **47** · $0.39 · 38 min | - | - |
+| **Bug Hunt**, max effort (bugs /105, 7 runs) | **42.7** · $1.84 · 62 min | 39.1 · **$1.01** · 58 min | - | 42.2 · $0.83 | - |
+| **Bug Hunt**, high effort (5 runs) | **39.2** · $1.27 · 53 min | - | 33.2* · $3.97 · **232 min** | - | - |
+| **Tensorlake** (V4 Flash, /30) | - | 16 · $3.12 | 16 · $1.29 | **20** · **$0.56** | 14 · $1.03 |
+| **OpenBench** (V4 Flash) | - | **81.1%** | 64.9% | 75.7% | 70.3% |
 
 \*4 of 5 Codex runs hit the 3-hour limit, so its score is a floor.
 
@@ -133,9 +133,9 @@ What we can cross-reference:
 | Source | Kimi Code CLI | Claude Code | OpenCode |
 |---|---|---|---|
 | Artificial Analysis | Index 41 · TB 21 · $5.17 · 1.0 h | not tested | not tested |
-| Owners Not Renters (30 runs) | 100% solved | 100% solved, "no difference" | — |
-| Bito | — | 70% long sessions · $2.46 | — |
-| Akita on Rails | 89/100 | — | **Failed**: Moonshot rejected OpenCode's tool schema via OpenRouter |
+| Owners Not Renters (30 runs) | 100% solved | 100% solved, "no difference" | - |
+| Bito | - | 70% long sessions · $2.46 | - |
+| Akita on Rails | 89/100 | - | **Failed**: Moonshot rejected OpenCode's tool schema via OpenRouter |
 
 **Verdict:** Kimi Code and Claude Code look **equivalent** in the only head-to-head (small sample). OpenCode has had real compatibility friction. **→ Use whichever CLI you prefer, Kimi Code or Claude Code.** Either way, Kimi scores below DeepSeek in Claude Code (70% vs 77% on Bito) at 17× the cost. The newer **Kimi K3.1 Pro** claims 65.7% on Terminal-Bench 4.0, but that's vendor-reported with no harness stated, and on Bito it scored the same as K3 at 1.7× the cost.
 
@@ -172,16 +172,16 @@ Three independent sources rank models in the same Claude Code setup:
 
 | Model | AA index | Official TB 4.0 board | Bito long sessions | Bug Hunt (/105) | Cost signal |
 |---|---:|---:|---:|---:|---|
-| Claude Opus 5.5 | **62** | **64.8%** | **87%** | — | $11.42/task (AA) |
+| Claude Opus 5.5 | **62** | **64.8%** | **87%** | - | $11.42/task (AA) |
 | Claude Sonnet 5.5 | 59 | 61.8% | 77% | **51.3** | $13.30/task (AA) |
-| Claude Fable 5.1 | 58 | — | — | — | $11.53/task |
-| **DeepSeek V4.1 Flash** | — | — | **77%** | 39.1 | **$0.14/session (Bito), $1.01/run (Bug Hunt)** |
-| Claude Haiku 5.5 | 37 | — | 76% | — | $0.69/session |
-| GLM-5.3 | — | — | 71% | — | $2.86/session |
-| Kimi K3.1 Pro | — | — | 71% | — | $4.28/session |
-| Kimi K3 | — | — | 70% | — | $2.46/session |
-| Step 5 Preview | 43 | — | — | — | $1.84/task |
-| Qwen3.8 Max | 39 | 27.0% | — | — | $3.80/task |
+| Claude Fable 5.1 | 58 | - | - | - | $11.53/task |
+| **DeepSeek V4.1 Flash** | - | - | **77%** | 39.1 | **$0.14/session (Bito), $1.01/run (Bug Hunt)** |
+| Claude Haiku 5.5 | 37 | - | 76% | - | $0.69/session |
+| GLM-5.3 | - | - | 71% | - | $2.86/session |
+| Kimi K3.1 Pro | - | - | 71% | - | $4.28/session |
+| Kimi K3 | - | - | 70% | - | $2.46/session |
+| Step 5 Preview | 43 | - | - | - | $1.84/task |
+| Qwen3.8 Max | 39 | 27.0% | - | - | $3.80/task |
 
 ![Scatter inside Claude Code of long-session score vs cost (Bito): Opus 87% at $5.42 per session; Sonnet 77% at $1.28; Haiku 76% at $0.69; DeepSeek V4.1 Flash 77% at $0.14; GLM-5.3, Kimi K3 and Kimi K3.1 Pro at 70–71% for $2.46–$4.28.](/media/harness-x-model-field-guide-coding-agents/claude-code-model-swap-bito.png)
 
@@ -208,8 +208,8 @@ Three independent sources rank models in the same Claude Code setup:
 | Model | AA index | FrontierCode | Terminal-Bench 4.0 | Cost | Time | Bug Hunt (/105) |
 |---|---:|---:|---:|---:|---:|---:|
 | GPT-6 Astra | **55** | 49 | **56** | $7.04 | 24.8 m | **45.0** ($33/run) |
-| GPT-6.1 Sol | 54 | 49 | 53 | $1.50 | 23.7 m | — |
-| GPT-6.1 Terra (xhigh) | 48 | 45 | 46 | $0.69 | **16.4 m** | — |
+| GPT-6.1 Sol | 54 | 49 | 53 | $1.50 | 23.7 m | - |
+| GPT-6.1 Terra (xhigh) | 48 | 45 | 46 | $0.69 | **16.4 m** | - |
 | DeepSeek V4.1 Flash | 47 | **53** | 28 | **$0.39** | 38.1 m | 33.2* ($3.97) |
 
 **Verdict:** **GPT-6.1 Sol is a good place to start in Codex.** It's essentially tied with Astra at about 1/5 the cost. DeepSeek has the top FrontierCode score in Codex (53) but the lowest terminal score and twice the runtime, so it suits "write this function" work better than "go fix the build." No sources test Qwen, Kimi or Grok in Codex.
@@ -280,7 +280,7 @@ Agent sessions re-send the whole context on every turn, and **95–99% of input 
 | Anthropic (Opus / Sonnet 5.5) | **0.05×** (about 20× cheaper) | Writes cost 1.25× (5-min TTL) or 2× (1-hour TTL) |
 | DeepSeek V4.1 Flash | $0.006 vs $0.30 (**about 50× cheaper**) | Automatic |
 | Qwen3.8 Max | 0.10× | Explicit cache creation costs 1.25× |
-| Grok 4.7 | $0.50 vs $2 (4× cheaper) | — |
+| Grok 4.7 | $0.50 vs $2 (4× cheaper) | - |
 
 The catch: **each model has its own cache.** Claude Code's docs say switching models "recomputes the entire request even when the content is identical" ([Claude Code docs](https://code.claude.com/docs/en/prompt-caching)). Switching providers or harnesses is a guaranteed cold start too. A `/model` swap in a 500k-token session means paying full input price on 500k tokens.
 

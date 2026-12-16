@@ -75,13 +75,13 @@ Each iteration on Sonnet 5.5 was evaluated against the same filed years and synt
 
 | Version | Change | Lines | Synthetic reward · bal ±₪100 | Filed 2023-25 reward · bal ±₪100 | Reviewer ran |
 | --- | --- | --- | --- | --- | --- |
-| no skill | vanilla Claude Code | 0 | 0.52 · 0/16 | 0.48 · 0/6 | — |
-| v0-draft | pre-existing prose tax guide (8 Markdown files) | 1,288 | — | 0.43 · 0/1 (2025 only) | — |
-| v1 | moved arithmetic to `taxcalc.py` + field map + year table | 273 | 1.00 · 13/13 | 0.86 · 1/3 | — |
-| v2 | added fee deduction + prose "mandatory" reviewer | — | 1.00 · 16/16 | 0.81 · 4/9 | 7/25 (28%) |
+| no skill | vanilla Claude Code | 0 | 0.52 · 0/16 | 0.48 · 0/6 | - |
+| v0-draft | pre-existing prose tax guide (8 Markdown files) | 1,288 | - | 0.43 · 0/1 (2025 only) | - |
+| v1 | moved arithmetic to `taxcalc.py` + field map + year table | 273 | 1.00 · 13/13 | 0.86 · 1/3 | - |
+| v2 | added fee deduction + prose "mandatory" reviewer | - | 1.00 · 16/16 | 0.81 · 4/9 | 7/25 (28%) |
 | v3 | added section 29 foreign-loss ordering + FTC after offsets | 295 | 1.00 · 16/16 | **0.93 · 5/6** | 9/22 (41%) |
 | v4 | `taxcalc.py` stamps `DRAFT` until `--review review.md` is passed | 303 | 1.00 · 16/16 | 0.92 · 4/6 | **22/22 (100%)** |
-| v5 | added 2026 widened brackets + per-year reference files | 332 | **1.00 · 17/17** | — | **17/17 (100%)** |
+| v5 | added 2026 widened brackets + per-year reference files | 332 | **1.00 · 17/17** | - | **17/17 (100%)** |
 
 ![Two-panel chart showing Sonnet 5.5 from no skill and v0 draft through v4: top panel tracks mean reward on real 2023-25 returns climbing from 0.48 baseline to 0.93 while synthetic hits 1.00 from v1 onward; bottom panel shows reviewer adherence jumping from 28% in v2 and 41% in v3 to 100% (22 of 22) in v4](/media/teaching-claude-israeli-tax-return-harbor/skill-iterations-progress.svg)
 
