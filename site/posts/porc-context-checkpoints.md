@@ -51,7 +51,7 @@ Three details mattered:
 - The first and current user messages stay. The first version kept only the task and the note, and dropped the request the user had just sent when the agent checkpointed before answering it.
 - Thinking is stripped from the checkpoint call. Claude ties thinking blocks to the exact history they were produced in. Once earlier turns are gone, the old thinking block no longer matches, so it is removed rather than sent stale.
 
-A `before_agent_start` hook adds the trigger. When a new user message arrives and context is above `PORC_CONTEXT_LIMIT` (40K by default), porc adds a hidden instruction to checkpoint first.
+Two hooks add the trigger, both keyed on `PORC_CONTEXT_LIMIT` (40K by default). When a new user message arrives above the limit, `before_agent_start` adds a hidden instruction to checkpoint first. In the middle of a long run, `tool_result` appends the same instruction to the next tool output. Both change stored messages, not the view, so they do not break the cache.
 
 ## Finding a task long enough to matter
 
@@ -69,18 +69,18 @@ The multi-turn tasks needed one harness change: the instruction is split on a `<
 
 ## Results
 
-Each setup ran 3 attempts per ledger task and 2 per Terminal-Bench task, with Sonnet 5.5 through the same subscription bridge. Costs use API rates (input $2/M, cache read $0.10/M, cache write $2.50/M, output $10/M) applied to the token counts Pi recorded.
+Each setup ran 3 attempts per task with Sonnet 5.5 through the same subscription bridge. Costs use API rates (input $2/M, cache read $0.10/M, cache write $2.50/M, output $10/M) applied to the token counts Pi recorded.
 
 | Task | Setup | Pass | Total prompt tokens | Largest call (median run) | Checkpoint calls | Cost |
 | --- | --- | --- | --- | --- | --- | --- |
 | ledger-chat-heavy | full history | 3/3 | 10.0M | 138K | 0 | $2.75 |
 | ledger-chat-heavy | checkpoint + trigger | 3/3 | 3.9M | 51K | 9 | $2.48 |
 | ledger-chat | full history | 3/3 | 2.67M | 43K | 0 | $1.18 |
-| ledger-chat | checkpoint, rule in prompt | 3/3 | 1.92M | 35K | 3 | $1.18 |
-| Terminal-Bench, 10 long tasks | full history | 18/20 | 4.71M | 20K | 0 | $2.22 |
-| Terminal-Bench, 10 long tasks | checkpoint, tool only | 17/20 | 4.63M | 25K | 0 | $2.26 |
+| ledger-chat | checkpoint + trigger | 3/3 | 1.75M | 27K | 6 | $1.21 |
 
-Totals add up every model call in every run of that setup. Checkpoint calls count how often the agent called `context_checkpoint`. The full-history setup has no such tool, and in the "tool only" rows the agent had it and never used it.
+Totals add up every model call in every run of that setup. Checkpoint calls count how often the agent called `context_checkpoint`. The full-history setup has no such tool, so it is 0 there by design.
+
+The 13-turn chat shows the lower limit of the idea. Checkpoints cut total tokens by 35% and the largest call from 43K to 27K, but at that length the extra cache writes cost slightly more than the tokens saved: $1.21 against $1.18. We also ran 10 long Terminal-Bench 2.1 tasks with a 20K trigger. No run passed 18K of context, so the trigger never fired and there was nothing to trim.
 
 Per run, the heavy chat totals were:
 
@@ -115,13 +115,14 @@ What checkpointing buys even with caching is a smaller working context: the mode
 
 ## The agent will not do it on its own
 
-This was the clearest result. With the tool available and described, Sonnet 5.5 called it 0 times in 3 runs of `ledger-chat`, and 0 times across 20 Terminal-Bench runs. It never looked like it was short on context, so it never cleaned up.
+This was the clearest result. With the tool available and described, Sonnet 5.5 called it 0 times in 3 runs of `ledger-chat`, a 13-turn session that reached 43K. With a 1M window it was never short on context, so it never cleaned up.
 
 | Trigger | Checkpoints per run |
 | --- | --- |
 | Tool only | 0 |
 | Rule in the system prompt: checkpoint when a new request starts | 1 |
-| porc adds an instruction when context passes 40K | 3 |
+| porc trigger at 25K, ledger-chat | 2 |
+| porc trigger at 40K, ledger-chat-heavy | 3 |
 
 A rule in the system prompt got exactly one checkpoint, right after the first exploratory turn, and none after that. Only a trigger tied to the measured context size produced checkpoints at the points where they help. The same pattern showed up in the [porc Harbor work](/porc-pi-orc-evaluated-with-harbor): an available tool is not a used tool until the harness says when.
 
