@@ -53,6 +53,20 @@ Three details mattered:
 
 Two hooks add the trigger, both keyed on `PORC_CONTEXT_LIMIT` (40K by default). When a new user message arrives above the limit, `before_agent_start` adds a hidden instruction to checkpoint first. In the middle of a long run, `tool_result` appends the same instruction to the next tool output. Both change stored messages, not the view, so they do not break the cache.
 
+## Writing the note prompt
+
+The first tool description asked for "everything still needed" in free form. The notes kept the rules, but in the agent's own words, and each checkpoint rewrote the previous note from scratch. The second version borrows from three published compaction prompts:
+
+| Source | Idea taken |
+| --- | --- |
+| Claude Code `/compact` (community copies) | Fixed sections, every user instruction kept word for word, errors with their fixes, the next step |
+| [Factory, Evaluating Context Compression](https://factory.ai/news/evaluating-compression) | Update the existing summary instead of regenerating it. Their structured method scored 3.70 against 3.44 and 3.35 for Anthropic and OpenAI, and every method was weakest at tracking changed files |
+| [Codex CLI compaction](https://codex.danielvaughan.com/2026/03/31/codex-cli-context-compaction-architecture/) | Write it as a handoff to whoever continues |
+
+The note now has seven sections: User rules (quoted, copied forward unchanged), Done (with how it was verified), Files, Values, Decisions and dead ends, Errors, and Next. The trigger says to update the previous note section by section rather than start over.
+
+On the heavy chat, all 9 notes followed the sections and quoted the six house rules word for word, for example "Rounding is half-to-even, applied per transaction, never to a sum." Notes grew from about 2,400 to 3,200 characters, and the runs still passed 3/3 at $2.41.
+
 ## Finding a task long enough to matter
 
 Our earlier Harbor runs were too short to show anything. Across 188 old trajectories, Terminal-Bench 2.1 tasks had a median peak context of 16K, and the ORC suite 10K. A mode that trims history has nothing to trim there.
@@ -75,6 +89,7 @@ Each setup ran 3 attempts per task with Sonnet 5.5 through the same subscription
 | --- | --- | --- | --- | --- | --- | --- |
 | ledger-chat-heavy | full history | 3/3 | 10.0M | 138K | 0 | $2.75 |
 | ledger-chat-heavy | checkpoint + trigger | 3/3 | 3.9M | 51K | 9 | $2.48 |
+| ledger-chat-heavy | checkpoint + trigger, structured note | 3/3 | 3.79M | 49K | 9 | $2.41 |
 | ledger-chat | full history | 3/3 | 2.67M | 43K | 0 | $1.18 |
 | ledger-chat | checkpoint + trigger | 3/3 | 1.75M | 27K | 6 | $1.21 |
 
