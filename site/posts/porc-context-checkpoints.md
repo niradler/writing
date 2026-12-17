@@ -14,7 +14,7 @@ tags:
 sourceUrl: "https://blog.niradler.com/porc-context-checkpoints"
 originalUrl: "https://blog.niradler.com/porc-context-checkpoints"
 cover: /media/porc-context-checkpoints/cover.jpg
-coverAlt: "Line chart of context per model call: full history climbs to 138K tokens while the checkpoint arm drops back to about 9K at each checkpoint and stays under 51K"
+coverAlt: "Line chart of context per model call: full history climbs to 138K tokens while the checkpoint setup drops back to about 9K at each checkpoint and stays under 51K"
 ---
 
 # Letting a Coding Agent Checkpoint Its Own Context
@@ -23,7 +23,7 @@ A coding agent's history only grows. Every tool output it read an hour ago is st
 
 We tried the other way around in [porc](https://github.com/niradler/orc/tree/master/packages/pi), the ORC extension for [Pi](https://pi.dev): give the agent a tool that replaces everything so far with a note it writes, and let it decide when. Then we measured it in [Harbor](https://github.com/harbor-framework/harbor) against plain full history, using the same setup as [How We Evaluate and Improve porc with Harbor](/porc-pi-orc-evaluated-with-harbor).
 
-On a 20-turn session the checkpoint arm sent 61% fewer prompt tokens, kept peak context at 51K instead of 138K, and passed the same 3/3. It cost only 10% less, because prompt caching had already made the long history cheap. That result, and the fact that the agent would not checkpoint unless the harness pushed it, are the two things worth taking away.
+On a 20-turn session the checkpoint setup sent 61% fewer prompt tokens, kept peak context at 51K instead of 138K, and passed the same 3/3. It cost only 10% less, because prompt caching had already made the long history cheap. That result, and the fact that the agent would not checkpoint unless the harness pushed it, are the two things worth taking away.
 
 ## What others found
 
@@ -69,9 +69,9 @@ The multi-turn tasks needed one harness change: the instruction is split on a `<
 
 ## Results
 
-Each arm ran 3 attempts per ledger task and 2 per Terminal-Bench task, with Sonnet 5.5 through the same subscription bridge. Costs use API rates (input $2/M, cache read $0.10/M, cache write $2.50/M, output $10/M) applied to the token counts Pi recorded.
+Each setup ran 3 attempts per ledger task and 2 per Terminal-Bench task, with Sonnet 5.5 through the same subscription bridge. Costs use API rates (input $2/M, cache read $0.10/M, cache write $2.50/M, output $10/M) applied to the token counts Pi recorded.
 
-| Task | Arm | Pass | Prompt tokens | Median peak | Checkpoints | Cost |
+| Task | Setup | Pass | Total prompt tokens | Largest call (median run) | Checkpoint calls | Cost |
 | --- | --- | --- | --- | --- | --- | --- |
 | ledger-chat-heavy | full history | 3/3 | 10.0M | 138K | 0 | $2.75 |
 | ledger-chat-heavy | checkpoint + trigger | 3/3 | 3.9M | 51K | 9 | $2.48 |
@@ -80,19 +80,29 @@ Each arm ran 3 attempts per ledger task and 2 per Terminal-Bench task, with Sonn
 | Terminal-Bench, 10 long tasks | full history | 18/20 | 4.71M | 20K | 0 | $2.22 |
 | Terminal-Bench, 10 long tasks | checkpoint, tool only | 17/20 | 4.63M | 25K | 0 | $2.26 |
 
-The heavy chat is where it shows. Full history grows on every call. The checkpoint arm grows to around 50K, the agent writes a note, and the next call starts again near 9K:
+Totals add up every model call in every run of that setup. Checkpoint calls count how often the agent called `context_checkpoint`; the full-history setup has no such tool, and in the "tool only" rows the agent had it and never used it.
 
-![Line chart of context tokens sent per model call over a 20-turn ledger conversation. Full history grows steadily from 11K to 138K over 48 calls. The checkpoint arm grows to 50K, drops to about 9K at each of three checkpoints at calls 10, 27 and 41, and ends at 33K after 50 calls.](/media/porc-context-checkpoints/context-per-call.svg)
+Per run, the heavy chat totals were:
+
+| Run | Full history | Checkpoint |
+| --- | --- | --- |
+| 1 | 3.44M | 1.20M |
+| 2 | 3.10M | 1.35M |
+| 3 | 3.46M | 1.34M |
+
+The heavy chat is where it shows. Full history grows on every call. The checkpoint setup grows to around 50K, the agent writes a note, and the next call starts again near 9K:
+
+![Line chart of context tokens sent per model call over a 20-turn ledger conversation. Full history grows steadily from 11K to 138K over 48 calls. The checkpoint setup grows to 50K, drops to about 9K at each of three checkpoints at calls 10, 27 and 41, and ends at 33K after 50 calls.](/media/porc-context-checkpoints/context-per-call.svg)
 
 Quality held. All 9 heavy-chat checkpoint notes carried the turn-1 rules forward: integer cents, void rows never count, half-even rounding per transaction, currency from `config.ini`. Every run passed all 8 verifier stages, including the summary in the last turn that depends on all of them.
 
 ## Why 61% fewer tokens saved only 10%
 
-![Paired bar chart comparing full history and checkpoint arms on the 20-turn ledger chat: prompt tokens 10.0M vs 3.9M (61% fewer), median peak context 138K vs 51K (63% lower), cache writes 0.39M vs 0.54M (39% more, one cache miss per checkpoint), and cost for 3 runs $2.75 vs $2.48 (10% lower). Both arms passed 3 of 3.](/media/porc-context-checkpoints/tokens-vs-cost.svg)
+![Paired bar chart comparing full history and checkpoint setups on the 20-turn ledger chat: prompt tokens 10.0M vs 3.9M (61% fewer), median peak context 138K vs 51K (63% lower), cache writes 0.39M vs 0.54M (39% more, one cache miss per checkpoint), and cost for 3 runs $2.75 vs $2.48 (10% lower). Both setups passed 3 of 3.](/media/porc-context-checkpoints/tokens-vs-cost.svg)
 
-In the full-history arm, 96% of prompt tokens were cache reads. A cache read costs a twentieth of fresh input, so a long, append-only history is cheap: each call pays full price only for the few new messages at the end.
+In the full-history setup, 96% of prompt tokens were cache reads. A cache read costs a twentieth of fresh input, so a long, append-only history is cheap: each call pays full price only for the few new messages at the end.
 
-A checkpoint breaks that. Caching works on exact prefixes, and the checkpoint changes everything after the first user message. The next call writes a new cache entry at $2.50/M instead of reading the old one at $0.10/M. That is why cache writes went up 39% in the checkpoint arm while total tokens fell by 61%.
+A checkpoint breaks that. Caching works on exact prefixes, and the checkpoint changes everything after the first user message. The next call writes a new cache entry at $2.50/M instead of reading the old one at $0.10/M. That is why cache writes went up 39% in the checkpoint setup while total tokens fell by 61%.
 
 The practical rules that came out of it:
 
@@ -101,7 +111,7 @@ The practical rules that came out of it:
 - Price on cached tokens, not raw ones. Counting raw prompt tokens would have promised a 61% saving. The real number was 10%.
 - The savings grow with length. Every token removed at call 10 would have been re-read on every later call. A 40-turn session, or a provider without caching, gains more.
 
-What checkpointing buys even with caching is a smaller working context: the model attends to 30K tokens instead of 130K, and a long session never reaches the window limit or the harness's emergency compaction. It did not buy speed here: median agent time was 335 seconds in both arms.
+What checkpointing buys even with caching is a smaller working context: the model attends to 30K tokens instead of 130K, and a long session never reaches the window limit or the harness's emergency compaction. It did not buy speed here: median agent time was 335 seconds in both setups.
 
 ## The agent will not do it on its own
 

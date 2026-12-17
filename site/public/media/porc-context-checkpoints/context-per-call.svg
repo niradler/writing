@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="1760" height="880" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
-<title>Line chart of context tokens sent per model call over a 20-turn ledger conversation. Full history grows steadily from 11K to 138K over 48 calls. The checkpoint arm grows to 50K, drops to about 9K at each of three checkpoints at calls 10, 27 and 41, and ends at 33K after 50 calls.</title>
+<title>Line chart of context tokens sent per model call over a 20-turn ledger conversation. Full history grows steadily from 11K to 138K over 48 calls. The checkpoint setup grows to 50K, drops to about 9K at each of three checkpoints at calls 10, 27 and 41, and ends at 33K after 50 calls.</title>
 <style>
 .title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
 .sub { fill: #8FA39B; font-size: 12px; }
@@ -11,7 +11,7 @@
 </style>
 <rect width="880" height="440" rx="16" fill="#0E1412"/>
 <text x="36" y="40" class="title">Context sent per model call, 20-turn ledger chat</text>
-<text x="36" y="62" class="sub">One run per arm, Sonnet 5.5. Both arms passed all 8 verifier stages.</text>
+<text x="36" y="62" class="sub">One run per setup, Sonnet 5.5. Both setups passed all 8 verifier stages.</text>
 <line x1="70" x2="840" y1="380.0" y2="380.0" stroke="#26332E" stroke-width="1"/>
 <text x="60" y="384.0" class="axis" text-anchor="end">0K</text>
 <line x1="70" x2="840" y1="338.6" y2="338.6" stroke="#26332E" stroke-width="1"/>
