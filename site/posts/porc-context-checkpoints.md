@@ -1,0 +1,135 @@
+---
+title: "Letting a Coding Agent Checkpoint Its Own Context"
+description: "We added a context checkpoint mode to porc, where Pi replaces its history with its own notes, and ran it in Harbor against full history. On a 20-turn session it sent 61% fewer prompt tokens and passed the same 3/3, but prompt caching kept the cost saving to 10%."
+publishedAt: "2026-12-17T12:00:00.000Z"
+updatedAt: "2026-12-17T12:00:00.000Z"
+tags:
+  - ai-agents
+  - ai-coding-agents
+  - context-engineering
+  - evals
+  - harbor
+  - orc
+  - pi
+sourceUrl: "https://blog.niradler.com/porc-context-checkpoints"
+originalUrl: "https://blog.niradler.com/porc-context-checkpoints"
+cover: /media/porc-context-checkpoints/cover.jpg
+coverAlt: "Line chart of context per model call: full history climbs to 138K tokens while the checkpoint arm drops back to about 9K at each checkpoint and stays under 51K"
+---
+
+# Letting a Coding Agent Checkpoint Its Own Context
+
+A coding agent's history only grows. Every tool output it read an hour ago is still sent on every call, and the model pays attention to all of it. The usual fix is automatic compaction when the window fills up, which happens late and is decided by the harness, not by the agent that knows what it still needs.
+
+We tried the other way around in [porc](https://github.com/niradler/orc/tree/master/packages/pi), the ORC extension for [Pi](https://pi.dev): give the agent a tool that replaces everything so far with a note it writes, and let it decide when. Then we measured it in [Harbor](https://github.com/harbor-framework/harbor) against plain full history, using the same setup as [How We Evaluate and Improve porc with Harbor](/porc-pi-orc-evaluated-with-harbor).
+
+On a 20-turn session the checkpoint arm sent 61% fewer prompt tokens, kept peak context at 51K instead of 138K, and passed the same 3/3. It cost only 10% less, because prompt caching had already made the long history cheap. That result, and the fact that the agent would not checkpoint unless the harness pushed it, are the two things worth taking away.
+
+## What others found
+
+Several recent papers point the same way: less history can mean the same or better results.
+
+| Work | What it reports |
+| --- | --- |
+| [The Complexity Trap](https://arxiv.org/abs/2508.21433) (JetBrains) | Masking old observations matches LLM summarization on SWE-bench at about half the cost |
+| [Less Context, Better Agents](https://arxiv.org/abs/2606.10209) (Microsoft) | Keeping the last 5 turns scored 79.0% at 535K tokens, against 71.0% at 1.48M for full history |
+| [Self-GC](https://arxiv.org/abs/2607.00692) | A planner decides to fold, mask or prune once 30% of the window is used |
+
+The provider APIs have caught up too. Anthropic offers server-side context editing that clears old tool results, and server-side compaction that summarizes history. Both work inside the API, so the harness does not have to rewrite messages itself.
+
+## How the checkpoint mode works
+
+With `PORC_CONTEXT_MODE=managed`, porc registers one tool, `context_checkpoint(note)`. Its description tells the agent to call it after finishing a subtask, and that the note must hold everything still needed: conventions, decisions, files changed, exact values and the next step.
+
+The tool itself does nothing. The work happens in Pi's `context` hook, which porc uses to rewrite the message list before every model call:
+
+![Diagram comparing the append-only pi session file with the message view the model receives after a checkpoint. The session keeps every turn: the task, tool calls, 6,045 raw rows and turns 2 to 9. The view keeps only the first user message with the task and house rules, the checkpoint note, the current request, the checkpoint call with thinking removed, and everything after it.](/media/porc-context-checkpoints/checkpoint-view.svg)
+
+Three details mattered:
+
+- The session file is never edited. Pi still stores every turn, so the full record exists for debugging, session search and evals. Only the model's view is short.
+- The first and current user messages stay. The first version kept only the task and the note, and dropped the request the user had just sent when the agent checkpointed before answering it.
+- Thinking is stripped from the checkpoint call. Claude ties thinking blocks to the exact history they were produced in. Once earlier turns are gone, the old thinking block no longer matches, so it is removed rather than sent stale.
+
+A `before_agent_start` hook adds the trigger. When a new user message arrives and context is above `PORC_CONTEXT_LIMIT` (40K by default), porc adds a hidden instruction to checkpoint first.
+
+## Finding a task long enough to matter
+
+Our earlier Harbor runs were too short to show anything. Across 188 old trajectories, Terminal-Bench 2.1 tasks had a median peak context of 16K, and the ORC suite 10K. A mode that trims history has nothing to trim there.
+
+So we built three local Harbor tasks around one job: a ledger CLI over 6,045 generated transactions with a buggy date parser, duplicates, void rows and daily FX rates. A checker computes every expected value itself and gives partial credit for 8 stages. The oracle solution scores 1.0 and an empty `/app` scores 0.0.
+
+| Task | Shape | Why |
+| --- | --- | --- |
+| `ledger-marathon` | the whole spec in one instruction | the classic single long task |
+| `ledger-chat` | 13 user turns in one Pi session | house rules appear only in turn 1 |
+| `ledger-chat-heavy` | 20 turns, 7 of them ask for raw dumps | real tool output that piles up |
+
+The multi-turn tasks needed one harness change: the instruction is split on a `<<<TURN>>>` marker, and each part runs as `pi --print --continue` in the same session. That makes it a real conversation, where the user's rules from turn 1 have to survive until the summary report in turn 20.
+
+## Results
+
+Each arm ran 3 attempts per ledger task and 2 per Terminal-Bench task, with Sonnet 5.5 through the same subscription bridge. Costs use API rates (input $2/M, cache read $0.10/M, cache write $2.50/M, output $10/M) applied to the token counts Pi recorded.
+
+| Task | Arm | Pass | Prompt tokens | Median peak | Checkpoints | Cost |
+| --- | --- | --- | --- | --- | --- | --- |
+| ledger-chat-heavy | full history | 3/3 | 10.0M | 138K | 0 | $2.75 |
+| ledger-chat-heavy | checkpoint + trigger | 3/3 | 3.9M | 51K | 9 | $2.48 |
+| ledger-chat | full history | 3/3 | 2.67M | 43K | 0 | $1.18 |
+| ledger-chat | checkpoint, rule in prompt | 3/3 | 1.92M | 35K | 3 | $1.18 |
+| Terminal-Bench, 10 long tasks | full history | 18/20 | 4.71M | 20K | 0 | $2.22 |
+| Terminal-Bench, 10 long tasks | checkpoint, tool only | 17/20 | 4.63M | 25K | 0 | $2.26 |
+
+The heavy chat is where it shows. Full history grows on every call. The checkpoint arm grows to around 50K, the agent writes a note, and the next call starts again near 9K:
+
+![Line chart of context tokens sent per model call over a 20-turn ledger conversation. Full history grows steadily from 11K to 138K over 48 calls. The checkpoint arm grows to 50K, drops to about 9K at each of three checkpoints at calls 10, 27 and 41, and ends at 33K after 50 calls.](/media/porc-context-checkpoints/context-per-call.svg)
+
+Quality held. All 9 heavy-chat checkpoint notes carried the turn-1 rules forward: integer cents, void rows never count, half-even rounding per transaction, currency from `config.ini`. Every run passed all 8 verifier stages, including the summary in the last turn that depends on all of them.
+
+## Why 61% fewer tokens saved only 10%
+
+![Paired bar chart comparing full history and checkpoint arms on the 20-turn ledger chat: prompt tokens 10.0M vs 3.9M (61% fewer), median peak context 138K vs 51K (63% lower), cache writes 0.39M vs 0.54M (39% more, one cache miss per checkpoint), and cost for 3 runs $2.75 vs $2.48 (10% lower). Both arms passed 3 of 3.](/media/porc-context-checkpoints/tokens-vs-cost.svg)
+
+In the full-history arm, 96% of prompt tokens were cache reads. A cache read costs a twentieth of fresh input, so a long, append-only history is cheap: each call pays full price only for the few new messages at the end.
+
+A checkpoint breaks that. Caching works on exact prefixes, and the checkpoint changes everything after the first user message. The next call writes a new cache entry at $2.50/M instead of reading the old one at $0.10/M. That is why cache writes went up 39% in the checkpoint arm while total tokens fell by 61%.
+
+The practical rules that came out of it:
+
+- Keep the prefix stable. System prompt and tools first, then history, appended and never edited. Anything that changes per request (a timestamp, a reordered tool list) goes after the last cached part, or it turns every call into a cache miss.
+- Edit history rarely and in one place. One checkpoint costs one cache miss. A view that changes a little on every call costs a miss on every call and is far worse than no trimming at all.
+- Price on cached tokens, not raw ones. Counting raw prompt tokens would have promised a 61% saving. The real number was 10%.
+- The savings grow with length. Every token removed at call 10 would have been re-read on every later call. A 40-turn session, or a provider without caching, gains more.
+
+What checkpointing buys even with caching is a smaller working context: the model attends to 30K tokens instead of 130K, and a long session never reaches the window limit or the harness's emergency compaction. It did not buy speed here: median agent time was 335 seconds in both arms.
+
+## The agent will not do it on its own
+
+This was the clearest result. With the tool available and described, Sonnet 5.5 called it 0 times in 3 runs of `ledger-chat`, and 0 times across 20 Terminal-Bench runs. It never looked like it was short on context, so it never cleaned up.
+
+| Trigger | Checkpoints per run |
+| --- | --- |
+| Tool only | 0 |
+| Rule in the system prompt: checkpoint when a new request starts | 1 |
+| porc adds an instruction when context passes 40K | 3 |
+
+A rule in the system prompt got exactly one checkpoint, right after the first exploratory turn, and none after that. Only a trigger tied to the measured context size produced checkpoints at the points where they help. The same pattern showed up in the [porc Harbor work](/porc-pi-orc-evaluated-with-harbor): an available tool is not a used tool until the harness says when.
+
+The agent still decides what goes in the note, and it did that well. The harness decides when.
+
+## Try it
+
+The mode, the three ledger tasks and the scorer are in [niradler/orc#875](https://github.com/niradler/orc/pull/875). From `packages/pi/harbor`:
+
+```bash
+PYTHONPATH=$PWD harbor run -p ctx-tasks/ledger-chat-heavy \
+  -a porc_pi:HostPorcPiCheckpoint -m claude-bridge/claude-sonnet-5-5 \
+  --skip-credential-checks -n 3 -k 3 -o jobs --job-name heavy-checkpoint
+python3 score_ctx.py jobs/heavy-full jobs/heavy-checkpoint --tasks
+```
+
+Set `PORC_CONTEXT_MODE=managed` to turn the mode on in your own Pi sessions, and `PORC_CONTEXT_LIMIT` to move the trigger.
+
+## Up next
+
+The trigger works, but it is a rule bolted onto a model that does not see the need itself. The next step is to train it in: add checkpoint behavior to the [porc fine-tune](/fine-tuning-a-pi-harness-adapter-for-porc), rewarding runs that checkpoint at the right time and keep everything later turns need.

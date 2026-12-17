@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="1760" height="800" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+<title>Paired bar chart comparing full history and checkpoint arms on the 20-turn ledger chat: prompt tokens 10.0M vs 3.9M (61% fewer), median peak context 138K vs 51K (63% lower), cache writes 0.39M vs 0.54M (39% more, one cache miss per checkpoint), and cost for 3 runs $2.75 vs $2.48 (10% lower). Both arms passed 3 of 3.</title>
+<style>
+.title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+.sub { fill: #8FA39B; font-size: 12px; }
+.axis { fill: #8FA39B; font-size: 10.5px; }
+.lab { fill: #DCE7E2; font-size: 12px; font-weight: 500; }
+.val { fill: #DCE7E2; font-size: 11px; font-weight: 500; }
+.mono { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; }
+.big { fill: #DCE7E2; font-size: 22px; font-weight: 600; }
+</style>
+<rect width="880" height="400" rx="16" fill="#0E1412"/>
+<text x="36" y="40" class="title">What 61% fewer tokens bought: 10% lower cost</text>
+<text x="36" y="62" class="sub">20-turn ledger chat, 3 runs per arm, Sonnet 5.5 rates: input $2/M, cache read $0.10/M, cache write $2.50/M, output $10/M</text>
+<rect x="36" y="80" width="12" height="12" rx="2" fill="#FF8A65"/><text x="54" y="90" class="axis">full history (3/3 pass)</text>
+<rect x="196" y="80" width="12" height="12" rx="2" fill="#14B88A"/><text x="214" y="90" class="axis">checkpoint (3/3 pass)</text>
+<text x="36" y="142" class="lab">Prompt tokens</text>
+<rect x="230" y="120" width="480.0" height="16" rx="3" fill="#FF8A65"/>
+<text x="716.0" y="132" class="val">10M</text>
+<rect x="230" y="140" width="187.2" height="16" rx="3" fill="#14B88A"/>
+<text x="423.2" y="152" class="val">3.90M</text>
+<text x="844" y="142" class="big" text-anchor="end" fill="#14B88A">-61%</text>
+<text x="36" y="208" class="lab">Peak context (median)</text>
+<rect x="230" y="186" width="480.0" height="16" rx="3" fill="#FF8A65"/>
+<text x="716.0" y="198" class="val">138K</text>
+<rect x="230" y="206" width="177.4" height="16" rx="3" fill="#14B88A"/>
+<text x="413.4" y="218" class="val">51K</text>
+<text x="844" y="208" class="big" text-anchor="end" fill="#14B88A">-63%</text>
+<text x="36" y="274" class="lab">Cache writes</text>
+<rect x="230" y="252" width="346.2" height="16" rx="3" fill="#FF8A65"/>
+<text x="582.2" y="264" class="val">0.39M</text>
+<rect x="230" y="272" width="480.0" height="16" rx="3" fill="#14B88A"/>
+<text x="716.0" y="284" class="val">0.54M</text>
+<text x="844" y="274" class="big" text-anchor="end" fill="#FF8A65">+39%</text>
+<text x="36" y="340" class="lab">Cost, 3 runs</text>
+<rect x="230" y="318" width="480.0" height="16" rx="3" fill="#FF8A65"/>
+<text x="716.0" y="330" class="val">$2.75</text>
+<rect x="230" y="338" width="432.9" height="16" rx="3" fill="#14B88A"/>
+<text x="668.9" y="350" class="val">$2.48</text>
+<text x="844" y="340" class="big" text-anchor="end" fill="#14B88A">-10%</text>
+</svg>
