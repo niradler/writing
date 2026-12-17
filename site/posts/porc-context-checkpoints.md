@@ -80,7 +80,7 @@ Each setup ran 3 attempts per ledger task and 2 per Terminal-Bench task, with So
 | Terminal-Bench, 10 long tasks | full history | 18/20 | 4.71M | 20K | 0 | $2.22 |
 | Terminal-Bench, 10 long tasks | checkpoint, tool only | 17/20 | 4.63M | 25K | 0 | $2.26 |
 
-Totals add up every model call in every run of that setup. Checkpoint calls count how often the agent called `context_checkpoint`; the full-history setup has no such tool, and in the "tool only" rows the agent had it and never used it.
+Totals add up every model call in every run of that setup. Checkpoint calls count how often the agent called `context_checkpoint`. The full-history setup has no such tool, and in the "tool only" rows the agent had it and never used it.
 
 Per run, the heavy chat totals were:
 
