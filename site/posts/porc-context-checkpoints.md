@@ -104,6 +104,17 @@ In the full-history setup, 96% of prompt tokens were cache reads. A cache read c
 
 A checkpoint breaks that. Caching works on exact prefixes, and the checkpoint changes everything after the first user message. The next call writes a new cache entry at $2.50/M instead of reading the old one at $0.10/M. That is why cache writes went up 39% in the checkpoint setup while total tokens fell by 61%.
 
+Here is where the money went, for the 3 heavy-chat runs of each setup:
+
+| Part of the bill | Rate | Full history | Checkpoint |
+| --- | --- | --- | --- |
+| Cache reads | $0.10/M | 9.62M = $0.96 | 3.36M = $0.34 |
+| Cache writes | $2.50/M | 0.39M = $0.97 | 0.54M = $1.34 |
+| Output | $10/M | 82K = $0.82 | 79K = $0.79 |
+| Total | | $2.75 | $2.48 |
+
+The 6.3M tokens that checkpoints removed were cheap cache reads, worth $0.62. The extra cache writes after each checkpoint cost $0.37 of that back, and output, 30% of the bill, did not change. Without caching, the same 10M tokens would have cost $20 at $2/M, and cutting 61% of them would have saved about $12.
+
 The practical rules that came out of it:
 
 - Keep the prefix stable. System prompt and tools first, then history, appended and never edited. Anything that changes per request (a timestamp, a reordered tool list) goes after the last cached part, or it turns every call into a cache miss.
@@ -111,7 +122,11 @@ The practical rules that came out of it:
 - Price on cached tokens, not raw ones. Counting raw prompt tokens would have promised a 61% saving. The real number was 10%.
 - The savings grow with length. Every token removed at call 10 would have been re-read on every later call. A 40-turn session, or a provider without caching, gains more.
 
-What checkpointing buys even with caching is a smaller working context: the model attends to 30K tokens instead of 130K, and a long session never reaches the window limit or the harness's emergency compaction. It did not buy speed here: median agent time was 335 seconds in both setups.
+## Sessions that can keep going
+
+The bigger win is how long a session can run. Full history grew by about 2.7K tokens per model call and never stopped. At that rate it passes 200K around call 70 and the 1M window around call 360, and every call before that resends the whole pile. With checkpoints the context went up and down between 9K and 51K, and nothing in that pattern depends on how many turns came before. A session can keep taking requests for hours with the model looking at 10K to 50K tokens on every call, instead of hitting the window limit or the harness's emergency compaction.
+
+It did not buy speed in these runs: median agent time was 335 seconds in both setups.
 
 ## The agent will not do it on its own
 
