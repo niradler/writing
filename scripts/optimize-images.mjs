@@ -96,7 +96,7 @@ async function stillImage(file, source, info, bytes) {
       variantPath(source, fallbackMeta.width, fallbackExt),
       fallbackBuffer,
     );
-    omitOriginal = true;
+    omitOriginal = !source.includes("/gallery/");
   }
   variants.push({
     src: fallbackSrc,

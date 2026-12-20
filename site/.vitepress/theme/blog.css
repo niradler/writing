@@ -1109,3 +1109,22 @@ html.dark .shiki span {
     animation: none !important;
   }
 }
+
+.post-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 16px);
+  margin-block: 1.5rem;
+}
+
+.post-gallery a {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.post-gallery img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  margin-bottom: 0.4rem;
+}

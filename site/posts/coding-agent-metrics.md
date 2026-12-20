@@ -16,7 +16,7 @@ coverAlt: "One Claude Code session measured 13 hours elapsed and an estimated 3 
 
 Did I really leave Claude Code running for 13 hours?
 
-I had 46 prompts, 618 tool results and four context compactions in one session that started on December 19. The first and last events were about 13 hours apart. Add up the gaps of five minutes or less between consecutive events and you get about three hours.
+I had 46 prompts, 625 tool results and four context compactions in one session that started on December 19. The first and last events were about 13 hours apart. Add up the gaps of five minutes or less between consecutive events and you get about three hours.
 
 Now look at the very next row in my dashboard. Four hours elapsed, also about three hours active. Grafana recorded **two prompts**.
 
@@ -24,11 +24,33 @@ That's the session I'd open first. What did Claude do with two prompts and 157 t
 
 I built [agent-telemetry](https://github.com/niradler/agent-telemetry) because I want to ask questions like that while I still remember what I was working on. Even if my company hands me a monthly usage report, I'm going to need the sequence of events from that afternoon.
 
+## Who needs to see the session?
+
+Claude Code and Codex send OpenTelemetry events to a Go gateway on my machine. The gateway filters each event before it queues a copy for each destination. I can change where the data goes without reconfiguring both agents.
+
+<a href="/media/coding-agent-metrics/gallery/architecture.png" target="_blank" rel="noopener"><img src="/media/coding-agent-metrics/gallery/architecture.png" alt="Agent telemetry routes from each developer machine through a local filter and queue to SQLite or DuckDB, an OpenTelemetry Collector or ClickHouse, with Grafana reading ClickHouse.">Open the architecture diagram ↗</a>
+
+**On one laptop**, I'd start with [local storage](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/storage.md). SQLite lets me query events while the gateway runs. DuckDB is useful for looking back across sessions. Neither needs a server.
+
+**For my own machines**, I want one place to look when I move between them. I use the [self-hosted stack](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/server.md). The OpenTelemetry Collector writes to ClickHouse and Grafana queries it. Each gateway sets `host.name` from a device label I choose. That's how I can filter the dashboard by machine. The Docker Compose setup binds to loopback by default, so a second machine needs a private connection such as an SSH tunnel.
+
+**For a company**, I'd start with a question the platform team can act on. Did the failure rate for a shared tool go up after a release? Each developer's gateway can send tool outcomes and durations to the company's collector backed by a central ClickHouse database. For this dashboard I need the tool name, timestamp and success flag. I can leave prompt events off that route.
+
+The useful part is that I can do both. I'd keep session IDs locally to reconstruct those 13 hours and [redact them on the company route](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/customize.md) along with branch names. If I strip session IDs globally, I lose the ability to group events into sessions on my laptop too.
+
+On a work machine, check what you're allowed to collect and where it can go before changing the agent settings. The [default gateway filter](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/gateway.md#privacy-and-failure-behavior) drops log bodies and prompt and argument attributes. The separate [transcript shipper](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/client.md) can send full conversation text. You can leave it off and still collect counters.
+
+Open any image at full resolution to inspect the numbers or see what the filter removes.
+
+<div class="post-gallery">
+<a href="/media/coding-agent-metrics/gallery/agent-operations.png" target="_blank" rel="noopener"><img src="/media/coding-agent-metrics/gallery/agent-operations.png" alt="MCP failures and Claude Code sessions ranked by active time">Operations ↗</a>
+<a href="/media/coding-agent-metrics/gallery/agents.png" target="_blank" rel="noopener"><img src="/media/coding-agent-metrics/gallery/agents.png" alt="Uncached input by session and cache reads by agent">Usage ↗</a>
+<a href="/media/coding-agent-metrics/gallery/privacy-filter.png" target="_blank" rel="noopener"><img src="/media/coding-agent-metrics/gallery/privacy-filter.png" alt="A tool result before and after the gateway removes sensitive fields">Privacy filter ↗</a>
+</div>
+
 ## How I pick a session to investigate
 
-I sort the Long sessions panel at the bottom of this dashboard by estimated active time. Then I read across to the prompt and tool counts. These are my Claude Code and Codex events in Grafana with the range set to the last 30 days.
-
-![Grafana operations dashboard with MCP failures, skill activations and the two Claude Code sessions showing three active hours in adjacent rows.](/media/coding-agent-metrics/agent-operations.png)
+I sort the Long sessions panel at the bottom of the Operations dashboard by estimated active time. Then I read across to the prompt and tool counts. These are my Claude Code and Codex events in Grafana with the range set to the last 30 days.
 
 The [panel query](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/server/grafana/dashboards/operations.json) is simple enough to do by hand. Say I send a prompt at 10:00, get a tool result at 10:02 and get another at 10:14. That's 14 minutes elapsed and two minutes active. The whole 12-minute gap drops out.
 
@@ -38,7 +60,7 @@ For the two-prompt session I'd also want to see the order of those 157 calls. A 
 
 ## Which tool would I fix first?
 
-The top of the same screenshot gives me a place to start. Across 21 Model Context Protocol (MCP) servers I have 175 recorded failures. One server, `taskboard`, accounts for 153 of them.
+The top of Operations gives me a place to start. Across 22 Model Context Protocol (MCP) servers I have 177 recorded failures. One server, `taskboard`, accounts for 153 of them.
 
 Even within that server the totals hide something useful. I see 26 failures for `tool_invoke` and 24 for `tool_execute`. The dashboard shows 105 calls for the first tool and 817 for the second. Grafana excludes calls with no recorded outcome from the failure rate. Among calls with a known outcome, `tool_invoke` failed 25.7% of the time and `tool_execute` failed 3.2%. I'd look at `tool_invoke` first.
 
@@ -48,9 +70,7 @@ Those lead to different fixes. If the agent keeps guessing a required field, I'd
 
 ## How much context did one prompt bring along?
 
-![Grafana usage dashboard showing 96.9% cache read share and a Codex session with one prompt, 15 tools and 55.7 thousand uncached input tokens.](/media/coding-agent-metrics/agents.png)
-
-My overall cache read share was 96.9%. Scroll down to the sessions sorted by uncached input and the second row is a Codex session with one prompt, 15 tool calls and about 55,700 uncached input tokens.
+My overall cache read share was 96.9%. In the Usage dashboard I sorted sessions by uncached input. The second row is a Codex session with one prompt, 15 tool calls and about 55,700 uncached input tokens.
 
 That number covers uncached input across model requests. It tells me very little about the length of the prompt I typed. That distinction changes what I check next.
 
@@ -59,10 +79,6 @@ If most of the uncached input arrived on the first request, I'd check which proj
 I also wouldn't read the zero in the Codex cost column as free usage. The [dashboard query](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/server/grafana/dashboards/agents.json) sums reported cost and reads missing values as zero.
 
 ## Start with one session on your machine
-
-My setup uses a local Go gateway. Claude Code and Codex send OpenTelemetry events to it over HTTP on loopback. For the dashboards I use the [self-hosted stack](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/server.md) with an OpenTelemetry Collector, ClickHouse and Grafana.
-
-On a work machine, check what you're allowed to collect and where it can go before changing the agent settings. The [default gateway filter](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/gateway.md#privacy-and-failure-behavior) drops log bodies and prompt and argument attributes. The separate [transcript shipper](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/client.md) can send full conversation text. You can leave it off and still collect counters.
 
 You can start locally. With Go 1.27.5 or newer, CGO enabled and a C compiler, build the binary and put it on your path.
 
