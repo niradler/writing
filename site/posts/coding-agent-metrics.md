@@ -30,15 +30,15 @@ Claude Code and Codex send OpenTelemetry events to a Go gateway on my machine. T
 
 <a href="/media/coding-agent-metrics/gallery/architecture.png" target="_blank" rel="noopener"><img src="/media/coding-agent-metrics/gallery/architecture.png" alt="Agent telemetry routes from each developer machine through a local filter and queue to SQLite or DuckDB, an OpenTelemetry Collector or ClickHouse, with Grafana reading ClickHouse.">Open the architecture diagram ↗</a>
 
-**On one laptop**, I'd start with [local storage](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/storage.md). SQLite lets me query events while the gateway runs. DuckDB is useful for looking back across sessions. Neither needs a server.
+**On one laptop**, I'd start with [local storage](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/docs/storage.md). SQLite lets me query events while the gateway runs. DuckDB is useful for looking back across sessions. Neither needs a server.
 
-**For my own machines**, I want one place to look when I move between them. I use the [self-hosted stack](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/server.md). The OpenTelemetry Collector writes to ClickHouse and Grafana queries it. Each gateway sets `host.name` from a device label I choose. That's how I can filter the dashboard by machine. The Docker Compose setup binds to loopback by default, so a second machine needs a private connection such as an SSH tunnel.
+**For my own machines**, I want one place to look when I move between them. I use the [self-hosted stack](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/docs/server.md). The OpenTelemetry Collector writes to ClickHouse and Grafana queries it. Each gateway sets `host.name` from a device label I choose. That's how I can filter the dashboard by machine. The Docker Compose setup binds to loopback by default, so a second machine needs a private connection such as an SSH tunnel.
 
 **For a company**, I'd start with a question the platform team can act on. Did the failure rate for a shared tool go up after a release? Each developer's gateway can send tool outcomes and durations to the company's collector backed by a central ClickHouse database. For this dashboard I need the tool name, timestamp and success flag. I can leave prompt events off that route.
 
-The useful part is that I can do both. I'd keep session IDs locally to reconstruct those 13 hours and [redact them on the company route](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/customize.md) along with branch names. If I strip session IDs globally, I lose the ability to group events into sessions on my laptop too.
+The useful part is that I can do both. I'd keep session IDs locally to reconstruct those 13 hours and [redact them on the company route](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/docs/customize.md) along with branch names. If I strip session IDs globally, I lose the ability to group events into sessions on my laptop too.
 
-On a work machine, check what you're allowed to collect and where it can go before changing the agent settings. The [default gateway filter](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/gateway.md#privacy-and-failure-behavior) drops log bodies and prompt and argument attributes. The separate [transcript shipper](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/docs/client.md) can send full conversation text. You can leave it off and still collect counters.
+On a work machine, check what you're allowed to collect and where it can go before changing the agent settings. The [default gateway filter](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/docs/gateway.md#privacy-and-failure-behavior) drops log bodies, prompts and tool arguments. It also scrubs recognizable email addresses, IP addresses, home directory paths and tokens from the values it keeps. The separate [transcript shipper](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/docs/client.md) can send full conversation text. You can leave it off and still collect counters.
 
 Open any image at full resolution to inspect the numbers or see what the filter removes.
 
@@ -50,9 +50,9 @@ Open any image at full resolution to inspect the numbers or see what the filter 
 
 ## How I pick a session to investigate
 
-I sort the Long sessions panel at the bottom of the Operations dashboard by estimated active time. Then I read across to the prompt and tool counts. These are my Claude Code and Codex events in Grafana with the range set to the last 30 days.
+The Long sessions panel at the bottom of the Operations dashboard ranks sessions by estimated active time. I read across to the prompt and tool counts. These are my Claude Code and Codex events in Grafana with the range set to the last 30 days.
 
-The [panel query](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/server/grafana/dashboards/operations.json) is simple enough to do by hand. Say I send a prompt at 10:00, get a tool result at 10:02 and get another at 10:14. That's 14 minutes elapsed and two minutes active. The whole 12-minute gap drops out.
+The [panel query](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/server/grafana/dashboards/operations.json) is simple enough to do by hand. Say I send a prompt at 10:00, get a tool result at 10:02 and get another at 10:14. That's 14 minutes elapsed and two minutes active. The whole 12-minute gap drops out.
 
 If the second tool was running an integration test for 12 minutes, the estimate just threw away the part I care about. I check the tool duration before I decide I left a session idle.
 
@@ -70,13 +70,13 @@ Those lead to different fixes. If the agent keeps guessing a required field, I'd
 
 ## How much context did one prompt bring along?
 
-My overall cache read share was 96.9%. In the Usage dashboard I sorted sessions by uncached input. The second row is a Codex session with one prompt, 15 tool calls and about 55,700 uncached input tokens.
+My overall cache read share was 96.9%. The Usage dashboard ranks sessions by uncached input. The second row is a Codex session with one prompt, 15 tool calls and about 55,700 uncached input tokens.
 
 That number covers uncached input across model requests. It tells me very little about the length of the prompt I typed. That distinction changes what I check next.
 
 If most of the uncached input arrived on the first request, I'd check which project instructions and tool definitions loaded at startup. If it jumped halfway through, I'd look at the tool result just before the jump. A command that prints an entire build log when I only need the failing test is an easy one to change.
 
-I also wouldn't read the zero in the Codex cost column as free usage. The [dashboard query](https://github.com/niradler/agent-telemetry/blob/86e7518cbdf84066acdd0c8d122ade64bac3f75d/server/grafana/dashboards/agents.json) sums reported cost and reads missing values as zero.
+I also wouldn't read the zero in the Codex cost column as free usage. The [dashboard query](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/server/grafana/dashboards/agents.json) sums reported cost and reads missing values as zero.
 
 ## Start with one session on your machine
 
@@ -92,15 +92,25 @@ export PATH="$PWD:$PATH"
 The local queue and databases store data in plaintext. Use a private directory outside the checkout on an encrypted disk. Preview the settings before applying them.
 
 ```bash
+mkdir -p ~/.config/agent-telemetry/gateway
+chmod 700 ~/.config/agent-telemetry/gateway
+cd ~/.config/agent-telemetry/gateway
 agent-telemetry init
 agent-telemetry apply --dry-run
+```
+
+If the changes look right, apply them and start the gateway.
+
+```bash
 agent-telemetry apply
 agent-telemetry serve
 ```
 
-Leave the gateway running. Start a fresh Claude Code or Codex session in another terminal, give it a small task, then run these from the gateway's configuration directory.
+Leave the gateway running. Start a fresh Claude Code or Codex session in another terminal and give it a small task. To check delivery, open a shell in the cloned repository and run the following commands.
 
 ```bash
+export PATH="$PWD:$PATH"
+cd ~/.config/agent-telemetry/gateway
 agent-telemetry status
 agent-telemetry report
 ```
