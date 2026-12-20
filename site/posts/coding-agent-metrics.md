@@ -9,7 +9,7 @@ tags:
 sourceUrl: "https://blog.niradler.com/coding-agent-metrics"
 originalUrl: "https://blog.niradler.com/coding-agent-metrics"
 cover: /media/coding-agent-metrics/cover.png
-coverAlt: "An orange computer with a terminal prompt prints a curling paper trace of activity spikes separated by quiet stretches."
+coverAlt: "Which tool would you fix first? Among MCP calls with known outcomes, tool_invoke had 26 failures (25.7%) and tool_execute had 24 (3.2%)."
 ---
 
 # Don't wait for your company to collect your coding agent metrics
