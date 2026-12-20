@@ -106,16 +106,17 @@ I also wouldn't read the zero in the Codex cost column as free usage. The [dashb
 
 ## Start with one session on your machine
 
-You can start locally. With Go 1.27.5 or newer, CGO enabled and a C compiler, build the binary and put it on your path.
+Download the binary for your operating system and CPU from the [latest agent-telemetry release](https://github.com/niradler/agent-telemetry/releases/latest). On Windows, rename it to `agent-telemetry.exe` and put it in a directory on your `PATH`.
+
+On macOS or Linux, save the download as `~/Downloads/agent-telemetry` and install it with the commands below. Repeat the `export` command in each new terminal if `~/.local/bin` isn't already on your `PATH`.
 
 ```bash
-git clone https://github.com/niradler/agent-telemetry
-cd agent-telemetry
-make build
-export PATH="$PWD:$PATH"
+mkdir -p ~/.local/bin
+install -m 755 ~/Downloads/agent-telemetry ~/.local/bin/agent-telemetry
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The local queue and databases store data in plaintext. Use a private directory outside the checkout on an encrypted disk. Select the agents you use during initialization and preview the settings before applying them.
+The local queue and databases store data in plaintext. Use a private directory on an encrypted disk. Select the agents you use during initialization and preview the settings before applying them.
 
 ```bash
 mkdir -p ~/.config/agent-telemetry/gateway
@@ -138,10 +139,9 @@ Leave the gateway running. Start a fresh Claude Code or Codex session in another
 agent-telemetry opencode --config ~/.config/agent-telemetry/gateway/agent-telemetry.json -- run "Hello"
 ```
 
-To check delivery, open a shell in the cloned repository and run the following commands.
+To check delivery, run these commands in another terminal.
 
 ```bash
-export PATH="$PWD:$PATH"
 cd ~/.config/agent-telemetry/gateway
 agent-telemetry status
 agent-telemetry report
