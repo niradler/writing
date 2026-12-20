@@ -1,6 +1,6 @@
 ---
 title: "Don't wait for your company to collect your coding agent metrics"
-description: "One Claude Code session lasted 13 hours. How I use OpenTelemetry, ClickHouse and Grafana to estimate active time, trace uncached input and investigate tool failures in Claude Code and Codex."
+description: "How I collect telemetry from Claude Code, Codex and OpenCode and use Grafana to see which tools run most, which skills get reused and where tokens go."
 publishedAt: "2026-12-20T12:00:00.000Z"
 updatedAt: "2026-12-20T12:00:00.000Z"
 tags:
@@ -9,7 +9,7 @@ tags:
 sourceUrl: "https://blog.niradler.com/coding-agent-metrics"
 originalUrl: "https://blog.niradler.com/coding-agent-metrics"
 cover: /media/coding-agent-metrics/cover.png
-coverAlt: "Which tool would you fix first? Among MCP calls with known outcomes, tool_invoke had 26 failures (25.7%) and tool_execute had 24 (3.2%)."
+coverAlt: "Claude Code, Codex and OpenCode send telemetry to a gateway for analyzing tool calls, token usage and skill activations."
 ---
 
 # Don't wait for your company to collect your coding agent metrics
@@ -24,11 +24,19 @@ That's the session I'd open first. What did Claude do with two prompts and 157 t
 
 I built [agent-telemetry](https://github.com/niradler/agent-telemetry) because I want to ask questions like that while I still remember what I was working on. Even if my company hands me a monthly usage report, I'm going to need the sequence of events from that afternoon.
 
-## Who needs to see the session?
+## How three agents send data to one gateway
 
-Claude Code and Codex send OpenTelemetry events to a Go gateway on my machine. The gateway filters each event before it queues a copy for each destination. I can change where the data goes without reconfiguring both agents.
+I run a Go gateway on my machine. Each agent sends OpenTelemetry data to a local HTTP endpoint. The gateway filters each event before it queues a copy for each destination.
+
+- Claude Code picks up the export settings from the environment block in `~/.claude/settings.json`.
+- Codex CLI reads the `[otel]` section in `~/.codex/config.toml`.
+- OpenCode gets its export settings from the `agent-telemetry opencode` launcher. It starts a standalone instance and leaves the shared service alone.
+
+The [agents emit different signals](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/docs/agents.md). For example, OpenCode sends logs and traces, and the gateway derives model duration from spans. The screenshots below show Claude Code and Codex. The skill activation counts come from Claude Code.
 
 <a href="/media/coding-agent-metrics/gallery/architecture.png" target="_blank" rel="noopener"><img src="/media/coding-agent-metrics/gallery/architecture.png" alt="Agent telemetry routes from each developer machine through a local filter and queue to SQLite or DuckDB, an OpenTelemetry Collector or ClickHouse, with Grafana reading ClickHouse.">Open the architecture diagram ↗</a>
+
+## Who needs to see the session?
 
 **On one laptop**, I'd start with [local storage](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/docs/storage.md). SQLite lets me query events while the gateway runs. DuckDB is useful for looking back across sessions. Neither needs a server.
 
@@ -58,21 +66,39 @@ If the second tool was running an integration test for 12 minutes, the estimate 
 
 For the two-prompt session I'd also want to see the order of those 157 calls. A test run after each edit makes sense. Running the same failing command over and over without an edit in between is where I'd start looking at the instructions I gave the agent.
 
-## Which tool would I fix first?
+## Which tools do I use most?
 
-The top of Operations gives me a place to start. Across 22 Model Context Protocol (MCP) servers I have 177 recorded failures. One server, `taskboard`, accounts for 153 of them.
+Bash tops the Agent tools panel with 11,211 Claude Code calls in the 30-day window. Read has 206. I wouldn't conclude that Claude rarely reads files. A single Bash call can run `cat`, search a whole repository with `rg` or run the test suite.
 
-Even within that server the totals hide something useful. I see 26 failures for `tool_invoke` and 24 for `tool_execute`. The dashboard shows 105 calls for the first tool and 817 for the second. Grafana excludes calls with no recorded outcome from the failure rate. Among calls with a known outcome, `tool_invoke` failed 25.7% of the time and `tool_execute` failed 3.2%. I'd look at `tool_invoke` first.
+I'd split those calls by command before changing my setup. If most of them are searches, I'd check whether the agent keeps looking for the same entry point. If it does, I'd add that path to the project instructions and compare search counts on similar tasks.
 
-I want to know what happened immediately after a failure. Did the agent correct an argument and succeed? Did it try the same call five more times? Did I have to step in?
+For Model Context Protocol (MCP) tools I also check how widely they're used. On the same dashboard, `taskboard`'s `tool_execute` shows 817 calls across 263 sessions. I'd include it in a smoke test before rolling out a server change.
 
-Those lead to different fixes. If the agent keeps guessing a required field, I'd put a working example in the tool description. Then I'd check how often the first call succeeds on the next few comparable tasks. A dashboard can tell me where to look. I still need the error to know what to change.
+## Which skills do I keep using?
+
+The Skills panel shows 25 activations of `operating-manual` across 13 sessions. Compare that with `team-workflow`, which had eight activations across eight sessions. That gives me 12 repeat activations for the first skill and none for the second. I'd open a session with repeat activations and check whether Claude needed the instructions again after a context compaction.
+
+I can also look for references to a skill file. The [history importer](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/internal/history/history_details.go) extracts skill names from `SKILL.md` paths in supported tool arguments when I import with `--details`. On a ClickHouse instance with that import, I can rank skills by how many different sessions mention them.
+
+```sql
+SELECT source, label AS skill, count() AS file_references,
+       uniqExact(session_key) AS sessions
+FROM agents.observations
+WHERE kind = 'skill_file'
+GROUP BY source, label
+ORDER BY sessions DESC, file_references DESC
+LIMIT 10
+```
+
+A command can mention a file and fail to open it. That's why I keep these counts separate from Claude's `skill_activated` events.
 
 ## How much context did one prompt bring along?
 
 My overall cache read share was 96.9%. The Usage dashboard ranks sessions by uncached input. The second row is a Codex session with one prompt, 15 tool calls and about 55,700 uncached input tokens.
 
-That number covers uncached input across model requests. It tells me very little about the length of the prompt I typed. That distinction changes what I check next.
+That's input across model requests. Which of those 15 tools returned the most text? I can't tell from this dashboard. Output tokens measure what the model generated. A tool result can become input to the next request, alongside instructions and other context.
+
+To rank tools by result size directly, I'd record the byte count of each result alongside the tool name before discarding its contents. For now I use the timing as a clue.
 
 If most of the uncached input arrived on the first request, I'd check which project instructions and tool definitions loaded at startup. If it jumped halfway through, I'd look at the tool result just before the jump. A command that prints an entire build log when I only need the failing test is an easy one to change.
 
@@ -89,7 +115,7 @@ make build
 export PATH="$PWD:$PATH"
 ```
 
-The local queue and databases store data in plaintext. Use a private directory outside the checkout on an encrypted disk. Preview the settings before applying them.
+The local queue and databases store data in plaintext. Use a private directory outside the checkout on an encrypted disk. Select the agents you use during initialization and preview the settings before applying them.
 
 ```bash
 mkdir -p ~/.config/agent-telemetry/gateway
@@ -106,7 +132,13 @@ agent-telemetry apply
 agent-telemetry serve
 ```
 
-Leave the gateway running. Start a fresh Claude Code or Codex session in another terminal and give it a small task. To check delivery, open a shell in the cloned repository and run the following commands.
+Leave the gateway running. Start a fresh Claude Code or Codex session in another terminal and give it a small task. For OpenCode, enable `opencode` during initialization and use the [launcher](https://github.com/niradler/agent-telemetry/blob/3546a43e3d4761b5e84ea5ba43674d0d3c679d89/docs/gateway.md#first-run) from your project with the binary on your path.
+
+```bash
+agent-telemetry opencode --config ~/.config/agent-telemetry/gateway/agent-telemetry.json -- run "Hello"
+```
+
+To check delivery, open a shell in the cloned repository and run the following commands.
 
 ```bash
 export PATH="$PWD:$PATH"
