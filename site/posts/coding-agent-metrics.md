@@ -9,7 +9,7 @@ tags:
 sourceUrl: "https://blog.niradler.com/coding-agent-metrics"
 originalUrl: "https://blog.niradler.com/coding-agent-metrics"
 cover: /media/coding-agent-metrics/cover.png
-coverAlt: "One Claude Code session measured 13 hours elapsed and an estimated 3 hours active."
+coverAlt: "An orange computer with a terminal prompt prints a curling paper trace of activity spikes separated by quiet stretches."
 ---
 
 # Don't wait for your company to collect your coding agent metrics
