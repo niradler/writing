@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="1760" height="880" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+<title>Line chart of context tokens sent per model call over a 20-turn ledger conversation. Full history grows steadily from 11K to 138K over 48 calls. The checkpoint setup grows to 50K, drops to about 9K at each of three checkpoints at calls 10, 27 and 41, and ends at 33K after 50 calls.</title>
+<style>
+.title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+.sub { fill: #8FA39B; font-size: 12px; }
+.axis { fill: #8FA39B; font-size: 10.5px; }
+.lab { fill: #DCE7E2; font-size: 12px; font-weight: 500; }
+.val { fill: #DCE7E2; font-size: 11px; font-weight: 500; }
+.mono { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; }
+.big { fill: #DCE7E2; font-size: 22px; font-weight: 600; }
+</style>
+<rect width="880" height="440" rx="16" fill="#0E1412"/>
+<text x="36" y="40" class="title">Context sent per model call, 20-turn ledger chat</text>
+<text x="36" y="62" class="sub">One run per setup, Sonnet 5.5. Both setups passed all 8 verifier stages.</text>
+<line x1="70" x2="840" y1="380.0" y2="380.0" stroke="#26332E" stroke-width="1"/>
+<text x="60" y="384.0" class="axis" text-anchor="end">0K</text>
+<line x1="70" x2="840" y1="338.6" y2="338.6" stroke="#26332E" stroke-width="1"/>
+<text x="60" y="342.6" class="axis" text-anchor="end">20K</text>
+<line x1="70" x2="840" y1="297.1" y2="297.1" stroke="#26332E" stroke-width="1"/>
+<text x="60" y="301.1" class="axis" text-anchor="end">40K</text>
+<line x1="70" x2="840" y1="255.7" y2="255.7" stroke="#26332E" stroke-width="1"/>
+<text x="60" y="259.7" class="axis" text-anchor="end">60K</text>
+<line x1="70" x2="840" y1="214.3" y2="214.3" stroke="#26332E" stroke-width="1"/>
+<text x="60" y="218.3" class="axis" text-anchor="end">80K</text>
+<line x1="70" x2="840" y1="172.9" y2="172.9" stroke="#26332E" stroke-width="1"/>
+<text x="60" y="176.9" class="axis" text-anchor="end">100K</text>
+<line x1="70" x2="840" y1="131.4" y2="131.4" stroke="#26332E" stroke-width="1"/>
+<text x="60" y="135.4" class="axis" text-anchor="end">120K</text>
+<line x1="70" x2="840" y1="90.0" y2="90.0" stroke="#26332E" stroke-width="1"/>
+<text x="60" y="94.0" class="axis" text-anchor="end">140K</text>
+<text x="70.0" y="400" class="axis" text-anchor="middle">1</text>
+<text x="227.1" y="400" class="axis" text-anchor="middle">11</text>
+<text x="384.3" y="400" class="axis" text-anchor="middle">21</text>
+<text x="541.4" y="400" class="axis" text-anchor="middle">31</text>
+<text x="698.6" y="400" class="axis" text-anchor="middle">41</text>
+<text x="840.0" y="400" class="axis" text-anchor="middle">50</text>
+<text x="455.0" y="418" class="axis" text-anchor="middle">model call</text>
+<line x1="211.4" x2="211.4" y1="90" y2="380" stroke="#14B88A" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>
+<text x="215.4" y="102" class="axis" fill="#14B88A">checkpoint</text>
+<line x1="478.6" x2="478.6" y1="90" y2="380" stroke="#14B88A" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>
+<text x="482.6" y="102" class="axis" fill="#14B88A">checkpoint</text>
+<line x1="698.6" x2="698.6" y1="90" y2="380" stroke="#14B88A" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>
+<text x="702.6" y="102" class="axis" fill="#14B88A">checkpoint</text>
+<polyline points="70.0,356.4 85.7,354.3 101.4,350.6 117.1,348.3 132.9,345.4 148.6,342.3 164.3,341.3 180.0,337.3 195.7,299.6 211.4,298.2 227.1,296.3 242.9,294.9 258.6,288.2 274.3,285.1 290.0,284.9 305.7,284.1 321.4,283.7 337.1,263.0 352.9,261.7 368.6,258.2 384.3,256.1 400.0,254.3 415.7,252.8 431.4,250.3 447.1,247.6 462.9,211.0 478.6,210.1 494.3,209.1 510.0,206.0 525.7,201.7 541.4,200.0 557.1,198.5 572.9,195.2 588.6,192.3 604.3,157.3 620.0,155.9 635.7,154.2 651.4,152.1 667.1,145.1 682.9,144.3 698.6,142.0 714.3,140.3 730.0,138.5 745.7,137.2 761.4,101.6 777.1,99.7 792.9,97.9 808.6,93.9" fill="none" stroke="#FF8A65" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="70.0,355.8 85.7,353.9 101.4,351.6 117.1,327.6 132.9,326.4 148.6,323.7 164.3,319.7 180.0,315.4 195.7,277.9 211.4,276.2 227.1,362.0 242.9,360.1 258.6,358.9 274.3,354.7 290.0,353.5 305.7,352.9 321.4,332.1 337.1,330.3 352.9,327.4 368.6,325.7 384.3,322.8 400.0,321.2 415.7,318.9 431.4,317.6 447.1,281.2 462.9,280.2 478.6,278.9 494.3,360.3 510.0,357.0 525.7,353.1 541.4,351.8 557.1,350.0 572.9,348.7 588.6,345.6 604.3,343.1 620.0,308.1 635.7,306.7 651.4,305.4 667.1,303.8 682.9,296.7 698.6,295.9 714.3,361.1 730.0,358.9 745.7,357.0 761.4,355.8 777.1,354.3 792.9,353.3 808.6,317.9 824.3,316.0 840.0,312.7" fill="none" stroke="#14B88A" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="802.6" y="85.9" class="lab" fill="#FF8A65" text-anchor="end">full history 138K</text>
+<text x="836.0" y="302.7" class="lab" fill="#14B88A" text-anchor="end">checkpoint 33K</text>
+</svg>

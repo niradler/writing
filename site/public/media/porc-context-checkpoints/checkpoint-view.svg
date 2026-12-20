@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="1760" height="760" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+<title>Diagram comparing the append-only pi session file with the message view the model receives after a checkpoint. The session keeps every turn: the task, tool calls, 6,045 raw rows and turns 2 to 9. The view keeps only the first user message with the task and house rules, the checkpoint note, the current request, the checkpoint call with thinking removed, and everything after it.</title>
+<style>
+.title { fill: #DCE7E2; font-size: 16px; font-weight: 600; }
+.sub { fill: #8FA39B; font-size: 12px; }
+.axis { fill: #8FA39B; font-size: 10.5px; }
+.lab { fill: #DCE7E2; font-size: 12px; font-weight: 500; }
+.val { fill: #DCE7E2; font-size: 11px; font-weight: 500; }
+.mono { font-family: IBM Plex Mono, Menlo, monospace; font-size: 11px; fill: #DCE7E2; }
+.big { fill: #DCE7E2; font-size: 22px; font-weight: 600; }
+</style>
+<rect width="880" height="380" rx="16" fill="#0E1412"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14B88A"/></marker></defs>
+<text x="36" y="40" class="title">The session keeps everything; the model sees a short view</text>
+<text x="36" y="62" class="sub">porc rewrites messages in the pi context hook before every model call. Nothing is deleted from the session file.</text>
+<text x="36" y="96" class="lab">pi session file (append only)</text>
+<text x="500" y="96" class="lab">what the model receives</text>
+<rect x="36" y="108" width="344" height="25" rx="6" fill="#121A17" stroke="#DCE7E2" stroke-width="1"/>
+<text x="46" y="125" class="mono" fill="#8FA39B">user</text>
+<text x="128" y="125" class="val" fill="#DCE7E2">turn 1: task + house rules</text>
+<rect x="36" y="139" width="344" height="25" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+<text x="46" y="156" class="mono" fill="#8FA39B">assistant</text>
+<text x="128" y="156" class="val" fill="#8FA39B">bash, reads data</text>
+<rect x="36" y="170" width="344" height="25" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+<text x="46" y="187" class="mono" fill="#8FA39B">tool</text>
+<text x="128" y="187" class="val" fill="#8FA39B">6,045 raw rows</text>
+<rect x="36" y="201" width="344" height="25" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+<text x="46" y="218" class="mono" fill="#8FA39B">...</text>
+<text x="128" y="218" class="val" fill="#8FA39B">turns 2 to 9</text>
+<rect x="36" y="232" width="344" height="25" rx="6" fill="#121A17" stroke="#DCE7E2" stroke-width="1"/>
+<text x="46" y="249" class="mono" fill="#8FA39B">user</text>
+<text x="128" y="249" class="val" fill="#DCE7E2">turn 10: next request</text>
+<rect x="36" y="263" width="344" height="25" rx="6" fill="#121A17" stroke="#14B88A" stroke-width="1"/>
+<text x="46" y="280" class="mono" fill="#8FA39B">assistant</text>
+<text x="128" y="280" class="val" fill="#14B88A">context_checkpoint(note)</text>
+<rect x="36" y="294" width="344" height="25" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+<text x="46" y="311" class="mono" fill="#8FA39B">tool</text>
+<text x="128" y="311" class="val" fill="#8FA39B">checkpoint saved</text>
+<rect x="36" y="325" width="344" height="25" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+<text x="46" y="342" class="mono" fill="#8FA39B">assistant</text>
+<text x="128" y="342" class="val" fill="#8FA39B">bash, builds stage</text>
+<rect x="500" y="108" width="344" height="25" rx="6" fill="#121A17" stroke="#DCE7E2" stroke-width="1"/>
+<text x="510" y="125" class="mono" fill="#8FA39B">user</text>
+<text x="592" y="125" class="val" fill="#DCE7E2">turn 1: task + house rules</text>
+<rect x="500" y="139" width="344" height="25" rx="6" fill="#121A17" stroke="#14B88A" stroke-width="1"/>
+<text x="510" y="156" class="mono" fill="#8FA39B">user</text>
+<text x="592" y="156" class="val" fill="#14B88A">note: conventions, files, values</text>
+<rect x="500" y="170" width="344" height="25" rx="6" fill="#121A17" stroke="#DCE7E2" stroke-width="1"/>
+<text x="510" y="187" class="mono" fill="#8FA39B">user</text>
+<text x="592" y="187" class="val" fill="#DCE7E2">turn 10: next request</text>
+<rect x="500" y="201" width="344" height="25" rx="6" fill="#121A17" stroke="#14B88A" stroke-width="1"/>
+<text x="510" y="218" class="mono" fill="#8FA39B">assistant</text>
+<text x="592" y="218" class="val" fill="#14B88A">context_checkpoint (no thinking)</text>
+<rect x="500" y="232" width="344" height="25" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+<text x="510" y="249" class="mono" fill="#8FA39B">tool</text>
+<text x="592" y="249" class="val" fill="#8FA39B">checkpoint saved</text>
+<rect x="500" y="263" width="344" height="25" rx="6" fill="#121A17" stroke="#26332E" stroke-width="1"/>
+<text x="510" y="280" class="mono" fill="#8FA39B">assistant</text>
+<text x="592" y="280" class="val" fill="#8FA39B">bash, builds stage</text>
+<path d="M392 230 C 440 230, 450 230, 492 230" stroke="#14B88A" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="446" y="220" class="axis" text-anchor="middle">view</text>
+</svg>
