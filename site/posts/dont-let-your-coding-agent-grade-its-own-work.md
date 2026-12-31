@@ -1,6 +1,6 @@
 ---
 title: "Don't Let Your Coding Agent Grade Its Own Work"
-description: "An agent that says it fixed a bug has proved nothing. I planted eight security bugs in a small API and let models find, exploit and patch them, while plain scripts ran every exploit and decided which bugs and fixes were real."
+description: "An agent that says it fixed a bug has proved nothing. I planted security bugs in a small API and let models find, exploit and patch them, while plain scripts ran every exploit and decided which bugs and fixes were real."
 publishedAt: "2026-12-31T12:00:00.000Z"
 updatedAt: "2026-12-31T12:00:00.000Z"
 tags:
@@ -107,7 +107,7 @@ rework: { kind: "gate", loop: { while: { visits: { node: "fix", lt: 4 } } } },
 
 After four patches the run stops and asks for a person. A review that fails twice halts the run, and a merge that cannot trust its input ends as `incomplete`. Neither one looks like "nothing found".
 
-## What three runs showed
+## Every patch held, but one bad word stopped a run
 
 The target is a small Node API with no dependencies: accounts, invoices, file downloads, password reset and a payment webhook. The eight bugs are ones you would meet in a real review, such as SQL injection in a filter, an invoice page that skips the tenant check, and a webhook that verifies the signature only when the caller sends one.
 

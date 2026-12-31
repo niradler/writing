@@ -120,7 +120,7 @@ describe("slop detector", () => {
     assert.ok(ruleSet.has("uniform-paragraphs"));
   });
 
-  it("flags line counts, blocking them in the description", () => {
+  it("flags line counts, blocking them in the description and headings", () => {
     const doc = [
       "---",
       "title: 'Scripts decide'",
@@ -129,6 +129,8 @@ describe("slop detector", () => {
       "# Scripts decide",
       "",
       "The target is a 330-line API. The error is on line 12.",
+      "",
+      "## A 40-line fix",
       "",
       "```text",
       "40 lines of output",
@@ -141,6 +143,7 @@ describe("slop detector", () => {
       [
         ["P1", "157 lines"],
         ["P2", "330-line"],
+        ["P1", "40-line"],
       ],
     );
   });
