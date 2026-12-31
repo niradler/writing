@@ -1,5 +1,5 @@
 ---
-title: "Deterministic Flows With LLM Steps: Models Propose, Scripts Decide"
+title: "Don't Let Your Coding Agent Grade Its Own Work"
 description: "I planted eight security bugs in a small API and gave it to a flow where models find, exploit, patch and attack, and a script checks every step. How it is built, what three runs did, and when a flow like this is worth the tokens."
 publishedAt: "2026-12-31T12:00:00.000Z"
 updatedAt: "2026-12-31T12:00:00.000Z"
@@ -9,19 +9,19 @@ tags:
   - orc
   - security
   - claude-code
-sourceUrl: "https://blog.niradler.com/deterministic-flows-with-llm-steps"
-originalUrl: "https://blog.niradler.com/deterministic-flows-with-llm-steps"
-cover: /media/deterministic-flows-with-llm-steps/cover.png
+sourceUrl: "https://blog.niradler.com/dont-let-your-coding-agent-grade-its-own-work"
+originalUrl: "https://blog.niradler.com/dont-let-your-coding-agent-grade-its-own-work"
+cover: /media/dont-let-your-coding-agent-grade-its-own-work/cover.png
 coverAlt: "Five steps in a row under the words Models propose, Scripts decide: plan, test and judge are white boxes labeled script, find and patch are green circles labeled model"
 ---
 
-# Deterministic Flows With LLM Steps: Models Propose, Scripts Decide
+# Don't Let Your Coding Agent Grade Its Own Work
 
 I wrote a small billing API with eight security holes in it and handed it to a flow that had never seen my list. Ten and a half minutes later it had found all eight, written a working exploit for each one, patched the code, and sent eight fresh agents to break the patch. None of them got through. My own answer key, which the agents never saw, agreed that every hole was closed.
 
 Models did all the creative work in that run. What they did not get to do was say when any of it was true. A finding counted only after a script had run its exploit against the original code and watched it succeed. A patch counted only after a second script ran the same exploits and watched them fail.
 
-I [argued for mixing the two](/your-next-startup-the-agentic-workflow-engine) before. This post shows how the pieces fit, first in Cloudflare's audit skill and then in a flow I built and ran in [ORC](https://github.com/niradler/orc), my own agent orchestration project.
+I [argued for mixing deterministic workflows with agents](/your-next-startup-the-agentic-workflow-engine) before. The rule I use now is short: models propose, scripts decide. This post shows how the pieces fit, first in Cloudflare's audit skill and then in a flow I built and ran in [ORC](https://github.com/niradler/orc), my own agent orchestration project.
 
 ## Cloudflare's audit skill is mostly scripts
 
@@ -39,7 +39,7 @@ In the Cloudflare skill, the coding agent reads the instructions and starts the 
 
 I wanted to go one step past a report, so my flow has to prove each bug and repair it:
 
-![Diagram of the flow in two rows. In the first row a plan script splits the code, a model reviews each unit, a merge script checks every quote, a second model tries to refute each finding, and a select script picks the targets. In the second row a model writes an exploit test, the red script confirms it works on the original code, a model patches the code, the green script confirms every exploit has stopped, other models attack the patch, and the judge script runs whatever they wrote. A failed green or judge step goes back to the patch, up to four patches in total, and then to a human. Otherwise the run ends as ready for review.](/media/deterministic-flows-with-llm-steps/audit-flow.svg)
+![Diagram of the flow in two rows. In the first row a plan script splits the code, a model reviews each unit, a merge script checks every quote, a second model tries to refute each finding, and a select script picks the targets. In the second row a model writes an exploit test, the red script confirms it works on the original code, a model patches the code, the green script confirms every exploit has stopped, other models attack the patch, and the judge script runs whatever they wrote. A failed green or judge step goes back to the patch, up to four patches in total, and then to a human. Otherwise the run ends as ready for review.](/media/dont-let-your-coding-agent-grade-its-own-work/audit-flow.svg)
 
 There are five model steps, and each one hands its work to a script. The scripts that do the checking come to 157 lines of Node, and none of them knows anything about security.
 
