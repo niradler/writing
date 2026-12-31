@@ -68,6 +68,7 @@ Inspect the post across four lenses. Consult [references/slop-catalog.md](refere
 - **Punctuation tells**: zero em dashes (`—`, `--`) and zero prose semicolons (`;`). Watch for stacked parenthetical hedges.
 - **Rhetorical crutches**: flag "It's not X, it's Y" (including split-sentence versions like "The headline isn't X. The real story is Y."), compulsive rule-of-three adjectives, infomercial hooks ("The catch?"), rhetorical question transitions, and bold-led bullet walls (`- **Label.** ...`).
 - **Vocabulary tells**: flag Tier 1 words on sight, Tier 2 words when 2+ cluster in a paragraph, and vague filler ("worth noting", "at its core", "significant"). Respect technical carve-outs in [references/slop-catalog.md](references/slop-catalog.md) (for example, `harness` is a literal domain noun in coding-agent posts).
+- **Code-size counts**: flag lines of code, files, or commits counted to impress, first in the title, description, and opening. Replace them with what the code does. Do not flag measured results: test, benchmark, cost, and timing numbers and graphs are evidence and should stay.
 - **Rhythm and voice**: check sentence and paragraph length variety. Do not over-polish natural contractions, direct opinions, or crisp fragments into sterile prose.
 
 ### Lens 4: Visuals and Blog Compliance

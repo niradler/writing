@@ -1,6 +1,6 @@
 ---
 title: "Don't Let Your Coding Agent Grade Its Own Work"
-description: "An agent that says it fixed a bug has proved nothing. I planted eight security bugs in a small API and let models find, exploit and patch them, while 157 lines of plain scripts decided what counted as real."
+description: "An agent that says it fixed a bug has proved nothing. I planted eight security bugs in a small API and let models find, exploit and patch them, while plain scripts ran every exploit and decided which bugs and fixes were real."
 publishedAt: "2026-12-31T12:00:00.000Z"
 updatedAt: "2026-12-31T12:00:00.000Z"
 tags:
@@ -25,7 +25,7 @@ I [argued for mixing deterministic workflows with agents](/your-next-startup-the
 
 ## Cloudflare's audit skill is mostly scripts
 
-Cloudflare published [security-audit-skill](https://github.com/cloudflare/security-audit-skill), a skill that lets a coding agent audit a repository. You might expect a long prompt about vulnerabilities. There are prompts, but the work between them is done by Node scripts, and some of those run to several hundred lines.
+Cloudflare published [security-audit-skill](https://github.com/cloudflare/security-audit-skill), a skill that lets a coding agent audit a repository. You might expect a long prompt about vulnerabilities. There are prompts, but the work between them is done by Node scripts.
 
 [`plan-units.cjs`](https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/unit-review/plan-units.cjs) splits the code into units, by default up to 12 files or 96,000 bytes each. One read-only reviewer gets each unit and returns JSON. [`merge-units.cjs`](https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/unit-review/merge-units.cjs) checks every answer against a contract before it reaches the report. A different agent then checks the findings.
 
@@ -41,7 +41,7 @@ Cloudflare's skill ends with a report. I wanted mine to end with a patch, so it 
 
 ![Diagram of the flow in two rows. In the first row a plan script splits the code, a model reviews each unit, a merge script checks every quote, a second model tries to refute each finding, and a select script picks the targets. In the second row a model writes an exploit test, the red script confirms it works on the original code, a model patches the code, the green script confirms every exploit has stopped, other models attack the patch, and the judge script runs whatever they wrote. A failed green or judge step goes back to the patch, up to four patches in total, and then to a human. Otherwise the run ends as ready for review.](/media/dont-let-your-coding-agent-grade-its-own-work/audit-flow.svg)
 
-There are five model steps, and each one hands its work to a script. The scripts that do the checking come to 157 lines of Node, and none of them knows anything about security.
+There are five model steps, and each one hands its work to a script. None of those scripts knows anything about security.
 
 ## Ask the model for something a script can check
 
@@ -109,7 +109,7 @@ After four patches the run stops and asks for a person. A review that fails twic
 
 ## What three runs showed
 
-The target is a 330-line Node API with no dependencies: accounts, invoices, file downloads, password reset and a payment webhook. The eight bugs are ones you would meet in a real review, such as SQL injection in a filter, an invoice page that skips the tenant check, and a webhook that verifies the signature only when the caller sends one.
+The target is a small Node API with no dependencies: accounts, invoices, file downloads, password reset and a payment webhook. The eight bugs are ones you would meet in a real review, such as SQL injection in a filter, an invoice page that skips the tenant check, and a webhook that verifies the signature only when the caller sends one.
 
 I ran it three times, each on a fresh copy of the same code. After the first run I had to rename the attack step's outcomes, which I explain below. In the third run I also gave the patching to the smaller model.
 
@@ -138,7 +138,7 @@ The `haiku` and `opus` names in my flow are aliases. In my setup they pointed to
 
 ## When this is worth building
 
-Twenty million tokens for 330 lines is a lot, even though that count includes cached reads. A single agent with a good prompt would probably have cost far less. I did not run that comparison, and it might have found the same bugs. What the flow adds is evidence you can rerun: a test file for every bug, and a script that shows it working before the patch and stopped after it.
+Twenty million tokens to audit one small API is a lot, even though that count includes cached reads. A single agent with a good prompt would probably have cost far less. I did not run that comparison, and it might have found the same bugs. What the flow adds is evidence you can rerun: a test file for every bug, and a script that shows it working before the patch and stopped after it.
 
 I would build one when the job has many similar parts and skipping one matters, when a wrong "done" is expensive, or when the same job will run again next month and has to behave the same way. Audits, migrations, dependency upgrades and bulk refactors fit. The strongest signal is that you can name the check. If you can say "the old test fails, the new one passes, nothing else changed", you have a script, and the model step in front of it can be as creative as it likes.
 

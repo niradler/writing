@@ -25,6 +25,7 @@ Reference catalog for `review-blog-post`. Signals are weighted by context: a sin
 - **Hedge stacks**: "could potentially", "may eventually", "might ultimately". Pick one modal or state the fact.
 - **Vague attribution**: "Experts believe", "studies show", "many developers say", "independent testing confirms" without naming the source.
 - **Self-labeling significance**: "That last move is the contrarian one", "Here's what's interesting", "This represents a broader shift". Let the evidence carry the weight.
+- **Code size as proof** (`line-count`): "157 lines of plain scripts", "a 330-line API", "in just 40 lines", "across 12 files". People do not count lines. Say what the code does, or "small". Keep the count only when size is what was tested. Test results, benchmarks, and graphs are evidence, not this pattern.
 - **Generic closers**: "The future looks bright", "Only time will tell", "One thing is certain", "This one is worth your time".
 - **Superficial `-ing` tails**: "...ensuring reliability, reflecting deep investment, and showcasing scalability." Cut the tail or cite a fact.
 - **Tier 1 vocabulary** (replace on sight): `delve`, `tapestry`, `realm`, `beacon`, `testament to`, `cutting-edge`, `pivotal`, `underscores`, `meticulous`, `seamless`, `game-changer`, `utilize`, `watershed moment`, `nestled`, `vibrant`, `thriving`, `showcasing`, `deep dive`, `unpack`, `bustling`, `intricate`, `ever-evolving`, `daunting`, `holistic`, `actionable`, `impactful`, `learnings`, `thought leader`, `at its core`, `synergy`, `interplay`, `in order to`, `due to the fact that`, `serves as`, `boasts`, `commence`, `ascertain`, `endeavor`, `supercharge`, `unlock`.
@@ -39,7 +40,7 @@ Reference catalog for `review-blog-post`. Signals are weighted by context: a sin
 - **Compulsive rule of three**: repeated "A, B, and C" adjective triads built for rhythm rather than meaning.
 - **Synonym cycling**: rotating `developers -> engineers -> practitioners -> builders` in one paragraph to avoid repeating a noun. Repeat the clearest word.
 - **Uniform rhythm**: 5+ consecutive sentences of 14-24 words, or 4+ consecutive paragraphs of nearly identical length. Mix 4-8 word sentences with longer explanations.
-- **Low vocabulary diversity**: type-token ratio (TTR) under 0.36 on posts over 250 words often indicates repetitive abstractions. Replace abstract nouns with concrete names, metrics, or examples.
+- **Low vocabulary diversity**: type-token ratio (TTR) under 0.36 on posts over 250 words often indicates repetitive abstractions. Replace abstract nouns with concrete names or examples. Do not pad with numbers to raise the score.
 
 ## Technical-Blog Carve-Outs
 

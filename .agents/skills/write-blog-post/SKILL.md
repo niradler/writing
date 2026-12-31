@@ -18,7 +18,7 @@ Decide the mode before writing.
 
 1. **One thesis, one reader.** State the single takeaway in one sentence before drafting. Write for a working software, infra, or AI engineer who skims, checks numbers, and detects hand-waving immediately.
 2. **Concrete before abstract.** Open with the result, command, failure, or real case, then explain the mechanism. Never open with history or throat-clearing ("In today's fast-paced world...").
-3. **Every claim carries an artifact.** Back claims with a number and unit, a command, a version string, a file path, a log output, a runnable snippet, or a link to a primary source. Keep sample sizes, baselines, and measurement conditions visible.
+3. **Every claim carries an artifact.** Back claims with a measured number and its unit, a command, a version string, a file path, a log output, a runnable snippet, or a link to a primary source. Keep sample sizes, baselines, and measurement conditions visible. The size of the code is not evidence (see "Show results, never count code").
 4. **One honest section is mandatory.** Name what failed, what was reverted, what the experiment cannot prove, or where the approach breaks (e.g., "What is still hard", "Scoring traps I hit", "What this experiment can't tell you", "Caveats").
 5. **Write for humans and answer engines.** This blog publishes `llms.txt` and `llms-full.txt`. Make headings carry information ("On fresh bugs, Codex passed 35 of 40 tests" beats "Results"). Ensure key facts survive when an agent reads raw Markdown without visual layout.
 6. **Check consistency across the archive.** Search `site/posts/` for prior posts on the same topic so numbers do not contradict earlier articles and related posts cross-link cleanly.
@@ -28,6 +28,8 @@ Decide the mode before writing.
 - **Research links and privacy**: Link readers to the public benchmark repository using ordinary Markdown links. Keep supporting notes, raw receipts, and workstation setup exports out of the site's public media. Include only hardware and test conditions that change how readers interpret a result.
 
 - **Register**: plain, direct senior-engineer voice. First person `I` for hands-on experiments and opinions, `we` for team work. Take a clear position where evidence supports it; state uncertainty plainly where evidence is thin.
+- **Show results, never count code**: numbers from tests, benchmarks, and real runs are evidence. Use them freely in prose, tables, and graphs: pass rates, scores, time, cost, tokens, limits, sample sizes. Never count lines of code, files, or commits to make work sound small, big, or impressive ("while 157 lines of plain scripts decided..."). People do not count lines. Say what the code does, or use a plain word like "small". A size count is fine only when size is what was tested, such as a long prompt against a short one.
+- **Nir's request is a brief**: rewrite it. Never reuse its wording or structure in the title, slug, description, headings, or PR text.
 - **Punctuation**: zero em dashes (`—` or `--`) in prose and titles. Zero semicolons (`;`) in prose. Use periods, commas, colons, or parentheses instead. Use straight ASCII quotes (`"` `'`).
 - **Paragraphs and rhythm**: one idea per paragraph, usually 1-4 sentences. Mix short sentences (<10 words) with longer ones. Each paragraph must depend on the previous one.
 - **Headings**: sentence case for `##` and `###` headings. No emojis in headings.
@@ -61,7 +63,7 @@ Create the post at `site/posts/<slug>.md`. Pick a short, descriptive, lowercase 
 ```yaml
 ---
 title: "Specific title naming the topic and payoff"
-description: "140-260 char summary with concrete numbers or scope for cards, OG tags, and llms.txt."
+description: "140-260 char summary of the problem and the finding, with a key result if there is one, for cards, OG tags, and llms.txt."
 publishedAt: "YYYY-MM-DDT12:00:00.000Z"
 updatedAt: "YYYY-MM-DDT12:00:00.000Z"
 tags:
