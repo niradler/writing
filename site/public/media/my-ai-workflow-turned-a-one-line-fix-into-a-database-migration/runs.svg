@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="1920" height="1080" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+<title>Bar chart of tokens used per run. Security audit: find and fix 8 bugs, one agent: 3.8M, 7 of 8 bugs fixed; 2.3M, 7 of 8 bugs fixed; 3.4M, 7 of 8 bugs fixed. Security audit: find and fix 8 bugs, workflow: 23M, 8 of 8 bugs fixed; 27M, 8 of 8 bugs fixed, then asked a person for help; 21M, 8 of 8 bugs fixed. Tiny fix: show cents on an invoice, one agent: 1.3M, fixed; 1.5M, fixed; 1.7M, fixed. Tiny fix: show cents on an invoice, workflow: 8.7M, fixed, plus a database change nobody needed; 2.3M, fixed; 3.6M, fixed, plus extra code nobody needed.</title>
+<rect width="960" height="540" rx="16" fill="#0E1412"/>
+<text x="36" y="44" fill="#DCE7E2" font-size="18" font-weight="600">AI tokens used by each run</text>
+<rect x="620" y="33" width="14" height="14" rx="3" fill="#E0703F"/>
+<text x="642" y="45" fill="#DCE7E2" font-size="14">one agent</text>
+<rect x="760" y="33" width="14" height="14" rx="3" fill="#0FA37A"/>
+<text x="782" y="45" fill="#DCE7E2" font-size="14">workflow</text>
+<path d="M150 84 V500" stroke="#8FA39B" stroke-width="1"/>
+<rect x="146" y="76" width="8" height="24" fill="#0E1412"/>
+<text x="36" y="92" fill="#DCE7E2" font-size="14" font-weight="600">Security audit: find and fix 8 bugs</text>
+<path d="M150 104 H209.0 q4 0 4 4 V118 q0 4 -4 4 H150 z" fill="#E0703F"/>
+<text x="138" y="118" fill="#8FA39B" font-size="13" text-anchor="end">one agent</text>
+<text x="223.0" y="118" fill="#DCE7E2" font-size="13"><tspan font-weight="600">3.8M</tspan>  7 of 8 bugs fixed</text>
+<path d="M150 130 H183.9 q4 0 4 4 V144 q0 4 -4 4 H150 z" fill="#E0703F"/>
+<text x="197.9" y="144" fill="#DCE7E2" font-size="13"><tspan font-weight="600">2.3M</tspan>  7 of 8 bugs fixed</text>
+<path d="M150 156 H202.5 q4 0 4 4 V170 q0 4 -4 4 H150 z" fill="#E0703F"/>
+<text x="216.5" y="170" fill="#DCE7E2" font-size="13"><tspan font-weight="600">3.4M</tspan>  7 of 8 bugs fixed</text>
+<path d="M150 190 H519.3 q4 0 4 4 V204 q0 4 -4 4 H150 z" fill="#0FA37A"/>
+<text x="138" y="204" fill="#8FA39B" font-size="13" text-anchor="end">workflow</text>
+<text x="533.3" y="204" fill="#DCE7E2" font-size="13"><tspan font-weight="600">23M</tspan>  8 of 8 bugs fixed</text>
+<path d="M150 216 H592.3 q4 0 4 4 V230 q0 4 -4 4 H150 z" fill="#0FA37A"/>
+<text x="606.3" y="230" fill="#DCE7E2" font-size="13"><tspan font-weight="600">27M</tspan>  8 of 8 bugs fixed, then asked a person for help</text>
+<path d="M150 242 H494.0 q4 0 4 4 V256 q0 4 -4 4 H150 z" fill="#0FA37A"/>
+<text x="508.0" y="256" fill="#DCE7E2" font-size="13"><tspan font-weight="600">21M</tspan>  8 of 8 bugs fixed</text>
+<rect x="146" y="286" width="8" height="24" fill="#0E1412"/>
+<text x="36" y="302" fill="#DCE7E2" font-size="14" font-weight="600">Tiny fix: show cents on an invoice</text>
+<path d="M150 314 H167.1 q4 0 4 4 V328 q0 4 -4 4 H150 z" fill="#E0703F"/>
+<text x="138" y="328" fill="#8FA39B" font-size="13" text-anchor="end">one agent</text>
+<text x="181.1" y="328" fill="#DCE7E2" font-size="13"><tspan font-weight="600">1.3M</tspan>  fixed</text>
+<path d="M150 340 H170.9 q4 0 4 4 V354 q0 4 -4 4 H150 z" fill="#E0703F"/>
+<text x="184.9" y="354" fill="#DCE7E2" font-size="13"><tspan font-weight="600">1.5M</tspan>  fixed</text>
+<path d="M150 366 H174.0 q4 0 4 4 V380 q0 4 -4 4 H150 z" fill="#E0703F"/>
+<text x="188.0" y="380" fill="#DCE7E2" font-size="13"><tspan font-weight="600">1.7M</tspan>  fixed</text>
+<path d="M150 400 H289.2 q4 0 4 4 V414 q0 4 -4 4 H150 z" fill="#0FA37A"/>
+<text x="138" y="414" fill="#8FA39B" font-size="13" text-anchor="end">workflow</text>
+<text x="303.2" y="414" fill="#DCE7E2" font-size="13"><tspan font-weight="600">8.7M</tspan>  fixed, plus a database change nobody needed</text>
+<path d="M150 426 H183.2 q4 0 4 4 V440 q0 4 -4 4 H150 z" fill="#0FA37A"/>
+<text x="197.2" y="440" fill="#DCE7E2" font-size="13"><tspan font-weight="600">2.3M</tspan>  fixed</text>
+<path d="M150 452 H204.8 q4 0 4 4 V466 q0 4 -4 4 H150 z" fill="#0FA37A"/>
+<text x="218.8" y="466" fill="#DCE7E2" font-size="13"><tspan font-weight="600">3.6M</tspan>  fixed, plus extra code nobody needed</text>
+</svg>
