@@ -1,6 +1,6 @@
 ---
 title: "Don't Let Your Coding Agent Grade Its Own Work"
-description: "I planted eight security bugs in a small API and gave it to a flow where models find, exploit, patch and attack, and a script checks every step. How it is built, what three runs did, and when a flow like this is worth the tokens."
+description: "An agent that says it fixed a bug has proved nothing. I planted eight security bugs in a small API and let models find, exploit and patch them, while 157 lines of plain scripts decided what counted as real."
 publishedAt: "2026-12-31T12:00:00.000Z"
 updatedAt: "2026-12-31T12:00:00.000Z"
 tags:
@@ -17,11 +17,11 @@ coverAlt: "Five steps in a row under the words Models propose, Scripts decide: p
 
 # Don't Let Your Coding Agent Grade Its Own Work
 
-I wrote a small billing API with eight security holes in it and handed it to a flow that had never seen my list. Ten and a half minutes later it had found all eight, written a working exploit for each one, patched the code, and sent eight fresh agents to break the patch. None of them got through. My own answer key, which the agents never saw, agreed that every hole was closed.
+I wrote a small billing API with eight security holes in it and handed it to a team of AI agents that had never seen my list. Ten and a half minutes later they had found all eight, written a working exploit for each one, patched the code, and sent in eight fresh agents to break the patch. None got through. My own answer key, which the agents never saw, agreed that every hole was closed.
 
-Models did all the creative work in that run. What they did not get to do was say when any of it was true. A finding counted only after a script had run its exploit against the original code and watched it succeed. A patch counted only after a second script ran the same exploits and watched them fail.
+The agents did all the creative work. They never got to say when any of it was true. A finding counted only after a script had run its exploit against the original code and watched it succeed. A patch counted only after a second script ran the same exploits and watched them fail.
 
-I [argued for mixing deterministic workflows with agents](/your-next-startup-the-agentic-workflow-engine) before. The rule I use now is short: models propose, scripts decide. This post shows how the pieces fit, first in Cloudflare's audit skill and then in a flow I built and ran in [ORC](https://github.com/niradler/orc), my own agent orchestration project.
+I [argued for mixing deterministic workflows with agents](/your-next-startup-the-agentic-workflow-engine) before. This experiment gave me a shorter way to say it: models propose, scripts decide. Cloudflare's open source audit skill is built the same way, and it is a good place to see the idea at work. After that I will take apart my own version, which runs on [ORC](https://github.com/niradler/orc), the agent orchestrator I build.
 
 ## Cloudflare's audit skill is mostly scripts
 
@@ -33,11 +33,11 @@ Two comments in that merge script explain the design better than a diagram would
 
 The skill's own numbers are a good reason to keep the scripts in charge. Its documentation says a single run finds roughly half of what repeated runs find, and that about half of the medium and low findings were noise or overstated. The scripts do not fix that. They make sure you know which units were reviewed, by whom, and what happened to each finding.
 
-## The same idea as a flow that also fixes the code
+## From finding bugs to fixing them
 
 In the Cloudflare skill, the coding agent reads the instructions and starts the scripts and reviewers. In ORC, an engine does that part. A [flow](https://niradler.github.io/orc/docs/task-flows) is a graph of nodes and edges, where a node can be a script job, an agent, a loop, a human approval or an end state. An agent cannot skip a node, because it never starts the next one.
 
-I wanted to go one step past a report, so my flow has to prove each bug and repair it:
+Cloudflare's skill ends with a report. I wanted mine to end with a patch, so it has to prove each bug and then repair it:
 
 ![Diagram of the flow in two rows. In the first row a plan script splits the code, a model reviews each unit, a merge script checks every quote, a second model tries to refute each finding, and a select script picks the targets. In the second row a model writes an exploit test, the red script confirms it works on the original code, a model patches the code, the green script confirms every exploit has stopped, other models attack the patch, and the judge script runs whatever they wrote. A failed green or judge step goes back to the patch, up to four patches in total, and then to a human. Otherwise the run ends as ready for review.](/media/dont-let-your-coding-agent-grade-its-own-work/audit-flow.svg)
 
@@ -90,7 +90,7 @@ const proven = control && exploit === "works";
 
 The agent that patches the code is told to run the exploits itself, and its opinion of the result is ignored. The `green` script checks that no exploit file was edited, that no source file was deleted, that the normal request in each test file still works, and that every exploit has stopped. On a real project I would run the existing test suite here too.
 
-That still leaves an obvious cheat, or an honest mistake that looks like one. A patch can block the exact string in the test and leave the hole open. I wrote such a patch by hand to see what would happen, and `green` passed it.
+That still leaves a gap. A patch can block the exact string in the test and leave the hole open. I wrote such a patch by hand to see what would happen, and `green` passed it.
 
 This is why the flow continues to `attack`. Fresh agents get the patched code and one job: reach the same harm with a different request, and write it down as another two-test file. The `judge` script runs whatever they wrote. A bypass that works joins the suite permanently, and the run goes back to the fixer. When I gave `judge` a bypass for my bad patch, it accepted the bypass, and from then on `green` refused the patch until I replaced it with one that closed the hole.
 
@@ -107,7 +107,7 @@ rework: { kind: "gate", loop: { while: { visits: { node: "fix", lt: 4 } } } },
 
 After four patches the run stops and asks for a person. A review that fails twice halts the run, and a merge that cannot trust its input ends as `incomplete`. Neither one looks like "nothing found".
 
-## What happened when I ran it
+## What three runs showed
 
 The target is a 330-line Node API with no dependencies: accounts, invoices, file downloads, password reset and a payment webhook. The eight bugs are ones you would meet in a real review, such as SQL injection in a filter, an invoice page that skips the tenant check, and a webhook that verifies the signature only when the caller sends one.
 
@@ -126,11 +126,11 @@ I ran it three times, each on a fresh copy of the same code. After the first run
 | Time | 9 min 18 s | 10 min 28 s | 9 min 15 s |
 | Tokens | 20.0 million | 22.6 million | 21.2 million |
 
-The run in the opening is run 2. No attacker got past a first patch in any run, so no model ever had to go around the repair loop. The only patch that `judge` sent back was the bad one I wrote by hand. `merge` had nothing to reject either, and I tested it by feeding it made-up findings, which it threw out. The guards cost a few seconds per run and stayed quiet here.
+The run in the opening is run 2. No attacker got past a first patch in any run, so no model ever had to go around the repair loop. The only patch that `judge` sent back was the bad one I wrote by hand. `merge` had nothing to reject either, and I tested it by feeding it made-up findings, which it threw out. In these runs the scripts were insurance, and they cost a few seconds each time.
 
 The first run halted because of a word. I had given the attackers the outcomes `attacked` and `failed`. All six that had started could not get past the patch, and all six reported `failed`. To the engine that means the worker broke, so it retried them, and the first retry to give the same honest answer stopped the run. I replaced the outcomes with `patch_held`, `bypassed` and `failed`, and the next two runs went through. Outcome names are part of the interface, and a model reads them as plain English.
 
-The refuted finding is more interesting. The password reset token was a hash of the user's id, email and the current second, so anyone could compute it. In the first run the checker traced the calls and noticed that `main.js` never configures a mailer, and without one the app never creates a token at all. It refuted the finding, and it was right about the app as shipped. In the other two runs the checker confirmed the finding without mentioning the mailer. The exploit then worked, because my test setup does configure one.
+The finding that was refuted taught me more. The password reset token was a hash of the user's id, email and the current second, so anyone could compute it. In the first run the checker traced the calls and noticed that `main.js` never configures a mailer, and without one the app never creates a token at all. It refuted the finding, and it was right about the app as shipped. In the other two runs the checker confirmed the finding without mentioning the mailer. The exploit then worked, because my test setup does configure one.
 
 So the same bug was dropped once and fixed twice, and both verdicts can be defended. It would become a real hole on the day someone connected email. It also shows the weak spot in my flow: a model's opinion can drop a finding without any test behind it. A `low` severity rating does the same, although no run produced one. Next time I would write the exploit for refuted findings too, and have a person read the ones where the test and the opinion disagree.
 
@@ -144,13 +144,13 @@ I would build one when the job has many similar parts and skipping one matters, 
 
 I would not build one for a question, an exploration or a one-off edit you are going to read anyway. If you do not know the steps yet, let an agent work freely a few times first and watch what it does. The steps that come out the same every time are the ones to move into code.
 
-The mechanics in ORC are short. Register each script as a job, save the graph as a flow, use the built-in simulation to check the routing without calling a model, and then start it on a project. I have not published the billing app or this exact flow, but the [task flow docs](https://niradler.github.io/orc/docs/task-flows) cover every node type used here. The pattern does not need ORC either. Cloudflare's version is scripts and a skill file.
+Setting this up in ORC takes four steps. Register each script as a job, save the graph as a flow, use the built-in simulation to check the routing without calling a model, and then start it on a project. I have not published the billing app or this exact flow, but the [task flow docs](https://niradler.github.io/orc/docs/task-flows) cover every node type used here. The pattern does not need ORC either. Cloudflare's version is scripts and a skill file.
 
 To start small, take a prompt you already run and split off its last line. Wherever it says "make sure that", write a script that makes sure, and give it an exit code. That is the same idea as [verification-driven development](/vdd-verification-driven-development), applied to each step of the job.
 
 ## What the scripts cannot fix
 
-I wrote the app and I planted the bugs. They are textbook bugs in a small, clean codebase, and finding all eight there says little about how many would be found in yours. I also ran this three times, which is enough to show how the flow behaves and too few to give a success rate.
+I wrote the app and I planted the bugs. They are textbook bugs in a small, clean codebase, and finding all eight there says little about how many would be found in yours. Three runs show how the flow behaves, but they are too few for a success rate.
 
 A proof covers only what it tests. Eight attackers failing to break a patch is good evidence, and it is still models checking models, with the same blind spots if they share a model. When an attacker writes no file, "the patch held" is only its word. Nothing in the flow would notice a ninth bug that no reviewer reported.
 
@@ -158,4 +158,4 @@ The scripts also check less than they seem to. `red` sees that an assertion fail
 
 The sandbox is thin. On Node 24, the permission flag stopped the exploit tests from writing files or starting processes, but it does not limit the network, and the agents themselves ran with normal access to the working copy. For code you do not trust, put the whole flow in a container.
 
-And `ready_for_review` means what it says. The flow ends with a small diff, eight exploits that used to work, and a record of who tried to break the fix. A person still decides whether to merge it, and they can start by rerunning the evidence.
+So the last word still belongs to a person, which is why the final state is called `ready_for_review`. The flow ends with a small diff, eight exploits that used to work, and a record of who tried to break the fix. Whoever merges it can skip the agent's summary and run the evidence again.
