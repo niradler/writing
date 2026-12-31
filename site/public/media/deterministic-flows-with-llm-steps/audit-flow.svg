@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="1920" height="1080" role="img" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+<title>Diagram of the flow in two rows. In the first row a plan script splits the code, a model reviews each unit, a merge script checks every quote, a second model tries to refute each finding, and a select script picks the targets. In the second row a model writes an exploit test, the red script confirms it works on the original code, a model patches the code, the green script confirms every exploit has stopped, other models attack the patch, and the judge script runs whatever they wrote. A failed green or judge step goes back to the patch, up to four patches in total, and then to a human. Otherwise the run ends as ready for review.</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8FA39B"/></marker></defs>
+<rect width="960" height="540" rx="16" fill="#0E1412"/>
+<text x="36" y="42" fill="#DCE7E2" font-size="16" font-weight="600">Every model step hands its work to a script</text>
+<rect x="36" y="60" width="12" height="12" rx="3" fill="#16201C" stroke="#8FA39B"/>
+<text x="55" y="71" fill="#8FA39B" font-size="12">script</text>
+<rect x="110" y="60" width="12" height="12" rx="3" fill="#0F3D31" stroke="#14B88A"/>
+<text x="129" y="71" fill="#8FA39B" font-size="12">model</text>
+<rect x="36" y="100" width="123" height="104" rx="10" fill="#16201C" stroke="#8FA39B"/>
+<text x="48" y="125" fill="#DCE7E2" font-size="14" font-weight="600">plan</text>
+<text x="48" y="143" fill="#8FA39B" font-size="12">script</text>
+<text x="48" y="170" fill="#DCE7E2" font-size="12">splits the code,</text>
+<text x="48" y="187" fill="#DCE7E2" font-size="12">hashes files</text>
+<rect x="189" y="100" width="123" height="104" rx="10" fill="#0F3D31" stroke="#14B88A"/>
+<text x="201" y="125" fill="#DCE7E2" font-size="14" font-weight="600">review</text>
+<text x="201" y="143" fill="#14B88A" font-size="12">one per unit</text>
+<text x="201" y="170" fill="#DCE7E2" font-size="12">reports findings</text>
+<text x="201" y="187" fill="#DCE7E2" font-size="12">with exact quotes</text>
+<rect x="342" y="100" width="123" height="104" rx="10" fill="#16201C" stroke="#8FA39B"/>
+<text x="354" y="125" fill="#DCE7E2" font-size="14" font-weight="600">merge</text>
+<text x="354" y="143" fill="#8FA39B" font-size="12">script</text>
+<text x="354" y="170" fill="#DCE7E2" font-size="12">compares quotes</text>
+<text x="354" y="187" fill="#DCE7E2" font-size="12">with the source</text>
+<rect x="495" y="100" width="123" height="104" rx="10" fill="#0F3D31" stroke="#14B88A"/>
+<text x="507" y="125" fill="#DCE7E2" font-size="14" font-weight="600">check</text>
+<text x="507" y="143" fill="#14B88A" font-size="12">one per finding</text>
+<text x="507" y="170" fill="#DCE7E2" font-size="12">a second model</text>
+<text x="507" y="187" fill="#DCE7E2" font-size="12">tries to refute it</text>
+<rect x="648" y="100" width="123" height="104" rx="10" fill="#16201C" stroke="#8FA39B"/>
+<text x="660" y="125" fill="#DCE7E2" font-size="14" font-weight="600">select</text>
+<text x="660" y="143" fill="#8FA39B" font-size="12">script</text>
+<text x="660" y="170" fill="#DCE7E2" font-size="12">drops refuted</text>
+<text x="660" y="187" fill="#DCE7E2" font-size="12">and low findings</text>
+<rect x="36" y="276" width="123" height="104" rx="10" fill="#0F3D31" stroke="#14B88A"/>
+<text x="48" y="301" fill="#DCE7E2" font-size="14" font-weight="600">prove</text>
+<text x="48" y="319" fill="#14B88A" font-size="12">one per finding</text>
+<text x="48" y="346" fill="#DCE7E2" font-size="12">writes a test that</text>
+<text x="48" y="363" fill="#DCE7E2" font-size="12">exploits the bug</text>
+<rect x="189" y="276" width="123" height="104" rx="10" fill="#16201C" stroke="#8FA39B"/>
+<text x="201" y="301" fill="#DCE7E2" font-size="14" font-weight="600">red</text>
+<text x="201" y="319" fill="#8FA39B" font-size="12">script</text>
+<text x="201" y="346" fill="#DCE7E2" font-size="12">exploit must work</text>
+<text x="201" y="363" fill="#DCE7E2" font-size="12">on original code</text>
+<rect x="342" y="276" width="123" height="104" rx="10" fill="#0F3D31" stroke="#14B88A"/>
+<text x="354" y="301" fill="#DCE7E2" font-size="14" font-weight="600">fix</text>
+<text x="354" y="319" fill="#14B88A" font-size="12">one model</text>
+<text x="354" y="346" fill="#DCE7E2" font-size="12">patches the</text>
+<text x="354" y="363" fill="#DCE7E2" font-size="12">proven bugs</text>
+<rect x="495" y="276" width="123" height="104" rx="10" fill="#16201C" stroke="#8FA39B"/>
+<text x="507" y="301" fill="#DCE7E2" font-size="14" font-weight="600">green</text>
+<text x="507" y="319" fill="#8FA39B" font-size="12">script</text>
+<text x="507" y="346" fill="#DCE7E2" font-size="12">every exploit</text>
+<text x="507" y="363" fill="#DCE7E2" font-size="12">must now stop</text>
+<rect x="648" y="276" width="123" height="104" rx="10" fill="#0F3D31" stroke="#14B88A"/>
+<text x="660" y="301" fill="#DCE7E2" font-size="14" font-weight="600">attack</text>
+<text x="660" y="319" fill="#14B88A" font-size="12">one per bug</text>
+<text x="660" y="346" fill="#DCE7E2" font-size="12">tries to get past</text>
+<text x="660" y="363" fill="#DCE7E2" font-size="12">the patch</text>
+<rect x="801" y="276" width="123" height="104" rx="10" fill="#16201C" stroke="#8FA39B"/>
+<text x="813" y="301" fill="#DCE7E2" font-size="14" font-weight="600">judge</text>
+<text x="813" y="319" fill="#8FA39B" font-size="12">script</text>
+<text x="813" y="346" fill="#DCE7E2" font-size="12">runs what the</text>
+<text x="813" y="363" fill="#DCE7E2" font-size="12">attackers wrote</text>
+<path d="M161 152 H186" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M314 152 H339" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M467 152 H492" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M620 152 H645" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M161 328 H186" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M314 328 H339" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M467 328 H492" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M620 328 H645" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M773 328 H798" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M709 206 V240 H97 V273" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M838 382 V418 H403 V383" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M556 382 V418" stroke="#8FA39B" stroke-width="1.5" fill="none"/>
+<path d="M403 418 H250 V457" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="570" y="438" fill="#8FA39B" font-size="12">an exploit still works, so patch again</text>
+<text x="262" y="438" fill="#8FA39B" font-size="12">after four patches</text>
+<path d="M886 382 V457" stroke="#8FA39B" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="191" y="460" width="118" height="40" rx="20" fill="#121A17" stroke="#FF8A65"/>
+<text x="250" y="485" fill="#FF8A65" font-size="13" font-weight="600" text-anchor="middle">needs human</text>
+<rect x="784" y="460" width="140" height="40" rx="20" fill="#121A17" stroke="#14B88A"/>
+<text x="854" y="485" fill="#14B88A" font-size="13" font-weight="600" text-anchor="middle">ready for review</text>
+</svg>
