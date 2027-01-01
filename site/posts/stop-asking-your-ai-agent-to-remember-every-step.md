@@ -1,6 +1,6 @@
 ---
-title: "Put a Script in Charge of Your AI Agents"
-description: "A deterministic flow lets ordinary code decide the order of the work and check the results, and calls an AI only for the parts that need judgment. Here is how to build one, who already does, and when a single agent is the better choice."
+title: "Stop Asking Your AI Agent to Remember Every Step"
+description: "A deterministic flow runs the steps in code and calls an AI only for the ones that need thinking. How to build one, which companies already work this way, and when a single agent is the better choice."
 publishedAt: "2027-01-01T12:00:00.000Z"
 updatedAt: "2027-01-01T12:00:00.000Z"
 tags:
@@ -9,25 +9,27 @@ tags:
   - orc
   - automation
   - claude-code
-sourceUrl: "https://blog.niradler.com/put-a-script-in-charge-of-your-ai-agents"
-originalUrl: "https://blog.niradler.com/put-a-script-in-charge-of-your-ai-agents"
-cover: /media/put-a-script-in-charge-of-your-ai-agents/cover.png
+sourceUrl: "https://blog.niradler.com/stop-asking-your-ai-agent-to-remember-every-step"
+originalUrl: "https://blog.niradler.com/stop-asking-your-ai-agent-to-remember-every-step"
+cover: /media/stop-asking-your-ai-agent-to-remember-every-step/cover.png
 coverAlt: "The words Let AI do the work. Let a script check it. Below them, three boxes joined by arrows: AI writes the fix, Script runs the test, Person approves it."
 ---
 
-# Put a Script in Charge of Your AI Agents
+# Stop Asking Your AI Agent to Remember Every Step
 
-Ask an AI agent to fix a bug, run the tests and open a pull request, and most of the time it will. Sometimes it skips the tests and tells you they passed. You can write "always run the tests" in the prompt, in capital letters if you like, and it is still a request.
+A deterministic flow is a program that runs the same steps in the same order every time. Put an AI inside some of those steps and you get something useful: the AI does the parts that need thinking, and the program makes sure that nothing is skipped.
 
-Running the tests doesn't need intelligence, though. A script can do it, in the same way, every time. So let the script do it, and keep the AI for the part that needs some thinking, which is fixing the bug.
+This post shows how to build one, which companies already work this way, and when you are better off with a single agent.
 
-That is a deterministic flow with AI steps in it. "Deterministic" only means that ordinary code decides what happens next. The code calls the AI when there is something to work out, checks what comes back, and then picks the next step. The AI can still be wrong, and it can still write a bad test, but it can't skip a step or just say that the tests passed.
+If you have used a coding agent for a while, you probably have a file of instructions for it. Run the linter. Run the tests. Don't touch the old migrations. The agent follows most of them most of the time, and the file grows by a line whenever it doesn't.
+
+In a flow, those lines move out of the prompt and into code. "Run the tests" is no longer something the agent has to remember, because the program runs them and won't start the next step until they pass. The AI can still be wrong, and it can still write a bad test, but it can't skip a step or just say that the tests passed.
 
 ## A flow for fixing a bug
 
 Here is one I built. The bug was in a small billing app, where an invoice for twelve hundred dollars said "1200 USD" when it should have said "1200.00 USD".
 
-![Diagram of a flow for fixing a bug. An AI writes a test that shows the bug. A script checks that the test fails. An AI fixes the code. A script checks that the test passes. Another AI looks for a case that is still wrong and writes a test for it. A script runs that test. If a test fails after the fix, the work goes back to the AI that fixes the code. After four tries a person is asked. If everything passes, the fix is ready for a person to review.](/media/put-a-script-in-charge-of-your-ai-agents/flow.svg)
+![Diagram of a flow for fixing a bug. An AI writes a test that shows the bug. A script checks that the test fails. An AI fixes the code. A script checks that the test passes. Another AI looks for a case that is still wrong and writes a test for it. A script runs that test. If a test fails after the fix, the work goes back to the AI that fixes the code. After four tries a person is asked. If everything passes, the fix is ready for a person to review.](/media/stop-asking-your-ai-agent-to-remember-every-step/flow.svg)
 
 First an AI writes a test that shows the bug. A script runs the test, and it has to fail, because a test that passes before the fix proves nothing. Then an AI fixes the code and the script runs the same test again. This time it has to pass.
 
@@ -82,7 +84,7 @@ The flow made the same fix, and then the second AI went looking for trouble. It 
 
 Every step did what I had asked. The script was right that the test failed, but it had no way to know that nobody orders a sextillion seats. A flow follows your rules exactly, including the ones you forgot to write. Mine was missing a sentence about what a normal order looks like.
 
-![Bar chart of tokens used to fix the invoice bug, three runs each. One agent: 1.3 million, 1.5 million and 1.7 million, a one-line fix every time. The flow: 2.3 million for a one-line fix, 3.6 million with extra code nobody needed, and 8.7 million with a database change nobody needed.](/media/put-a-script-in-charge-of-your-ai-agents/runs.svg)
+![Bar chart of tokens used to fix the invoice bug, three runs each. One agent: 1.3 million, 1.5 million and 1.7 million, a one-line fix every time. The flow: 2.3 million for a one-line fix, 3.6 million with extra code nobody needed, and 8.7 million with a database change nobody needed.](/media/stop-asking-your-ai-agent-to-remember-every-step/runs.svg)
 
 I ran each of them three times. The single agent made the one-line fix every time, and the flow did it once. Tokens are what you pay for when you use an AI model, and the flow used more of them in every run. For a fix I could check by looking at one invoice, it wasn't worth it.
 
