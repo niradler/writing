@@ -120,6 +120,34 @@ describe("slop detector", () => {
     assert.ok(ruleSet.has("uniform-paragraphs"));
   });
 
+  it("flags line counts, blocking them in the description and headings", () => {
+    const doc = [
+      "---",
+      "title: 'Scripts decide'",
+      "description: 'Models patch while 157 lines of plain scripts decide.'",
+      "---",
+      "# Scripts decide",
+      "",
+      "The target is a 330-line API. The error is on line 12.",
+      "",
+      "## A 40-line fix",
+      "",
+      "```text",
+      "40 lines of output",
+      "```",
+    ].join("\n");
+
+    const found = analyzeMarkdown(doc).issues.filter((i) => i.rule === "line-count");
+    assert.deepEqual(
+      found.map((i) => [i.severity, i.match]),
+      [
+        ["P1", "157 lines"],
+        ["P2", "330-line"],
+        ["P1", "40-line"],
+      ],
+    );
+  });
+
   it("passes clean technical prose with zero P0 or P1 findings", () => {
     const doc = [
       "---",
